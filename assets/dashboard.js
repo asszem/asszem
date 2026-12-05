@@ -9,3 +9,54 @@ if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: 
     card.addEventListener('pointerleave', () => card.classList.remove('is-highlighted'));
   }
 }
+
+const projectGrid = document.querySelector('.project-grid');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let opening = false;
+
+projectGrid.addEventListener('click', async (event) => {
+  const card = event.target.closest('.project-card');
+  if (!card || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+  const selection = window.getSelection();
+  if (selection && !selection.isCollapsed && selection.containsNode(card, true)) {
+    event.preventDefault();
+    return;
+  }
+  if (reducedMotion.matches || typeof card.animate !== 'function') return;
+
+  event.preventDefault();
+  if (opening) return;
+  opening = true;
+
+  const bounds = card.getBoundingClientRect();
+  const book = document.createElement('div');
+  book.className = 'project-book';
+  book.inert = true;
+  book.setAttribute('aria-hidden', 'true');
+  Object.assign(book.style, {
+    left: `${bounds.left}px`, top: `${bounds.top}px`,
+    width: `${bounds.width}px`, height: `${bounds.height}px`,
+  });
+
+  const page = document.createElement('div');
+  page.className = 'project-book-page';
+  page.textContent = card.querySelector('h3').textContent;
+  const cover = card.cloneNode(true);
+  cover.classList.remove('is-highlighted');
+  cover.classList.add('project-book-cover');
+  book.append(page, cover);
+  document.body.append(book);
+
+  try {
+    await cover.animate([
+      { transform: 'rotateY(0)' },
+      { transform: 'rotateY(-155deg)' },
+    ], { duration: 360, easing: 'cubic-bezier(.25,.65,.25,1)', fill: 'forwards' }).finished;
+  } finally {
+    book.remove();
+    opening = false;
+    location.assign(card.href);
+  }
+});

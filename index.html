@@ -4,26 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="András Oláh’s portfolio of web projects, games, and experiments.">
-  <meta name="theme-color" content="#f4f3ef">
+  <meta name="theme-color" content="#080b16">
   <title>András Oláh · Portfolio</title>
   <link rel="icon" href="./assets/andras-avatar.webp" type="image/webp">
   <link rel="stylesheet" href="./assets/portfolio.css">
+  <script src="./assets/galaxy.js" defer></script>
   <script src="./assets/dashboard.js" defer></script>
   <link rel="alternate" hreflang="en" href="./">
   <link rel="alternate" hreflang="hu" href="./hu/">
 </head>
 <body>
+  <canvas class="galaxy-map" aria-hidden="true"></canvas>
   <a class="skip-link" href="#content">Skip to content</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">a.</span>András Oláh</a>
-      <nav class="header-nav" aria-label="Main navigation">
-        <a class="nav-projects" href="./#projects">Projects</a>
-        <a class="nav-contact" href="#contact">Contact</a>
-        <div class="language-switch" role="group" aria-label="Site language"><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><a href="./hu/" lang="hu" hreflang="hu" aria-label="Magyar">HU</a></div>
-      </nav>
-    </div>
-  </header>
   <main id="content" class="container dashboard" tabindex="-1">
     <section class="profile-panel" aria-labelledby="intro-heading">
       <img class="profile-avatar" src="./assets/andras-avatar.webp" width="1000" height="1000" alt="András Oláh">
@@ -31,24 +23,18 @@
         <h1 id="intro-heading">András Oláh</h1>
         <p class="profile-role">Software developer</p>
         <p lang="la" class="profile-intro">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum vel ligula at velit facilisis pretium.</p>
+        <a class="profile-email" id="contact" href="mailto:asszem78@gmail.com">asszem78@gmail.com</a>
       </div>
-      <ul class="social-links" id="contact">
+      <ul class="social-links">
         <li><a href="https://bsky.app/profile/asszem.bsky.social" aria-label="Bluesky" title="Bluesky"><img src="./assets/bluesky.svg" width="17" height="17" alt=""></a></li>
         <li><a href="https://www.threads.com/@asszem" aria-label="Threads" title="Threads"><img src="./assets/threads.svg" width="17" height="17" alt=""></a></li>
         <li><a href="https://www.facebook.com/olahandras78/" aria-label="Facebook" title="Facebook"><img src="./assets/facebook.svg" width="17" height="17" alt=""></a></li>
         <li><a href="https://www.linkedin.com/in/olahandras78/" aria-label="LinkedIn" title="LinkedIn"><img src="./assets/linkedin.svg" width="17" height="17" alt=""></a></li>
         <li><a href="https://github.com/asszem" aria-label="GitHub" title="GitHub"><img src="./assets/github.svg" width="17" height="17" alt=""></a></li>
-        <li><a class="email-chip" href="mailto:asszem78@gmail.com" aria-label="Email" title="asszem78@gmail.com"><span class="icon-mail" aria-hidden="true"></span></a></li>
       </ul>
     </section>
-    <section class="projects-section" id="projects" aria-labelledby="projects-heading">
-      <div class="container">
-        <div class="section-heading">
-          <h2 id="projects-heading">Projects</h2>
-          <span>7 projects</span>
-        </div>
-        <div class="project-grid">
-          <article class="project-card">
+    <section class="project-grid" id="projects" aria-label="Projects">
+      <a class="project-card project-card-featured" href="projects/ma-megcsinalom/" aria-label="Ma megcsinálom">
     <div class="project-art art-ma-megcsinalom" aria-hidden="true"><div class="task-sheet">
     <div class="sheet-heading"><i></i><i></i><i></i></div>
     <div class="task-line"><i class="checked"></i><b></b></div>
@@ -58,35 +44,23 @@
     <div class="card-content">
       <h3>Ma megcsinálom</h3>
       <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      <div class="card-actions">
-        <a href="projects/ma-megcsinalom/" aria-label="Ma megcsinálom · Details">Details</a>
-        <a class="direct-link" href="https://mamegcsinalom.hu/" aria-label="Ma megcsinálom · Open project"><span class="icon-link" aria-hidden="true"></span>Open project</a>
-      </div>
     </div>
-  </article>
-          <article class="project-card">
+  </a>
+      <a class="project-card" href="projects/hexcell/" aria-label="Hexcell">
     <div class="project-art art-hexcell" aria-hidden="true"><div class="honeycomb"><i class="cell " style="--x:35%;--y:29%"></i><i class="cell bright" style="--x:50%;--y:29%"></i><i class="cell " style="--x:65%;--y:29%"></i><i class="cell " style="--x:27.5%;--y:50%"></i><i class="cell bright" style="--x:42.5%;--y:50%"></i><i class="cell light" style="--x:57.5%;--y:50%"></i><i class="cell " style="--x:72.5%;--y:50%"></i><i class="cell " style="--x:35%;--y:71%"></i><i class="cell " style="--x:50%;--y:71%"></i><i class="cell bright" style="--x:65%;--y:71%"></i></div></div>
     <div class="card-content">
       <h3>Hexcell</h3>
       <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      <div class="card-actions">
-        <a href="projects/hexcell/" aria-label="Hexcell · Details">Details</a>
-        <a class="direct-link" href="https://hexcell.hu/" aria-label="Hexcell · Open project"><span class="icon-link" aria-hidden="true"></span>Open project</a>
-      </div>
     </div>
-  </article>
-          <article class="project-card">
+  </a>
+      <a class="project-card" href="projects/bobblitz/" aria-label="Böbblitz">
     <div class="project-art art-bobblitz" aria-hidden="true"><div class="bubbles"><i class="cell purple" style="--x:35%;--y:31%"></i><i class="cell purple" style="--x:48%;--y:23%"></i><i class="cell peach" style="--x:64%;--y:32%"></i><i class="cell peach" style="--x:73%;--y:52%"></i><i class="cell pink" style="--x:27%;--y:53%"></i><i class="cell purple" style="--x:42%;--y:52%"></i><i class="cell pink" style="--x:58%;--y:52%"></i><i class="cell pink" style="--x:36%;--y:74%"></i><i class="cell peach" style="--x:50%;--y:76%"></i><i class="cell purple" style="--x:65%;--y:72%"></i></div></div>
     <div class="card-content">
       <h3>Böbblitz</h3>
       <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      <div class="card-actions">
-        <a href="projects/bobblitz/" aria-label="Böbblitz · Details">Details</a>
-        <a class="direct-link" href="https://asszem.github.io/bobblitz/" aria-label="Böbblitz · Open project"><span class="icon-link" aria-hidden="true"></span>Open project</a>
-      </div>
     </div>
-  </article>
-          <article class="project-card">
+  </a>
+      <a class="project-card" href="projects/matrix-multiplication/" aria-label="Matrix multiplication">
     <div class="project-art art-matrix-multiplication" aria-hidden="true"><div class="equation">
     <div class="matrix matrix-first"><b>2</b><b>1</b><b>0</b><b>3</b></div>
     <span>×</span>
@@ -95,24 +69,16 @@
     <div class="card-content">
       <h3>Matrix multiplication</h3>
       <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      <div class="card-actions">
-        <a href="projects/matrix-multiplication/" aria-label="Matrix multiplication · Details">Details</a>
-        <a class="direct-link" href="https://asszem.github.io/matrix-multiplication/" aria-label="Matrix multiplication · Open project"><span class="icon-link" aria-hidden="true"></span>Open project</a>
-      </div>
     </div>
-  </article>
-          <article class="project-card">
+  </a>
+      <a class="project-card" href="projects/hexrex/" aria-label="Hexrex">
     <div class="project-art art-hexrex" aria-hidden="true"><div class="game-board"><i class="cell terrain" style="--x:35%;--y:28%"></i><i class="cell forest" style="--x:50%;--y:28%"></i><i class="cell terrain" style="--x:65%;--y:28%"></i><i class="cell forest" style="--x:27.5%;--y:49%"></i><i class="cell terrain fort" style="--x:42.5%;--y:49%"></i><i class="cell sand" style="--x:57.5%;--y:49%"></i><i class="cell sea" style="--x:72.5%;--y:49%"></i><i class="cell terrain" style="--x:35%;--y:70%"></i><i class="cell forest" style="--x:50%;--y:70%"></i><i class="cell sea" style="--x:65%;--y:70%"></i></div></div>
     <div class="card-content">
       <h3>Hexrex</h3>
       <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      <div class="card-actions">
-        <a href="projects/hexrex/" aria-label="Hexrex · Details">Details</a>
-        <a class="direct-link" href="https://asszem.github.io/hexrex/" aria-label="Hexrex · Open project"><span class="icon-link" aria-hidden="true"></span>Open project</a>
-      </div>
     </div>
-  </article>
-          <article class="project-card">
+  </a>
+      <a class="project-card" href="projects/vectorion/" aria-label="Vectorion">
     <div class="project-art art-vectorion" aria-hidden="true"><div class="plot">
     <i class="axis horizontal"></i><i class="axis vertical"></i>
     <i class="vector vector-one"></i><i class="vector vector-two"></i>
@@ -121,13 +87,9 @@
     <div class="card-content">
       <h3>Vectorion</h3>
       <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      <div class="card-actions">
-        <a href="projects/vectorion/" aria-label="Vectorion · Details">Details</a>
-        <a class="direct-link" href="https://asszem.github.io/vectorion/" aria-label="Vectorion · Open project"><span class="icon-link" aria-hidden="true"></span>Open project</a>
-      </div>
     </div>
-  </article>
-          <article class="project-card">
+  </a>
+      <a class="project-card" href="projects/games-sandbox/" aria-label="Games sandbox">
     <div class="project-art art-games-sandbox" aria-hidden="true"><div class="pixel-art">
     <div class="gamepad"><i></i><b></b><b></b></div>
     <i class="spark spark-one"></i><i class="spark spark-two"></i>
@@ -136,16 +98,19 @@
     <div class="card-content">
       <h3>Games sandbox</h3>
       <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      <div class="card-actions">
-        <a href="projects/games-sandbox/" aria-label="Games sandbox · Details">Details</a>
-        <a class="direct-link" href="https://asszem.github.io/game-sandbox/" aria-label="Games sandbox · Open project"><span class="icon-link" aria-hidden="true"></span>Open project</a>
-      </div>
     </div>
-  </article>
-        </div>
-      </div>
+  </a>
     </section>
   </main>
+<footer class="site-footer">
+    <div class="container footer-inner">
 
+      <nav class="footer-nav" aria-label="Main navigation">
+        <a href="./#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <div class="language-switch" role="group" aria-label="Site language"><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><a href="./hu/" lang="hu" hreflang="hu" aria-label="Magyar">HU</a></div>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

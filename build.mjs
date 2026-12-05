@@ -27,7 +27,7 @@ function projectName(project, language) {
   return escape(typeof project.name === 'string' ? project.name : project.name[language]);
 }
 
-function header(language, base, project) {
+function footer(language, base, project) {
   const words = languages[language];
   const home = `${base}${pagePath(language)}`;
   const localizedLinks = Object.keys(languages).map((locale) => {
@@ -36,43 +36,28 @@ function header(language, base, project) {
     return `<a href="${base}${pagePath(locale, project)}" lang="${locale}" hreflang="${locale}" aria-label="${label}"${current}>${locale.toUpperCase()}</a>`;
   }).join('');
 
-  return `<a class="skip-link" href="#content">${words.skip}</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="${home}"><span class="brand-mark" aria-hidden="true">a.</span>${words.name}</a>
-      <nav class="header-nav" aria-label="${words.navigation}">
-        <a class="nav-projects" href="${home}#projects">${words.projects}</a>
-        <a class="nav-contact" href="#contact">${words.contact}</a>
+  return `<footer class="site-footer">
+    <div class="container footer-inner">
+${project ? `      <a class="footer-email" id="contact" href="mailto:${escape(profile.email)}">${escape(profile.email)}</a>` : ''}
+      <nav class="footer-nav" aria-label="${words.navigation}">
+        <a href="${home}#projects">${words.projects}</a>
+        <a href="#contact">${words.contact}</a>
         <div class="language-switch" role="group" aria-label="${words.language}">${localizedLinks}</div>
       </nav>
-    </div>
-  </header>`;
-}
-
-function footer(language) {
-  const words = languages[language];
-  return `<footer class="site-footer" id="contact">
-    <div class="container footer-inner">
-      <span>${words.name}</span>
-      <a href="mailto:${escape(profile.email)}"><span class="icon-mail" aria-hidden="true"></span>${escape(profile.email)}</a>
     </div>
   </footer>`;
 }
 
 function projectCard(project, language) {
-  const words = languages[language];
   const name = projectName(project, language);
-  return `<article class="project-card">
+  const featured = project.slug === 'ma-megcsinalom' ? ' project-card-featured' : '';
+  return `<a class="project-card${featured}" href="projects/${project.slug}/" aria-label="${name}">
     ${projectArt(project.slug)}
     <div class="card-content">
       <h3>${name}</h3>
       ${paragraph(project.summary, language)}
-      <div class="card-actions">
-        <a href="projects/${project.slug}/" aria-label="${name} · ${words.details}">${words.details}</a>
-        <a class="direct-link" href="${escape(project.url)}" aria-label="${name} · ${words.open}"><span class="icon-link" aria-hidden="true"></span>${words.open}</a>
-      </div>
     </div>
-  </article>`;
+  </a>`;
 }
 
 function homePage(language, base) {
@@ -84,22 +69,14 @@ function homePage(language, base) {
         <h1 id="intro-heading">${words.name}</h1>
         <p class="profile-role">${words.role}</p>
         ${paragraph(profile.intro, language, 'profile-intro')}
+        <a class="profile-email" id="contact" href="mailto:${escape(profile.email)}">${escape(profile.email)}</a>
       </div>
-      <ul class="social-links" id="contact">
+      <ul class="social-links">
         ${profile.socials.map(({ name, url }) => `<li><a href="${escape(url)}" aria-label="${escape(name)}" title="${escape(name)}"><img src="${base}assets/${name.toLowerCase()}.svg" width="17" height="17" alt=""></a></li>`).join('\n        ')}
-        <li><a class="email-chip" href="mailto:${escape(profile.email)}" aria-label="${words.email}" title="${escape(profile.email)}"><span class="icon-mail" aria-hidden="true"></span></a></li>
       </ul>
     </section>
-    <section class="projects-section" id="projects" aria-labelledby="projects-heading">
-      <div class="container">
-        <div class="section-heading">
-          <h2 id="projects-heading">${words.projects}</h2>
-          <span>${words.projectCount(projects.length)}</span>
-        </div>
-        <div class="project-grid">
-          ${projects.map((project) => projectCard(project, language)).join('\n          ')}
-        </div>
-      </div>
+    <section class="project-grid" id="projects" aria-label="${words.projects}">
+      ${projects.map((project) => projectCard(project, language)).join('\n      ')}
     </section>
   </main>`;
 }
@@ -137,17 +114,19 @@ async function writePage(language, project) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(description)}">
-  <meta name="theme-color" content="#f4f3ef">
+  <meta name="theme-color" content="#080b16">
   <title>${title}</title>
   <link rel="icon" href="${base}${escape(profile.avatar)}" type="image/webp">
   <link rel="stylesheet" href="${base}assets/portfolio.css">
+  <script src="${base}assets/galaxy.js" defer></script>
 ${project ? '' : `  <script src="${base}assets/dashboard.js" defer></script>`}
   ${Object.keys(languages).map((locale) => `<link rel="alternate" hreflang="${locale}" href="${base}${pagePath(locale, project)}">`).join('\n  ')}
 </head>
 <body>
-  ${header(language, base, project)}
+  <canvas class="galaxy-map" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#content">${words.skip}</a>
   ${project ? detailPage(language, base, project) : homePage(language, base)}
-${project ? footer(language) : ''}
+${footer(language, base, project)}
 </body>
 </html>
 `);

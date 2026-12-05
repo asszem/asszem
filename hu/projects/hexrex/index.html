@@ -4,26 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit.">
-  <meta name="theme-color" content="#f4f3ef">
+  <meta name="theme-color" content="#080b16">
   <title>Hexrex · Oláh András</title>
   <link rel="icon" href="../../../assets/andras-avatar.webp" type="image/webp">
   <link rel="stylesheet" href="../../../assets/portfolio.css">
+  <script src="../../../assets/galaxy.js" defer></script>
 
   <link rel="alternate" hreflang="en" href="../../../projects/hexrex/">
   <link rel="alternate" hreflang="hu" href="../../../hu/projects/hexrex/">
 </head>
 <body>
+  <canvas class="galaxy-map" aria-hidden="true"></canvas>
   <a class="skip-link" href="#content">Ugrás a tartalomra</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="../../../hu/"><span class="brand-mark" aria-hidden="true">a.</span>Oláh András</a>
-      <nav class="header-nav" aria-label="Főmenü">
-        <a class="nav-projects" href="../../../hu/#projects">Projektek</a>
-        <a class="nav-contact" href="#contact">Kapcsolat</a>
-        <div class="language-switch" role="group" aria-label="Az oldal nyelve"><a href="../../../projects/hexrex/" lang="en" hreflang="en" aria-label="English">EN</a><a href="../../../hu/projects/hexrex/" lang="hu" hreflang="hu" aria-label="Magyar" aria-current="page">HU</a></div>
-      </nav>
-    </div>
-  </header>
   <main id="content" class="container detail-page" tabindex="-1">
     <a class="back-link" href="../../../hu/#projects"><span class="icon-grid" aria-hidden="true"></span>Összes projekt</a>
     <div class="detail-hero">
@@ -40,10 +32,14 @@
 <p lang="la">Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra.</p>
     </section>
   </main>
-<footer class="site-footer" id="contact">
+<footer class="site-footer">
     <div class="container footer-inner">
-      <span>Oláh András</span>
-      <a href="mailto:asszem78@gmail.com"><span class="icon-mail" aria-hidden="true"></span>asszem78@gmail.com</a>
+      <a class="footer-email" id="contact" href="mailto:asszem78@gmail.com">asszem78@gmail.com</a>
+      <nav class="footer-nav" aria-label="Főmenü">
+        <a href="../../../hu/#projects">Projektek</a>
+        <a href="#contact">Kapcsolat</a>
+        <div class="language-switch" role="group" aria-label="Az oldal nyelve"><a href="../../../projects/hexrex/" lang="en" hreflang="en" aria-label="English">EN</a><a href="../../../hu/projects/hexrex/" lang="hu" hreflang="hu" aria-label="Magyar" aria-current="page">HU</a></div>
+      </nav>
     </div>
   </footer>
 </body>
