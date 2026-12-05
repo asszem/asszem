@@ -46,3 +46,10 @@ HTML with its sources. GitHub Pages serves the repository root as static files.
 
 Keep every code file at or below 500 lines. Refactor files into smaller modules
 when they reach the limit. See [AGENTS.md](../AGENTS.md) for contributor guidance.
+
+## GitHub Pages deployment
+
+Set the repository's Pages source to **GitHub Actions** under **Settings →
+Pages → Build and deployment**. The workflow builds from the source files and
+publishes the static site on every push to `main`. You can also run it manually
+from the repository's **Actions** tab.

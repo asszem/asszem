@@ -1,0 +1,48 @@
+name: Deploy portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build and collect the static site
+        run: |
+          build_dir=$(mktemp -d)
+          cp -R src content configuration "$build_dir/"
+          node "$build_dir/src/build.mjs"
+          mkdir -p _site/src/assets
+          cp "$build_dir/index.html" .nojekyll _site/
+          cp -R "$build_dir/projects" _site/
+          cp src/assets/*.{css,js,svg,txt,webp,woff2} _site/src/assets/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
