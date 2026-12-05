@@ -6,15 +6,14 @@
   <meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit.">
   <meta name="theme-color" content="#080b16">
   <title>Hexrex · András Oláh</title>
-  <link rel="icon" href="../../assets/andras-avatar.webp" type="image/webp">
-  <link rel="stylesheet" href="../../assets/portfolio.css">
-  <script src="../../assets/galaxy.js" defer></script>
+  <link rel="icon" href="../../src/assets/andras-avatar.webp" type="image/webp">
+  <link rel="stylesheet" href="../../src/assets/portfolio.css">
+  <script src="../../src/assets/galaxy.js" defer></script>
 
-  <link rel="alternate" hreflang="en" href="../../projects/hexrex/">
-  <link rel="alternate" hreflang="hu" href="../../hu/projects/hexrex/">
+  <script src="../../src/assets/language.js" defer></script>
 </head>
 <body>
-  <canvas class="galaxy-map" aria-hidden="true"></canvas>
+  <canvas class="galaxy-map" data-starfield="{&quot;colors&quot;:[&quot;197, 216, 255&quot;,&quot;225, 233, 255&quot;,&quot;247, 215, 187&quot;,&quot;205, 194, 255&quot;,&quot;177, 218, 228&quot;],&quot;galaxies&quot;:[{&quot;x&quot;:0.57,&quot;y&quot;:0.44,&quot;size&quot;:0.48,&quot;tilt&quot;:-0.52,&quot;tint&quot;:&quot;105, 127, 219&quot;,&quot;arms&quot;:3},{&quot;x&quot;:0.15,&quot;y&quot;:0.22,&quot;size&quot;:0.14,&quot;tilt&quot;:0.42,&quot;tint&quot;:&quot;158, 109, 188&quot;,&quot;arms&quot;:2},{&quot;x&quot;:0.84,&quot;y&quot;:0.78,&quot;size&quot;:0.18,&quot;tilt&quot;:0.64,&quot;tint&quot;:&quot;87, 154, 179&quot;,&quot;arms&quot;:2}],&quot;starSpacing&quot;:10,&quot;connectionColor&quot;:&quot;133, 155, 193&quot;,&quot;connectionOpacity&quot;:0.18}" aria-hidden="true"></canvas>
   <a class="skip-link" href="#content">Skip to content</a>
   <main id="content" class="container detail-page" tabindex="-1">
     <a class="back-link" href="../../#projects"><span class="icon-grid" aria-hidden="true"></span>All projects</a>
@@ -32,15 +31,44 @@
 <p lang="la">Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra.</p>
     </section>
   </main>
-<footer class="site-footer">
+  <footer class="site-footer">
     <div class="container footer-inner">
       <a class="footer-email" id="contact" href="mailto:asszem78@gmail.com">asszem78@gmail.com</a>
       <nav class="footer-nav" aria-label="Main navigation">
         <a href="../../#projects">Projects</a>
         <a href="#contact">Contact</a>
-        <div class="language-switch" role="group" aria-label="Site language"><a href="../../projects/hexrex/" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><a href="../../hu/projects/hexrex/" lang="hu" hreflang="hu" aria-label="Magyar">HU</a></div>
+        <div class="language-switch" role="group" aria-label="Site language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="hu" lang="hu" aria-label="Magyar" aria-pressed="false">HU</button></div>
       </nav>
     </div>
   </footer>
+  <template id="hungarian-page" data-title="Hexrex · Oláh András" data-description="Lorem ipsum dolor sit amet, consectetur adipiscing elit.">
+    <a class="skip-link" href="#content">Ugrás a tartalomra</a>
+  <main id="content" class="container detail-page" tabindex="-1">
+    <a class="back-link" href="../../#projects"><span class="icon-grid" aria-hidden="true"></span>Összes projekt</a>
+    <div class="detail-hero">
+      <div class="detail-intro">
+        <h1>Hexrex</h1>
+        <p lang="la" class="intro-copy">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        <a class="primary-button" href="https://asszem.github.io/hexrex/"><span class="icon-link" aria-hidden="true"></span>Megnyitás</a>
+      </div>
+      <div class="project-art art-hexrex" aria-hidden="true"><div class="game-board"><i class="cell terrain" style="--x:35%;--y:28%"></i><i class="cell forest" style="--x:50%;--y:28%"></i><i class="cell terrain" style="--x:65%;--y:28%"></i><i class="cell forest" style="--x:27.5%;--y:49%"></i><i class="cell terrain fort" style="--x:42.5%;--y:49%"></i><i class="cell sand" style="--x:57.5%;--y:49%"></i><i class="cell sea" style="--x:72.5%;--y:49%"></i><i class="cell terrain" style="--x:35%;--y:70%"></i><i class="cell forest" style="--x:50%;--y:70%"></i><i class="cell sea" style="--x:65%;--y:70%"></i></div></div>
+    </div>
+    <section class="project-description" aria-labelledby="about-heading">
+      <h2 id="about-heading">A projektről</h2>
+      <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.</p>
+<p lang="la">Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-email" id="contact" href="mailto:asszem78@gmail.com">asszem78@gmail.com</a>
+      <nav class="footer-nav" aria-label="Főmenü">
+        <a href="../../#projects">Projektek</a>
+        <a href="#contact">Kapcsolat</a>
+        <div class="language-switch" role="group" aria-label="Az oldal nyelve"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" data-language="hu" lang="hu" aria-label="Magyar" aria-pressed="true">HU</button></div>
+      </nav>
+    </div>
+  </footer>
+  </template>
 </body>
 </html>

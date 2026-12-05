@@ -1,21 +1,23 @@
 if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
-  for (const card of document.querySelectorAll('.project-card')) {
-    card.addEventListener('pointermove', (event) => {
-      const bounds = card.getBoundingClientRect();
-      card.style.setProperty('--glow-x', `${event.clientX - bounds.left}px`);
-      card.style.setProperty('--glow-y', `${event.clientY - bounds.top}px`);
-      card.classList.add('is-highlighted');
-    });
-    card.addEventListener('pointerleave', () => card.classList.remove('is-highlighted'));
-  }
+  document.addEventListener('pointermove', (event) => {
+    const card = event.target.closest('.project-grid .project-card');
+    if (!card) return;
+    const bounds = card.getBoundingClientRect();
+    card.style.setProperty('--glow-x', `${event.clientX - bounds.left}px`);
+    card.style.setProperty('--glow-y', `${event.clientY - bounds.top}px`);
+    card.classList.add('is-highlighted');
+  });
+  document.addEventListener('pointerout', (event) => {
+    const card = event.target.closest('.project-grid .project-card');
+    if (card && !card.contains(event.relatedTarget)) card.classList.remove('is-highlighted');
+  });
 }
 
-const projectGrid = document.querySelector('.project-grid');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let opening = false;
 
-projectGrid.addEventListener('click', async (event) => {
-  const card = event.target.closest('.project-card');
+document.addEventListener('click', async (event) => {
+  const card = event.target.closest('.project-grid .project-card');
   if (!card || event.defaultPrevented || event.button !== 0 ||
       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 

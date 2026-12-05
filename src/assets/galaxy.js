@@ -5,14 +5,9 @@ const backdropContext = backdrop.getContext('2d');
 
 if (context && backdropContext) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const colors = ['197, 216, 255', '225, 233, 255', '247, 215, 187', '205, 194, 255', '177, 218, 228'];
-  const galaxies = [
-    { x: .57, y: .44, size: .48, tilt: -.52, tint: '105, 127, 219', arms: 3 },
-    { x: .15, y: .22, size: .14, tilt: .42, tint: '158, 109, 188', arms: 2 },
-    { x: .84, y: .78, size: .18, tilt: .64, tint: '87, 154, 179', arms: 2 },
-  ];
+  const { colors, galaxies, starSpacing, connectionColor, connectionOpacity } = JSON.parse(canvas.dataset.starfield);
   const pageSeed = Math.floor(Math.random() * 4294967296);
-  let width, height, stars, frame;
+  let width, height, stars, starGrid, frame;
   let pointer = null;
   let seed;
 
@@ -23,6 +18,15 @@ if (context && backdropContext) {
 
   function addStar(x, y, clustered = false) {
     if (x < 0 || x > width || y < 0 || y > height) return;
+    const column = Math.floor(x / starSpacing);
+    const row = Math.floor(y / starSpacing);
+    for (let nearbyRow = row - 1; nearbyRow <= row + 1; nearbyRow++) {
+      for (let nearbyColumn = column - 1; nearbyColumn <= column + 1; nearbyColumn++) {
+        const neighbors = starGrid[nearbyRow]?.[nearbyColumn];
+        if (neighbors?.some((star) => Math.hypot(star.x - x, star.y - y) < starSpacing)) return;
+      }
+    }
+
     const size = .28 + random() ** 5 * 1.18;
     const color = colors[Math.floor(random() * colors.length)];
     const opacity = .16 + random() * (clustered ? .59 : .68);
@@ -30,7 +34,9 @@ if (context && backdropContext) {
     backdropContext.beginPath();
     backdropContext.arc(x, y, size, 0, Math.PI * 2);
     backdropContext.fill();
-    stars.push({ x, y, size });
+    const star = { x, y, size };
+    stars.push(star);
+    (starGrid[row][column] ??= []).push(star);
   }
 
   function drawGalaxy(galaxy, count) {
@@ -52,7 +58,7 @@ if (context && backdropContext) {
     backdropContext.restore();
 
     for (let index = 0; index < count; index++) {
-      const radius = random() ** 1.22 * extent;
+      const radius = random() ** .85 * extent;
       const arm = index % galaxy.arms * Math.PI * 2 / galaxy.arms;
       const angle = arm + radius / extent * 4.7 + (random() - .5) * 1.12;
       const x = Math.cos(angle) * radius;
@@ -81,7 +87,7 @@ if (context && backdropContext) {
         const distance = Math.hypot(a.x - b.x, a.y - b.y);
         if (distance >= 85) continue;
         const fade = (1 - distance / 85) * (1 - Math.max(a.distance, b.distance) / 135);
-        context.strokeStyle = `rgba(163, 194, 255, ${fade * .67})`;
+        context.strokeStyle = `rgba(${connectionColor}, ${fade * connectionOpacity})`;
         context.beginPath();
         context.moveTo(a.x, a.y);
         context.lineTo(b.x, b.y);
@@ -105,6 +111,7 @@ if (context && backdropContext) {
     backdropContext.setTransform(scale, 0, 0, scale, 0, 0);
     seed = pageSeed;
     stars = [];
+    starGrid = Array.from({ length: Math.floor(height / starSpacing) + 1 }, () => []);
 
     const count = Math.min(2900, Math.max(450, Math.round(width * height / 560)));
     for (let index = 0; index < count; index++) {

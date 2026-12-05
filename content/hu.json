@@ -19,38 +19,68 @@
   "projects": {
     "ma-megcsinalom": {
       "name": "Ma megcsinálom",
-      "summary": null,
-      "description": null
+      "card": {
+        "summary": "A Ma megcsinálom! egy egyszerű napi fókuszalkalmazás. \nArra készült, hogy csak néhány feladatot vállalj be egy napra, lezárd a listát, majd végig is vidd őket."
+      },
+      "page": {
+        "description": [
+          "Ez egy description, ami a projektről szól. Ez a leírás lehet hosszabb is, akár több bekezdésnyi is. A leírásban elmondhatod, hogy miért készítetted a projektet, milyen technológiákat használtál, és egyéb érdekességeket."
+        ]
+      }
     },
     "hexcell": {
       "name": "Hexcell",
-      "summary": null,
-      "description": null
+      "card": {
+        "summary": null
+      },
+      "page": {
+        "description": null
+      }
     },
     "bobblitz": {
       "name": "Böbblitz",
-      "summary": null,
-      "description": null
+      "card": {
+        "summary": null
+      },
+      "page": {
+        "description": null
+      }
     },
     "matrix-multiplication": {
       "name": "Mátrixszorzás",
-      "summary": null,
-      "description": null
+      "card": {
+        "summary": null
+      },
+      "page": {
+        "description": null
+      }
     },
     "hexrex": {
       "name": "Hexrex",
-      "summary": null,
-      "description": null
+      "card": {
+        "summary": null
+      },
+      "page": {
+        "description": null
+      }
     },
     "vectorion": {
       "name": "Vectorion",
-      "summary": null,
-      "description": null
+      "card": {
+        "summary": null
+      },
+      "page": {
+        "description": null
+      }
     },
     "games-sandbox": {
       "name": "Games sandbox",
-      "summary": null,
-      "description": null
+      "card": {
+        "summary": null
+      },
+      "page": {
+        "description": null
+      }
     }
   }
 }

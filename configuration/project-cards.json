@@ -2,36 +2,43 @@
   {
     "slug": "ma-megcsinalom",
     "url": "https://mamegcsinalom.hu/",
-    "artwork": "ma-megcsinalom"
+    "artwork": "ma-megcsinalom",
+    "displayUrl": true
   },
   {
     "slug": "hexcell",
     "url": "https://hexcell.hu/",
-    "artwork": "hexcell"
+    "artwork": "hexcell",
+    "displayUrl": false
   },
   {
     "slug": "bobblitz",
     "url": "https://asszem.github.io/bobblitz/",
-    "artwork": "bobblitz"
+    "artwork": "bobblitz",
+    "displayUrl": false
   },
   {
     "slug": "matrix-multiplication",
     "url": "https://asszem.github.io/matrix-multiplication/",
-    "artwork": "matrix-multiplication"
+    "artwork": "matrix-multiplication",
+    "displayUrl": false
   },
   {
     "slug": "hexrex",
     "url": "https://asszem.github.io/hexrex/",
-    "artwork": "hexrex"
+    "artwork": "hexrex",
+    "displayUrl": false
   },
   {
     "slug": "vectorion",
     "url": "https://asszem.github.io/vectorion/",
-    "artwork": "vectorion"
+    "artwork": "vectorion",
+    "displayUrl": false
   },
   {
     "slug": "games-sandbox",
     "url": "https://asszem.github.io/game-sandbox/",
-    "artwork": "games-sandbox"
+    "artwork": "games-sandbox",
+    "displayUrl": false
   }
 ]

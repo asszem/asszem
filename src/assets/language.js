@@ -1,0 +1,54 @@
+const hungarian = document.querySelector('#hungarian-page');
+const description = document.querySelector('meta[name="description"]');
+const languageKey = 'portfolio-language';
+const translations = {
+  en: {
+    title: document.title,
+    description: description.content,
+    nodes: [...document.querySelectorAll('body > .skip-link, body > main, body > footer')],
+  },
+  hu: {
+    title: hungarian.dataset.title,
+    description: hungarian.dataset.description,
+    nodes: [...hungarian.content.cloneNode(true).children],
+  },
+};
+
+function applyLanguage(language) {
+  const current = document.documentElement.lang;
+  if (current === language) return;
+
+  const translation = translations[language];
+  translations[current].nodes.forEach((node, index) => {
+    node.replaceWith(translation.nodes[index]);
+  });
+  document.documentElement.lang = language;
+  document.title = translation.title;
+  description.content = translation.description;
+}
+
+function restoreLanguage() {
+  try {
+    applyLanguage(localStorage.getItem(languageKey) === 'hu' ? 'hu' : 'en');
+  } catch {
+    // The page can still switch languages if browser storage is unavailable.
+  }
+}
+
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-language]');
+  if (!button) return;
+  const { language } = button.dataset;
+  applyLanguage(language);
+  document.querySelector(`footer button[data-language="${language}"]`).focus({ preventScroll: true });
+  try {
+    localStorage.setItem(languageKey, language);
+  } catch {
+    // Keep the current selection even if it cannot be saved.
+  }
+});
+
+restoreLanguage();
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) restoreLanguage();
+});

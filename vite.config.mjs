@@ -18,7 +18,7 @@ export default defineConfig({
 
       async function rebuild() {
         try {
-          await run(process.execPath, ['build.mjs'], { cwd: root });
+          await run(process.execPath, ['src/build.mjs'], { cwd: root });
           server.ws.send({ type: 'full-reload', path: '*' });
         } catch (error) {
           server.config.logger.error(error.stderr?.trim() || error.message);
@@ -28,7 +28,7 @@ export default defineConfig({
       server.watcher.on('all', (event, filename) => {
         if (!['add', 'change', 'unlink'].includes(event)) return;
         const path = relative(root, filename).replaceAll('\\', '/');
-        if (path !== 'build.mjs' && path !== 'assets/project-art.mjs' && !path.startsWith('content/')) return;
+        if (!['src/', 'configuration/', 'content/'].some((directory) => path.startsWith(directory))) return;
 
         clearTimeout(timer);
         timer = setTimeout(() => {

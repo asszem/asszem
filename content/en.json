@@ -19,38 +19,66 @@
   "projects": {
     "ma-megcsinalom": {
       "name": "Ma megcsinálom",
-      "summary": null,
-      "description": null
+      "card": {
+        "summary": null
+      },
+      "page": {
+        "description": null
+      }
     },
     "hexcell": {
       "name": "Hexcell",
-      "summary": null,
-      "description": null
+      "card": {
+        "summary": null
+      },
+      "page": {
+        "description": null
+      }
     },
     "bobblitz": {
       "name": "Böbblitz",
-      "summary": null,
-      "description": null
+      "card": {
+        "summary": null
+      },
+      "page": {
+        "description": null
+      }
     },
     "matrix-multiplication": {
       "name": "Matrix multiplication",
-      "summary": null,
-      "description": null
+      "card": {
+        "summary": null
+      },
+      "page": {
+        "description": null
+      }
     },
     "hexrex": {
       "name": "Hexrex",
-      "summary": null,
-      "description": null
+      "card": {
+        "summary": null
+      },
+      "page": {
+        "description": null
+      }
     },
     "vectorion": {
       "name": "Vectorion",
-      "summary": null,
-      "description": null
+      "card": {
+        "summary": null
+      },
+      "page": {
+        "description": null
+      }
     },
     "games-sandbox": {
       "name": "Games sandbox",
-      "summary": null,
-      "description": null
+      "card": {
+        "summary": null
+      },
+      "page": {
+        "description": null
+      }
     }
   }
 }

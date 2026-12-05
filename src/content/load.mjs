@@ -1,11 +1,10 @@
 import { readFile } from 'node:fs/promises';
 
-async function readJson(name) {
-  const file = new URL(`${name}.json`, import.meta.url);
+async function readJson(path) {
   try {
-    return JSON.parse(await readFile(file, 'utf8'));
+    return JSON.parse(await readFile(new URL(`../../${path}`, import.meta.url), 'utf8'));
   } catch (error) {
-    throw new Error(`content/${name}.json: ${error.message}`, { cause: error });
+    throw new Error(`${path}: ${error.message}`, { cause: error });
   }
 }
 
@@ -30,7 +29,8 @@ function validateUrl(value, path) {
 
 const labels = ['portfolio', 'projects', 'allProjects', 'open', 'about', 'contact', 'navigation', 'language', 'skip'];
 const [site, catalog, placeholders, en, hu] = await Promise.all(
-  ['site', 'projects', 'placeholders', 'en', 'hu'].map(readJson),
+  ['configuration/site.json', 'configuration/project-cards.json', 'configuration/placeholders.json',
+    'content/en.json', 'content/hu.json'].map(readJson),
 );
 const locales = { en, hu };
 
@@ -41,19 +41,19 @@ function localizedCopy(path, fields, fallback, validate) {
   return { ...fields, la: fallback };
 }
 
-validateText(site.email, 'content/site.json → email');
-validateText(site.avatar, 'content/site.json → avatar');
-requireValue(Array.isArray(site.socials), 'content/site.json → socials', 'an array');
+validateText(site.email, 'configuration/site.json → email');
+validateText(site.avatar, 'configuration/site.json → avatar');
+requireValue(Array.isArray(site.socials), 'configuration/site.json → socials', 'an array');
 for (const [index, social] of site.socials.entries()) {
-  const path = `content/site.json → socials[${index}]`;
+  const path = `configuration/site.json → socials[${index}]`;
   validateText(social?.name, `${path}.name`);
   validateUrl(social?.url, `${path}.url`);
   validateText(social?.icon, `${path}.icon`);
 }
 
-validateText(placeholders.intro, 'content/placeholders.json → intro');
-validateText(placeholders.summary, 'content/placeholders.json → summary');
-validateParagraphs(placeholders.description, 'content/placeholders.json → description');
+validateText(placeholders.intro, 'configuration/placeholders.json → intro');
+validateText(placeholders.summary, 'configuration/placeholders.json → summary');
+validateParagraphs(placeholders.description, 'configuration/placeholders.json → description');
 
 export const languages = Object.fromEntries(Object.entries(locales).map(([locale, copy]) => {
   const file = `content/${locale}.json`;
@@ -69,16 +69,17 @@ export const profile = {
   intro: localizedCopy('profile.intro', { en: en.profile.intro, hu: hu.profile.intro }, placeholders.intro, validateText),
 };
 
-requireValue(Array.isArray(catalog), 'content/projects.json', 'an array of projects');
+requireValue(Array.isArray(catalog), 'configuration/project-cards.json', 'an array of projects');
 const slugs = new Set();
 export const projects = catalog.map((project, index) => {
-  const path = `content/projects.json → [${index}]`;
+  const path = `configuration/project-cards.json → [${index}]`;
   const slug = project?.slug;
   requireValue(typeof slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug), `${path}.slug`, 'a lowercase hyphen-separated slug');
   requireValue(!slugs.has(slug), `${path}.slug`, `a unique slug (duplicate: ${slug})`);
   slugs.add(slug);
   validateUrl(project.url, `${path}.url`);
   validateText(project.artwork, `${path}.artwork`);
+  requireValue(typeof project.displayUrl === 'boolean', `${path}.displayUrl`, 'true or false');
 
   const english = en.projects?.[slug];
   const hungarian = hu.projects?.[slug];
@@ -88,8 +89,8 @@ export const projects = catalog.map((project, index) => {
   return {
     ...project,
     name: { en: english.name, hu: hungarian.name },
-    summary: localizedCopy(`projects.${slug}.summary`, { en: english.summary, hu: hungarian.summary }, placeholders.summary, validateText),
-    description: localizedCopy(`projects.${slug}.description`, { en: english.description, hu: hungarian.description }, placeholders.description, validateParagraphs),
+    summary: localizedCopy(`projects.${slug}.card.summary`, { en: english.card?.summary, hu: hungarian.card?.summary }, placeholders.summary, validateText),
+    description: localizedCopy(`projects.${slug}.page.description`, { en: english.page?.description, hu: hungarian.page?.description }, placeholders.description, validateParagraphs),
   };
 });
-requireValue(slugs.has(site.featuredProject), 'content/site.json → featuredProject', 'a slug from content/projects.json');
+requireValue(slugs.has(site.featuredProject), 'configuration/site.json → featuredProject', 'a slug from configuration/project-cards.json');

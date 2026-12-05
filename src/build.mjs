@@ -1,15 +1,12 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { projectArt } from './assets/project-art.mjs';
 import { languages, profile, projects } from './content/load.mjs';
+
+const starfield = JSON.parse(await readFile(new URL('../configuration/starfield.json', import.meta.url), 'utf8'));
 
 const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[character]));
-
-function pagePath(language, project) {
-  const locale = language === 'en' ? '' : `${language}/`;
-  return project ? `${locale}projects/${project.slug}/` : locale;
-}
 
 function copyText(copy, language) {
   return copy[language] ?? copy.la;
@@ -18,7 +15,7 @@ function copyText(copy, language) {
 function paragraph(copy, language, className = '') {
   const latin = copy[language] == null ? ' lang="la"' : '';
   const classAttribute = className ? ` class="${className}"` : '';
-  return [].concat(copyText(copy, language)).map((text) => (
+  return [].concat(copyText(copy, language)).flatMap((text) => text.split(/\r?\n/)).map((text) => (
     `<p${latin}${classAttribute}>${escape(text)}</p>`
   )).join('\n');
 }
@@ -29,11 +26,11 @@ function projectName(project, language) {
 
 function footer(language, base, project) {
   const words = languages[language];
-  const home = `${base}${pagePath(language)}`;
+  const home = base;
   const localizedLinks = Object.keys(languages).map((locale) => {
     const label = locale === 'en' ? 'English' : 'Magyar';
-    const current = locale === language ? ' aria-current="page"' : '';
-    return `<a href="${base}${pagePath(locale, project)}" lang="${locale}" hreflang="${locale}" aria-label="${label}"${current}>${locale.toUpperCase()}</a>`;
+    const current = locale === language ? ' aria-pressed="true"' : ' aria-pressed="false"';
+    return `<button type="button" data-language="${locale}" lang="${locale}" aria-label="${label}"${current}>${locale.toUpperCase()}</button>`;
   }).join('');
 
   return `<footer class="site-footer">
@@ -56,7 +53,7 @@ function projectCard(project, language) {
     <div class="card-content">
       <h3>${name}</h3>
       ${paragraph(project.summary, language)}
-    </div>
+${project.displayUrl ? `      <span class="project-url">${escape(project.url)}</span>\n` : ''}    </div>
   </a>`;
 }
 
@@ -84,7 +81,7 @@ function homePage(language, base) {
 function detailPage(language, base, project) {
   const words = languages[language];
   return `<main id="content" class="container detail-page" tabindex="-1">
-    <a class="back-link" href="${base}${pagePath(language)}#projects"><span class="icon-grid" aria-hidden="true"></span>${escape(words.allProjects)}</a>
+    <a class="back-link" href="${base}#projects"><span class="icon-grid" aria-hidden="true"></span>${escape(words.allProjects)}</a>
     <div class="detail-hero">
       <div class="detail-intro">
         <h1>${projectName(project, language)}</h1>
@@ -100,39 +97,47 @@ function detailPage(language, base, project) {
   </main>`;
 }
 
-async function writePage(language, project) {
+function pageCopy(language, base, project) {
   const words = languages[language];
-  const path = pagePath(language, project);
-  const base = '../'.repeat(path.split('/').filter(Boolean).length) || './';
-  const title = project ? `${projectName(project, language)} · ${escape(words.name)}` : `${escape(words.name)} · ${escape(words.portfolio)}`;
-  const description = project ? copyText(project.summary, language) : words.meta;
-  const output = new URL(`${path}index.html`, import.meta.url);
+  const title = project ? `${project.name[language]} · ${words.name}` : `${words.name} · ${words.portfolio}`;
+  const description = (project ? [].concat(copyText(project.summary, language)).join(' ') : words.meta)
+    .replace(/\s+/g, ' ').trim();
+  const body = `<a class="skip-link" href="#content">${escape(words.skip)}</a>
+  ${project ? detailPage(language, base, project) : homePage(language, base)}
+  ${footer(language, base, project)}`;
+  return { title, description, body };
+}
+
+async function writePage(project) {
+  const path = project ? `projects/${project.slug}/` : '';
+  const base = project ? '../../' : './';
+  const english = pageCopy('en', base, project);
+  const hungarian = pageCopy('hu', base, project);
+  const output = new URL(`../${path}index.html`, import.meta.url);
   await mkdir(new URL('./', output), { recursive: true });
   await writeFile(output, `<!doctype html>
-<html lang="${language}">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="${escape(description)}">
+  <meta name="description" content="${escape(english.description)}">
   <meta name="theme-color" content="#080b16">
-  <title>${title}</title>
+  <title>${escape(english.title)}</title>
   <link rel="icon" href="${base}${escape(profile.avatar)}" type="image/webp">
-  <link rel="stylesheet" href="${base}assets/portfolio.css">
-  <script src="${base}assets/galaxy.js" defer></script>
-${project ? '' : `  <script src="${base}assets/dashboard.js" defer></script>`}
-  ${Object.keys(languages).map((locale) => `<link rel="alternate" hreflang="${locale}" href="${base}${pagePath(locale, project)}">`).join('\n  ')}
+  <link rel="stylesheet" href="${base}src/assets/portfolio.css">
+  <script src="${base}src/assets/galaxy.js" defer></script>
+${project ? '' : `  <script src="${base}src/assets/dashboard.js" defer></script>`}
+  <script src="${base}src/assets/language.js" defer></script>
 </head>
 <body>
-  <canvas class="galaxy-map" aria-hidden="true"></canvas>
-  <a class="skip-link" href="#content">${escape(words.skip)}</a>
-  ${project ? detailPage(language, base, project) : homePage(language, base)}
-${footer(language, base, project)}
+  <canvas class="galaxy-map" data-starfield="${escape(JSON.stringify(starfield))}" aria-hidden="true"></canvas>
+  ${english.body}
+  <template id="hungarian-page" data-title="${escape(hungarian.title)}" data-description="${escape(hungarian.description)}">
+    ${hungarian.body}
+  </template>
 </body>
 </html>
 `);
 }
 
-await Promise.all(Object.keys(languages).flatMap((language) => [
-  writePage(language),
-  ...projects.map((project) => writePage(language, project)),
-]));
+await Promise.all([writePage(), ...projects.map(writePage)]);
