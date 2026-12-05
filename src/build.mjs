@@ -48,13 +48,13 @@ ${project ? `      <a class="footer-email" id="contact" href="mailto:${escape(pr
 function projectCard(project, language) {
   const name = projectName(project, language);
   const featured = project.slug === profile.featuredProject ? ' project-card-featured' : '';
-  return `<a class="project-card${featured}" href="projects/${project.slug}/" aria-label="${name}">
+  return `<article class="project-card${featured}">
     ${projectArt(project.artwork)}
     <div class="card-content">
-      <h3>${name}</h3>
+      <h3><a class="project-detail-link" href="projects/${project.slug}/">${name}</a></h3>
       ${paragraph(project.summary, language)}
-${project.displayUrl ? `      <span class="project-url">${escape(project.url)}</span>\n` : ''}    </div>
-  </a>`;
+${project.displayUrl ? `      <a class="project-url" href="${escape(project.url)}" target="_blank" rel="noopener">${escape(project.url)}</a>\n` : ''}    </div>
+  </article>`;
 }
 
 function homePage(language, base) {

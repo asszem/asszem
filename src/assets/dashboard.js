@@ -17,10 +17,11 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let opening = false;
 
 document.addEventListener('click', async (event) => {
-  const card = event.target.closest('.project-grid .project-card');
-  if (!card || event.defaultPrevented || event.button !== 0 ||
+  const link = event.target.closest('.project-grid .project-detail-link');
+  if (!link || event.defaultPrevented || event.button !== 0 ||
       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
+  const card = link.closest('.project-card');
   const selection = window.getSelection();
   if (selection && !selection.isCollapsed && selection.containsNode(card, true)) {
     event.preventDefault();
@@ -59,6 +60,6 @@ document.addEventListener('click', async (event) => {
   } finally {
     book.remove();
     opening = false;
-    location.assign(card.href);
+    location.assign(link.href);
   }
 });
