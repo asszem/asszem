@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Oláh András webes projektjei, játékai és kísérletei.">
-  <meta name="theme-color" content="#fafbf9">
+  <meta name="theme-color" content="#f4f3ef">
   <title>Oláh András · Portfólió</title>
   <link rel="icon" href="../assets/andras-avatar.webp" type="image/webp">
   <link rel="stylesheet" href="../assets/portfolio.css">
+  <script src="../assets/dashboard.js" defer></script>
   <link rel="alternate" hreflang="en" href="../">
   <link rel="alternate" hreflang="hu" href="../hu/">
 </head>
@@ -23,27 +24,22 @@
       </nav>
     </div>
   </header>
-  <main id="content" tabindex="-1">
-    <section class="container hero" aria-labelledby="intro-heading">
-      <div class="hero-content">
-        <p class="hero-role"><span aria-hidden="true"></span>Szoftverfejlesztő</p>
-        <h1 id="intro-heading">Szia,<br> <span class="hero-name">Oláh András</span> <span class="greeting-tail">vagyok.</span></h1>
-        <p lang="la" class="intro-copy">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum vel ligula at velit facilisis pretium.</p>
-        <ul class="social-links">
-          <li><a href="https://bsky.app/profile/asszem.bsky.social">Bluesky</a></li>
-          <li><a href="https://www.threads.com/@asszem">Threads</a></li>
-          <li><a href="https://www.facebook.com/olahandras78/">Facebook</a></li>
-          <li><a href="https://www.linkedin.com/in/olahandras78/">LinkedIn</a></li>
-          <li><a href="https://github.com/asszem">GitHub</a></li>
-          <li><a class="email-chip" href="mailto:andras@example.com"><span class="icon-mail" aria-hidden="true"></span>E-mail</a></li>
-        </ul>
+  <main id="content" class="container dashboard" tabindex="-1">
+    <section class="profile-panel" aria-labelledby="intro-heading">
+      <img class="profile-avatar" src="../assets/andras-avatar.webp" width="1000" height="1000" alt="Oláh András">
+      <div class="profile-copy">
+        <h1 id="intro-heading">Oláh András</h1>
+        <p class="profile-role">Szoftverfejlesztő</p>
+        <p lang="la" class="profile-intro">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum vel ligula at velit facilisis pretium.</p>
       </div>
-      <div class="portrait-panel">
-        <div class="portrait-frame">
-          <img src="../assets/andras-avatar.webp" width="1000" height="1000" alt="Oláh András" fetchpriority="high">
-          <a class="portrait-credit" href="https://bsky.app/profile/asszem.bsky.social">@asszem.bsky.social</a>
-        </div>
-      </div>
+      <ul class="social-links" id="contact">
+        <li><a href="https://bsky.app/profile/asszem.bsky.social" aria-label="Bluesky" title="Bluesky"><img src="../assets/bluesky.svg" width="17" height="17" alt=""></a></li>
+        <li><a href="https://www.threads.com/@asszem" aria-label="Threads" title="Threads"><img src="../assets/threads.svg" width="17" height="17" alt=""></a></li>
+        <li><a href="https://www.facebook.com/olahandras78/" aria-label="Facebook" title="Facebook"><img src="../assets/facebook.svg" width="17" height="17" alt=""></a></li>
+        <li><a href="https://www.linkedin.com/in/olahandras78/" aria-label="LinkedIn" title="LinkedIn"><img src="../assets/linkedin.svg" width="17" height="17" alt=""></a></li>
+        <li><a href="https://github.com/asszem" aria-label="GitHub" title="GitHub"><img src="../assets/github.svg" width="17" height="17" alt=""></a></li>
+        <li><a class="email-chip" href="mailto:asszem78@gmail.com" aria-label="E-mail" title="asszem78@gmail.com"><span class="icon-mail" aria-hidden="true"></span></a></li>
+      </ul>
     </section>
     <section class="projects-section" id="projects" aria-labelledby="projects-heading">
       <div class="container">
@@ -150,11 +146,6 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer" id="contact">
-    <div class="container footer-inner">
-      <span>Oláh András</span>
-      <a href="mailto:andras@example.com"><span class="icon-mail" aria-hidden="true"></span>andras@example.com</a>
-    </div>
-  </footer>
+
 </body>
 </html>

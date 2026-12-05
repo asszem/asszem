@@ -1,6 +1,6 @@
 // Edit the portfolio content here, then run `node build.mjs`.
 export const profile = {
-  email: 'andras@example.com',
+  email: 'asszem78@gmail.com',
   avatar: 'assets/andras-avatar.webp',
   intro: { la: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum vel ligula at velit facilisis pretium.' },
   socials: [
@@ -15,14 +15,13 @@ export const profile = {
 export const languages = {
   en: {
     name: 'András Oláh',
-    greeting: 'Hi, I’m',
     role: 'Software developer',
     portfolio: 'Portfolio',
     meta: 'András Oláh’s portfolio of web projects, games, and experiments.',
     projects: 'Projects',
     projectCount: (count) => `${count} projects`,
     allProjects: 'All projects',
-    details: 'Project details',
+    details: 'Details',
     open: 'Open project',
     about: 'About the project',
     contact: 'Contact',
@@ -33,8 +32,6 @@ export const languages = {
   },
   hu: {
     name: 'Oláh András',
-    greeting: 'Szia,',
-    afterName: 'vagyok.',
     role: 'Szoftverfejlesztő',
     portfolio: 'Portfólió',
     meta: 'Oláh András webes projektjei, játékai és kísérletei.',

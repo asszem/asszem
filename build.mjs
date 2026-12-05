@@ -77,25 +77,18 @@ function projectCard(project, language) {
 
 function homePage(language, base) {
   const words = languages[language];
-  const name = words.afterName ? words.name : `${words.name}.`;
-  const ending = words.afterName ? ` <span class="greeting-tail">${words.afterName}</span>` : '';
-  return `<main id="content" tabindex="-1">
-    <section class="container hero" aria-labelledby="intro-heading">
-      <div class="hero-content">
-        <p class="hero-role"><span aria-hidden="true"></span>${words.role}</p>
-        <h1 id="intro-heading">${words.greeting}<br> <span class="hero-name">${name}</span>${ending}</h1>
-        ${paragraph(profile.intro, language, 'intro-copy')}
-        <ul class="social-links">
-          ${profile.socials.map(({ name, url }) => `<li><a href="${escape(url)}">${escape(name)}</a></li>`).join('\n          ')}
-          <li><a class="email-chip" href="mailto:${escape(profile.email)}"><span class="icon-mail" aria-hidden="true"></span>${words.email}</a></li>
-        </ul>
+  return `<main id="content" class="container dashboard" tabindex="-1">
+    <section class="profile-panel" aria-labelledby="intro-heading">
+      <img class="profile-avatar" src="${base}${escape(profile.avatar)}" width="1000" height="1000" alt="${words.name}">
+      <div class="profile-copy">
+        <h1 id="intro-heading">${words.name}</h1>
+        <p class="profile-role">${words.role}</p>
+        ${paragraph(profile.intro, language, 'profile-intro')}
       </div>
-      <div class="portrait-panel">
-        <div class="portrait-frame">
-          <img src="${base}${escape(profile.avatar)}" width="1000" height="1000" alt="${words.name}" fetchpriority="high">
-          <a class="portrait-credit" href="${escape(profile.socials[0].url)}">@asszem.bsky.social</a>
-        </div>
-      </div>
+      <ul class="social-links" id="contact">
+        ${profile.socials.map(({ name, url }) => `<li><a href="${escape(url)}" aria-label="${escape(name)}" title="${escape(name)}"><img src="${base}assets/${name.toLowerCase()}.svg" width="17" height="17" alt=""></a></li>`).join('\n        ')}
+        <li><a class="email-chip" href="mailto:${escape(profile.email)}" aria-label="${words.email}" title="${escape(profile.email)}"><span class="icon-mail" aria-hidden="true"></span></a></li>
+      </ul>
     </section>
     <section class="projects-section" id="projects" aria-labelledby="projects-heading">
       <div class="container">
@@ -144,16 +137,17 @@ async function writePage(language, project) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(description)}">
-  <meta name="theme-color" content="#fafbf9">
+  <meta name="theme-color" content="#f4f3ef">
   <title>${title}</title>
   <link rel="icon" href="${base}${escape(profile.avatar)}" type="image/webp">
   <link rel="stylesheet" href="${base}assets/portfolio.css">
+${project ? '' : `  <script src="${base}assets/dashboard.js" defer></script>`}
   ${Object.keys(languages).map((locale) => `<link rel="alternate" hreflang="${locale}" href="${base}${pagePath(locale, project)}">`).join('\n  ')}
 </head>
 <body>
   ${header(language, base, project)}
   ${project ? detailPage(language, base, project) : homePage(language, base)}
-  ${footer(language)}
+${project ? footer(language) : ''}
 </body>
 </html>
 `);

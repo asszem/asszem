@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="András Oláh’s portfolio of web projects, games, and experiments.">
-  <meta name="theme-color" content="#fafbf9">
+  <meta name="theme-color" content="#f4f3ef">
   <title>András Oláh · Portfolio</title>
   <link rel="icon" href="./assets/andras-avatar.webp" type="image/webp">
   <link rel="stylesheet" href="./assets/portfolio.css">
+  <script src="./assets/dashboard.js" defer></script>
   <link rel="alternate" hreflang="en" href="./">
   <link rel="alternate" hreflang="hu" href="./hu/">
 </head>
@@ -23,27 +24,22 @@
       </nav>
     </div>
   </header>
-  <main id="content" tabindex="-1">
-    <section class="container hero" aria-labelledby="intro-heading">
-      <div class="hero-content">
-        <p class="hero-role"><span aria-hidden="true"></span>Software developer</p>
-        <h1 id="intro-heading">Hi, I’m<br> <span class="hero-name">András Oláh.</span></h1>
-        <p lang="la" class="intro-copy">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum vel ligula at velit facilisis pretium.</p>
-        <ul class="social-links">
-          <li><a href="https://bsky.app/profile/asszem.bsky.social">Bluesky</a></li>
-          <li><a href="https://www.threads.com/@asszem">Threads</a></li>
-          <li><a href="https://www.facebook.com/olahandras78/">Facebook</a></li>
-          <li><a href="https://www.linkedin.com/in/olahandras78/">LinkedIn</a></li>
-          <li><a href="https://github.com/asszem">GitHub</a></li>
-          <li><a class="email-chip" href="mailto:andras@example.com"><span class="icon-mail" aria-hidden="true"></span>Email</a></li>
-        </ul>
+  <main id="content" class="container dashboard" tabindex="-1">
+    <section class="profile-panel" aria-labelledby="intro-heading">
+      <img class="profile-avatar" src="./assets/andras-avatar.webp" width="1000" height="1000" alt="András Oláh">
+      <div class="profile-copy">
+        <h1 id="intro-heading">András Oláh</h1>
+        <p class="profile-role">Software developer</p>
+        <p lang="la" class="profile-intro">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum vel ligula at velit facilisis pretium.</p>
       </div>
-      <div class="portrait-panel">
-        <div class="portrait-frame">
-          <img src="./assets/andras-avatar.webp" width="1000" height="1000" alt="András Oláh" fetchpriority="high">
-          <a class="portrait-credit" href="https://bsky.app/profile/asszem.bsky.social">@asszem.bsky.social</a>
-        </div>
-      </div>
+      <ul class="social-links" id="contact">
+        <li><a href="https://bsky.app/profile/asszem.bsky.social" aria-label="Bluesky" title="Bluesky"><img src="./assets/bluesky.svg" width="17" height="17" alt=""></a></li>
+        <li><a href="https://www.threads.com/@asszem" aria-label="Threads" title="Threads"><img src="./assets/threads.svg" width="17" height="17" alt=""></a></li>
+        <li><a href="https://www.facebook.com/olahandras78/" aria-label="Facebook" title="Facebook"><img src="./assets/facebook.svg" width="17" height="17" alt=""></a></li>
+        <li><a href="https://www.linkedin.com/in/olahandras78/" aria-label="LinkedIn" title="LinkedIn"><img src="./assets/linkedin.svg" width="17" height="17" alt=""></a></li>
+        <li><a href="https://github.com/asszem" aria-label="GitHub" title="GitHub"><img src="./assets/github.svg" width="17" height="17" alt=""></a></li>
+        <li><a class="email-chip" href="mailto:asszem78@gmail.com" aria-label="Email" title="asszem78@gmail.com"><span class="icon-mail" aria-hidden="true"></span></a></li>
+      </ul>
     </section>
     <section class="projects-section" id="projects" aria-labelledby="projects-heading">
       <div class="container">
@@ -63,7 +59,7 @@
       <h3>Ma megcsinálom</h3>
       <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
       <div class="card-actions">
-        <a href="projects/ma-megcsinalom/" aria-label="Ma megcsinálom · Project details">Project details</a>
+        <a href="projects/ma-megcsinalom/" aria-label="Ma megcsinálom · Details">Details</a>
         <a class="direct-link" href="https://mamegcsinalom.hu/" aria-label="Ma megcsinálom · Open project"><span class="icon-link" aria-hidden="true"></span>Open project</a>
       </div>
     </div>
@@ -74,7 +70,7 @@
       <h3>Hexcell</h3>
       <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
       <div class="card-actions">
-        <a href="projects/hexcell/" aria-label="Hexcell · Project details">Project details</a>
+        <a href="projects/hexcell/" aria-label="Hexcell · Details">Details</a>
         <a class="direct-link" href="https://hexcell.hu/" aria-label="Hexcell · Open project"><span class="icon-link" aria-hidden="true"></span>Open project</a>
       </div>
     </div>
@@ -85,7 +81,7 @@
       <h3>Böbblitz</h3>
       <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
       <div class="card-actions">
-        <a href="projects/bobblitz/" aria-label="Böbblitz · Project details">Project details</a>
+        <a href="projects/bobblitz/" aria-label="Böbblitz · Details">Details</a>
         <a class="direct-link" href="https://asszem.github.io/bobblitz/" aria-label="Böbblitz · Open project"><span class="icon-link" aria-hidden="true"></span>Open project</a>
       </div>
     </div>
@@ -100,7 +96,7 @@
       <h3>Matrix multiplication</h3>
       <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
       <div class="card-actions">
-        <a href="projects/matrix-multiplication/" aria-label="Matrix multiplication · Project details">Project details</a>
+        <a href="projects/matrix-multiplication/" aria-label="Matrix multiplication · Details">Details</a>
         <a class="direct-link" href="https://asszem.github.io/matrix-multiplication/" aria-label="Matrix multiplication · Open project"><span class="icon-link" aria-hidden="true"></span>Open project</a>
       </div>
     </div>
@@ -111,7 +107,7 @@
       <h3>Hexrex</h3>
       <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
       <div class="card-actions">
-        <a href="projects/hexrex/" aria-label="Hexrex · Project details">Project details</a>
+        <a href="projects/hexrex/" aria-label="Hexrex · Details">Details</a>
         <a class="direct-link" href="https://asszem.github.io/hexrex/" aria-label="Hexrex · Open project"><span class="icon-link" aria-hidden="true"></span>Open project</a>
       </div>
     </div>
@@ -126,7 +122,7 @@
       <h3>Vectorion</h3>
       <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
       <div class="card-actions">
-        <a href="projects/vectorion/" aria-label="Vectorion · Project details">Project details</a>
+        <a href="projects/vectorion/" aria-label="Vectorion · Details">Details</a>
         <a class="direct-link" href="https://asszem.github.io/vectorion/" aria-label="Vectorion · Open project"><span class="icon-link" aria-hidden="true"></span>Open project</a>
       </div>
     </div>
@@ -141,7 +137,7 @@
       <h3>Games sandbox</h3>
       <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
       <div class="card-actions">
-        <a href="projects/games-sandbox/" aria-label="Games sandbox · Project details">Project details</a>
+        <a href="projects/games-sandbox/" aria-label="Games sandbox · Details">Details</a>
         <a class="direct-link" href="https://asszem.github.io/game-sandbox/" aria-label="Games sandbox · Open project"><span class="icon-link" aria-hidden="true"></span>Open project</a>
       </div>
     </div>
@@ -150,11 +146,6 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer" id="contact">
-    <div class="container footer-inner">
-      <span>András Oláh</span>
-      <a href="mailto:andras@example.com"><span class="icon-mail" aria-hidden="true"></span>andras@example.com</a>
-    </div>
-  </footer>
+
 </body>
 </html>
