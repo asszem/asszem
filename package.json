@@ -1,0 +1,11 @@
+{
+  "name": "asszem-portfolio",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "email": "asszem78@gmail.com",
+  "avatar": "assets/andras-avatar.webp",
+  "featuredProject": "ma-megcsinalom",
+  "socials": [
+    {
+      "name": "Bluesky",
+      "url": "https://bsky.app/profile/asszem.bsky.social",
+      "icon": "assets/bluesky.svg"
+    },
+    {
+      "name": "Threads",
+      "url": "https://www.threads.com/@asszem",
+      "icon": "assets/threads.svg"
+    },
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/olahandras78/",
+      "icon": "assets/facebook.svg"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/olahandras78/",
+      "icon": "assets/linkedin.svg"
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com/asszem",
+      "icon": "assets/github.svg"
+    }
+  ]
+}

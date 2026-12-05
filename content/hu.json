@@ -1,0 +1,56 @@
+{
+  "profile": {
+    "name": "Oláh András",
+    "role": "Vibe Coding for Fun",
+    "intro": "Szoftverfejlesztő, ex-pszichológus, poliamor, gamer, liberális kocka."
+  },
+  "meta": "Oláh András webes projektjei, játékai és kísérletei.",
+  "ui": {
+    "portfolio": "Portfólió",
+    "projects": "Projektek",
+    "allProjects": "Összes projekt",
+    "open": "Megnyitás",
+    "about": "A projektről",
+    "contact": "Kapcsolat",
+    "navigation": "Főmenü",
+    "language": "Az oldal nyelve",
+    "skip": "Ugrás a tartalomra"
+  },
+  "projects": {
+    "ma-megcsinalom": {
+      "name": "Ma megcsinálom",
+      "summary": null,
+      "description": null
+    },
+    "hexcell": {
+      "name": "Hexcell",
+      "summary": null,
+      "description": null
+    },
+    "bobblitz": {
+      "name": "Böbblitz",
+      "summary": null,
+      "description": null
+    },
+    "matrix-multiplication": {
+      "name": "Mátrixszorzás",
+      "summary": null,
+      "description": null
+    },
+    "hexrex": {
+      "name": "Hexrex",
+      "summary": null,
+      "description": null
+    },
+    "vectorion": {
+      "name": "Vectorion",
+      "summary": null,
+      "description": null
+    },
+    "games-sandbox": {
+      "name": "Games sandbox",
+      "summary": null,
+      "description": null
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "profile": {
+    "name": "András Oláh",
+    "role": "Software developer",
+    "intro": "Software developer, former psychologist, polyamorous, casual gamer, liberal nerd."
+  },
+  "meta": "András Oláh’s portfolio of web projects, games, and experiments.",
+  "ui": {
+    "portfolio": "Portfolio",
+    "projects": "Projects",
+    "allProjects": "All projects",
+    "open": "Open project",
+    "about": "About the project",
+    "contact": "Contact",
+    "navigation": "Main navigation",
+    "language": "Site language",
+    "skip": "Skip to content"
+  },
+  "projects": {
+    "ma-megcsinalom": {
+      "name": "Ma megcsinálom",
+      "summary": null,
+      "description": null
+    },
+    "hexcell": {
+      "name": "Hexcell",
+      "summary": null,
+      "description": null
+    },
+    "bobblitz": {
+      "name": "Böbblitz",
+      "summary": null,
+      "description": null
+    },
+    "matrix-multiplication": {
+      "name": "Matrix multiplication",
+      "summary": null,
+      "description": null
+    },
+    "hexrex": {
+      "name": "Hexrex",
+      "summary": null,
+      "description": null
+    },
+    "vectorion": {
+      "name": "Vectorion",
+      "summary": null,
+      "description": null
+    },
+    "games-sandbox": {
+      "name": "Games sandbox",
+      "summary": null,
+      "description": null
+    }
+  }
+}
