@@ -25,10 +25,11 @@ jobs:
           build_dir=$(mktemp -d)
           cp -R src content configuration "$build_dir/"
           node "$build_dir/src/build.mjs"
-          mkdir -p _site/src/assets
+          mkdir -p _site/src/js
           cp "$build_dir/index.html" .nojekyll _site/
-          cp -R "$build_dir/projects" _site/
-          cp src/assets/*.{css,js,svg,txt,webp,woff2} _site/src/assets/
+          cp -R "$build_dir/projects" "$build_dir/contact" _site/
+          cp -R src/assets src/css _site/src/
+          cp src/js/*.js _site/src/js/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

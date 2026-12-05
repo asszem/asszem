@@ -8,10 +8,23 @@ or template file to rebuild the pages and refresh the browser automatically.
 
 ## Portfolio maintenance
 
-Edit `configuration/site.json` for contact details and the featured project. Edit
-`configuration/project-cards.json` for project order, URLs, artwork identifiers, and
+Edit `configuration/profile-card.json` for the profile card’s email, avatar,
+and social links on the Contact page. In `configuration/header.json`, toggle
+which header fields are visible. Edit the localized `header.title`,
+`header.subtitle`, and `header.quote` fields in the language files. A `null`
+value hides that field. Edit
+`configuration/project-cards.json` for project order, URLs, asset paths, and
 the `displayUrl` card option. Set `displayUrl` to `true` to show a project's URL
-at the bottom of its card.
+at the bottom of its card. Each project has an `artwork/` and `screenshots/`
+folder under `src/assets/projects/<slug>/`. The build uses the first image in the artwork folder in filename order.
+List screenshot paths separately. Set `artworkPosition` to `top`, `bottom`,
+`left`, `right`, or `none` to control how the image appears on the homepage pill.
+
+Set `featured` to `true` to move a card ahead of the other projects and show
+a badge. On wider screens, `cardSize` sets the card width. Use `small` for
+half the standard grid span, `medium` for the standard span, `big` for
+one and a half times that span, or `auto` to fit the content within a
+standard grid slot.
 
 Use `\n` inside a JSON string to start a new paragraph in an introduction or
 summary, for example `"intro": "First line.\nSecond line."`. Project descriptions

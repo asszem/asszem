@@ -2,43 +2,68 @@
   {
     "slug": "ma-megcsinalom",
     "url": "https://mamegcsinalom.hu/",
-    "artwork": "ma-megcsinalom",
-    "displayUrl": true
+    "displayUrl": true,
+    "screenshots": [],
+    "artworkPosition": "left",
+    "featured": true,
+    "cardSize": "big"
   },
   {
     "slug": "hexcell",
     "url": "https://hexcell.hu/",
-    "artwork": "hexcell",
-    "displayUrl": false
+    "displayUrl": true,
+    "screenshots": [
+      "src/assets/projects/hexcell/screenshots/HexCell-Full-Game-Screen.png"
+    ],
+    "artworkPosition": "top",
+    "featured": false,
+    "cardSize": "medium"
   },
   {
     "slug": "bobblitz",
     "url": "https://asszem.github.io/bobblitz/",
-    "artwork": "bobblitz",
-    "displayUrl": false
+    "displayUrl": true,
+    "screenshots": [
+      "src/assets/projects/bobblitz/screenshots/Game-Screen.png"
+    ],
+    "artworkPosition": "left",
+    "featured": false,
+    "cardSize": "auto"
   },
   {
     "slug": "matrix-multiplication",
     "url": "https://asszem.github.io/matrix-multiplication/",
-    "artwork": "matrix-multiplication",
-    "displayUrl": false
+    "displayUrl": true,
+    "screenshots": [],
+    "artworkPosition": "bottom",
+    "featured": false,
+    "cardSize": "medium"
   },
   {
     "slug": "hexrex",
     "url": "https://asszem.github.io/hexrex/",
-    "artwork": "hexrex",
-    "displayUrl": false
+    "displayUrl": true,
+    "screenshots": [],
+    "artworkPosition": "right",
+    "featured": false,
+    "cardSize": "auto"
   },
   {
     "slug": "vectorion",
     "url": "https://asszem.github.io/vectorion/",
-    "artwork": "vectorion",
-    "displayUrl": false
+    "displayUrl": true,
+    "screenshots": [],
+    "artworkPosition": "top",
+    "featured": false,
+    "cardSize": "medium"
   },
   {
     "slug": "games-sandbox",
     "url": "https://asszem.github.io/game-sandbox/",
-    "artwork": "games-sandbox",
-    "displayUrl": false
+    "displayUrl": false,
+    "screenshots": [],
+    "artworkPosition": "right",
+    "featured": false,
+    "cardSize": "medium"
   }
 ]

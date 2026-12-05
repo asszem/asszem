@@ -7,227 +7,199 @@
   <meta name="theme-color" content="#080b16">
   <title>András Oláh · Portfolio</title>
   <link rel="icon" href="./src/assets/andras-avatar.webp" type="image/webp">
-  <link rel="stylesheet" href="./src/assets/portfolio.css">
-  <script src="./src/assets/galaxy.js" defer></script>
-  <script src="./src/assets/dashboard.js" defer></script>
-  <script src="./src/assets/language.js" defer></script>
+  <link rel="stylesheet" href="./src/css/portfolio.css">
+  <script src="./src/js/galaxy.js" defer></script>
+  <script src="./src/js/dashboard.js" defer></script>
+  <script src="./src/js/language.js" defer></script>
 </head>
 <body>
   <canvas class="galaxy-map" data-starfield="{&quot;colors&quot;:[&quot;197, 216, 255&quot;,&quot;225, 233, 255&quot;,&quot;247, 215, 187&quot;,&quot;205, 194, 255&quot;,&quot;177, 218, 228&quot;],&quot;galaxies&quot;:[{&quot;x&quot;:0.57,&quot;y&quot;:0.44,&quot;size&quot;:0.48,&quot;tilt&quot;:-0.52,&quot;tint&quot;:&quot;105, 127, 219&quot;,&quot;arms&quot;:3},{&quot;x&quot;:0.15,&quot;y&quot;:0.22,&quot;size&quot;:0.14,&quot;tilt&quot;:0.42,&quot;tint&quot;:&quot;158, 109, 188&quot;,&quot;arms&quot;:2},{&quot;x&quot;:0.84,&quot;y&quot;:0.78,&quot;size&quot;:0.18,&quot;tilt&quot;:0.64,&quot;tint&quot;:&quot;87, 154, 179&quot;,&quot;arms&quot;:2}],&quot;starSpacing&quot;:10,&quot;connectionColor&quot;:&quot;133, 155, 193&quot;,&quot;connectionOpacity&quot;:0.18}" aria-hidden="true"></canvas>
   <a class="skip-link" href="#content">Skip to content</a>
-  <main id="content" class="container dashboard" tabindex="-1">
-    <section class="profile-panel" aria-labelledby="intro-heading">
-      <img class="profile-avatar" src="./src/assets/andras-avatar.webp" width="1000" height="1000" alt="András Oláh">
-      <div class="profile-copy">
-        <h1 id="intro-heading">András Oláh</h1>
-        <p class="profile-role">Software developer</p>
-        <p class="profile-intro">Software developer, former psychologist, polyamorous, casual gamer, liberal nerd.</p>
-        <a class="profile-email" id="contact" href="mailto:asszem78@gmail.com">asszem78@gmail.com</a>
-      </div>
-      <ul class="social-links">
-        <li><a href="https://bsky.app/profile/asszem.bsky.social" aria-label="Bluesky" title="Bluesky"><img src="./src/assets/bluesky.svg" width="17" height="17" alt=""></a></li>
-        <li><a href="https://www.threads.com/@asszem" aria-label="Threads" title="Threads"><img src="./src/assets/threads.svg" width="17" height="17" alt=""></a></li>
-        <li><a href="https://www.facebook.com/olahandras78/" aria-label="Facebook" title="Facebook"><img src="./src/assets/facebook.svg" width="17" height="17" alt=""></a></li>
-        <li><a href="https://www.linkedin.com/in/olahandras78/" aria-label="LinkedIn" title="LinkedIn"><img src="./src/assets/linkedin.svg" width="17" height="17" alt=""></a></li>
-        <li><a href="https://github.com/asszem" aria-label="GitHub" title="GitHub"><img src="./src/assets/github.svg" width="17" height="17" alt=""></a></li>
-      </ul>
-    </section>
-    <section class="project-grid" id="projects" aria-label="Projects">
-      <article class="project-card project-card-featured">
-    <div class="project-art art-ma-megcsinalom" aria-hidden="true"><div class="task-sheet">
-    <div class="sheet-heading"><i></i><i></i><i></i></div>
-    <div class="task-line"><i class="checked"></i><b></b></div>
-    <div class="task-line"><i></i><b></b></div>
-    <div class="task-line"><i></i><b></b></div>
-  </div></div>
-    <div class="card-content">
-      <h3><a class="project-detail-link" href="projects/ma-megcsinalom/">Ma megcsinálom</a></h3>
-      <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      <a class="project-url" href="https://mamegcsinalom.hu/" target="_blank" rel="noopener">https://mamegcsinalom.hu/</a>
-    </div>
-  </article>
-      <article class="project-card">
-    <div class="project-art art-hexcell" aria-hidden="true"><div class="honeycomb"><i class="cell " style="--x:35%;--y:29%"></i><i class="cell bright" style="--x:50%;--y:29%"></i><i class="cell " style="--x:65%;--y:29%"></i><i class="cell " style="--x:27.5%;--y:50%"></i><i class="cell bright" style="--x:42.5%;--y:50%"></i><i class="cell light" style="--x:57.5%;--y:50%"></i><i class="cell " style="--x:72.5%;--y:50%"></i><i class="cell " style="--x:35%;--y:71%"></i><i class="cell " style="--x:50%;--y:71%"></i><i class="cell bright" style="--x:65%;--y:71%"></i></div></div>
-    <div class="card-content">
-      <h3><a class="project-detail-link" href="projects/hexcell/">Hexcell</a></h3>
-      <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-    </div>
-  </article>
-      <article class="project-card">
-    <div class="project-art art-bobblitz" aria-hidden="true"><div class="bubbles"><i class="cell purple" style="--x:35%;--y:31%"></i><i class="cell purple" style="--x:48%;--y:23%"></i><i class="cell peach" style="--x:64%;--y:32%"></i><i class="cell peach" style="--x:73%;--y:52%"></i><i class="cell pink" style="--x:27%;--y:53%"></i><i class="cell purple" style="--x:42%;--y:52%"></i><i class="cell pink" style="--x:58%;--y:52%"></i><i class="cell pink" style="--x:36%;--y:74%"></i><i class="cell peach" style="--x:50%;--y:76%"></i><i class="cell purple" style="--x:65%;--y:72%"></i></div></div>
-    <div class="card-content">
-      <h3><a class="project-detail-link" href="projects/bobblitz/">Böbblitz</a></h3>
-      <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-    </div>
-  </article>
-      <article class="project-card">
-    <div class="project-art art-matrix-multiplication" aria-hidden="true"><div class="equation">
-    <div class="matrix matrix-first"><b>2</b><b>1</b><b>0</b><b>3</b></div>
-    <span>×</span>
-    <div class="matrix matrix-second"><b>1</b><b>4</b><b>2</b><b>0</b></div>
-  </div></div>
-    <div class="card-content">
-      <h3><a class="project-detail-link" href="projects/matrix-multiplication/">Matrix multiplication</a></h3>
-      <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-    </div>
-  </article>
-      <article class="project-card">
-    <div class="project-art art-hexrex" aria-hidden="true"><div class="game-board"><i class="cell terrain" style="--x:35%;--y:28%"></i><i class="cell forest" style="--x:50%;--y:28%"></i><i class="cell terrain" style="--x:65%;--y:28%"></i><i class="cell forest" style="--x:27.5%;--y:49%"></i><i class="cell terrain fort" style="--x:42.5%;--y:49%"></i><i class="cell sand" style="--x:57.5%;--y:49%"></i><i class="cell sea" style="--x:72.5%;--y:49%"></i><i class="cell terrain" style="--x:35%;--y:70%"></i><i class="cell forest" style="--x:50%;--y:70%"></i><i class="cell sea" style="--x:65%;--y:70%"></i></div></div>
-    <div class="card-content">
-      <h3><a class="project-detail-link" href="projects/hexrex/">Hexrex</a></h3>
-      <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-    </div>
-  </article>
-      <article class="project-card">
-    <div class="project-art art-vectorion" aria-hidden="true"><div class="plot">
-    <i class="axis horizontal"></i><i class="axis vertical"></i>
-    <i class="vector vector-one"></i><i class="vector vector-two"></i>
-    <i class="plot-origin"></i>
-  </div></div>
-    <div class="card-content">
-      <h3><a class="project-detail-link" href="projects/vectorion/">Vectorion</a></h3>
-      <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-    </div>
-  </article>
-      <article class="project-card">
-    <div class="project-art art-games-sandbox" aria-hidden="true"><div class="pixel-art">
-    <div class="gamepad"><i></i><b></b><b></b></div>
-    <i class="spark spark-one"></i><i class="spark spark-two"></i>
-    <i class="spark spark-three"></i>
-  </div></div>
-    <div class="card-content">
-      <h3><a class="project-detail-link" href="projects/games-sandbox/">Games sandbox</a></h3>
-      <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-    </div>
-  </article>
-    </section>
-  </main>
-  <footer class="site-footer">
-    <div class="container footer-inner">
-
-      <nav class="footer-nav" aria-label="Main navigation">
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-identity"><img class="header-avatar" src="./src/assets/andras-avatar.webp" width="36" height="36" alt=""><div class="header-copy"><a class="header-title" href="./">András Oláh</a><p class="header-subtitle">Web projects, games, and experiments</p></div></div>
+      <nav class="header-nav" aria-label="Main navigation">
         <a href="./#projects">Projects</a>
-        <a href="#contact">Contact</a>
+        <a href="./contact/">Contact</a>
         <div class="language-switch" role="group" aria-label="Site language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="hu" lang="hu" aria-label="Magyar" aria-pressed="false">HU</button></div>
       </nav>
     </div>
-  </footer>
-  <template id="hungarian-page" data-title="Oláh András · Portfólió" data-description="Oláh András webes projektjei, játékai és kísérletei.">
-    <a class="skip-link" href="#content">Ugrás a tartalomra</a>
+  </header>
   <main id="content" class="container dashboard" tabindex="-1">
-    <section class="profile-panel" aria-labelledby="intro-heading">
-      <img class="profile-avatar" src="./src/assets/andras-avatar.webp" width="1000" height="1000" alt="Oláh András">
-      <div class="profile-copy">
-        <h1 id="intro-heading">Oláh András</h1>
-        <p class="profile-role">Vibe Coding for Fun</p>
-        <p class="profile-intro">Szoftverfejlesztő, ex-pszichológus, poliamor, gamer, liberális kocka.</p>
-        <a class="profile-email" id="contact" href="mailto:asszem78@gmail.com">asszem78@gmail.com</a>
+    <section class="project-grid" id="projects" aria-label="Projects">
+      <article class="project-card project-card-featured card-size-big artwork-left">
+    <div class="card-main">
+      <div class="project-art project-art-ma-megcsinalom"><img src="./src/assets/projects/ma-megcsinalom/artwork/Mobile-Open-Day.png" alt=""></div>
+      <div class="card-content">
+      <span class="featured-badge">Featured</span>
+        <h3><a class="project-detail-link" href="projects/ma-megcsinalom/">Ma megcsinálom</a></h3>
+        <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
       </div>
-      <ul class="social-links">
-        <li><a href="https://bsky.app/profile/asszem.bsky.social" aria-label="Bluesky" title="Bluesky"><img src="./src/assets/bluesky.svg" width="17" height="17" alt=""></a></li>
-        <li><a href="https://www.threads.com/@asszem" aria-label="Threads" title="Threads"><img src="./src/assets/threads.svg" width="17" height="17" alt=""></a></li>
-        <li><a href="https://www.facebook.com/olahandras78/" aria-label="Facebook" title="Facebook"><img src="./src/assets/facebook.svg" width="17" height="17" alt=""></a></li>
-        <li><a href="https://www.linkedin.com/in/olahandras78/" aria-label="LinkedIn" title="LinkedIn"><img src="./src/assets/linkedin.svg" width="17" height="17" alt=""></a></li>
-        <li><a href="https://github.com/asszem" aria-label="GitHub" title="GitHub"><img src="./src/assets/github.svg" width="17" height="17" alt=""></a></li>
-      </ul>
-    </section>
-    <section class="project-grid" id="projects" aria-label="Projektek">
-      <article class="project-card project-card-featured">
-    <div class="project-art art-ma-megcsinalom" aria-hidden="true"><div class="task-sheet">
-    <div class="sheet-heading"><i></i><i></i><i></i></div>
-    <div class="task-line"><i class="checked"></i><b></b></div>
-    <div class="task-line"><i></i><b></b></div>
-    <div class="task-line"><i></i><b></b></div>
-  </div></div>
-    <div class="card-content">
-      <h3><a class="project-detail-link" href="projects/ma-megcsinalom/">Ma Megcsinálom!</a></h3>
-      <p>A Ma megcsinálom! egy egyszerű napi fókuszalkalmazás.</p>
-<p>Ellentétben a hagyományos todo appokkal, a Ma Megcsinálom! szándékosan napi maximum öt feladatra van korlátozva.</p>
-<p>Miután eldöntötted, milyen feladatokat vállalsz aznapra, a listát lezárod és aznap már nem módosíthatod.</p>
-<p>Ezáltal a legfontosabb feladatok maradnak fókuszban.</p>
-<p>Másnap újra megnyithatod a listát, és új feladatokat adhatsz hozzá vagy áthozhatod a korábbi feladatokat.</p>
-<p>A Ma Megcsinálom! egy egyszerű, de hatékony eszköz a napi fókusz és produktivitás növelésére.</p>
-      <a class="project-url" href="https://mamegcsinalom.hu/" target="_blank" rel="noopener">https://mamegcsinalom.hu/</a>
     </div>
+    <a class="project-url" href="https://mamegcsinalom.hu/" target="_blank" rel="noopener">mamegcsinalom.hu/</a>
   </article>
-      <article class="project-card">
-    <div class="project-art art-hexcell" aria-hidden="true"><div class="honeycomb"><i class="cell " style="--x:35%;--y:29%"></i><i class="cell bright" style="--x:50%;--y:29%"></i><i class="cell " style="--x:65%;--y:29%"></i><i class="cell " style="--x:27.5%;--y:50%"></i><i class="cell bright" style="--x:42.5%;--y:50%"></i><i class="cell light" style="--x:57.5%;--y:50%"></i><i class="cell " style="--x:72.5%;--y:50%"></i><i class="cell " style="--x:35%;--y:71%"></i><i class="cell " style="--x:50%;--y:71%"></i><i class="cell bright" style="--x:65%;--y:71%"></i></div></div>
-    <div class="card-content">
-      <h3><a class="project-detail-link" href="projects/hexcell/">Hexcell</a></h3>
-      <p>A Hexcell egy körökre osztott stratégiai játék, amiben egy hexagonális pályán különböző sejteket tudunk irányítani.</p>
-<p>A játék célja abszolút testreszabható, sokféle win conditiont állíthatunk be magunknak. 1-6 ember vagy AI játékos játszhatja.</p>
-<p>A játékban a sejtek különböző képességekkel rendelkeznek, és a játékosoknak stratégiát kell kidolgozniuk a győzelemhez.</p>
+      <article class="project-card card-size-medium artwork-top">
+    <div class="card-main">
+      <div class="project-art project-art-hexcell"><img src="./src/assets/projects/hexcell/artwork/illustration.png" alt=""></div>
+      <div class="card-content">
+        <h3><a class="project-detail-link" href="projects/hexcell/">Hexcell</a></h3>
+        <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+      </div>
     </div>
+    <a class="project-url" href="https://hexcell.hu/" target="_blank" rel="noopener">hexcell.hu/</a>
   </article>
-      <article class="project-card">
-    <div class="project-art art-bobblitz" aria-hidden="true"><div class="bubbles"><i class="cell purple" style="--x:35%;--y:31%"></i><i class="cell purple" style="--x:48%;--y:23%"></i><i class="cell peach" style="--x:64%;--y:32%"></i><i class="cell peach" style="--x:73%;--y:52%"></i><i class="cell pink" style="--x:27%;--y:53%"></i><i class="cell purple" style="--x:42%;--y:52%"></i><i class="cell pink" style="--x:58%;--y:52%"></i><i class="cell pink" style="--x:36%;--y:74%"></i><i class="cell peach" style="--x:50%;--y:76%"></i><i class="cell purple" style="--x:65%;--y:72%"></i></div></div>
-    <div class="card-content">
-      <h3><a class="project-detail-link" href="projects/bobblitz/">Böbblitz</a></h3>
-      <p>A Böbblitz egy WordBlitz klón, ahol nem a sebességen van a hangsúly, hanem azon, hogy megtaláljuk az összes elrejtett szót a táblán.</p>
-<p>Magunk is készíthetünk feladványokat, amiket elküldhetünk ismerőseinknek, hogy próbálják megoldani.</p>
-<p>A játékban a szavak elrejtése és megtalálása is kihívást jelenthet, mivel a szavak különböző irányokban és formákban helyezkedhetnek el a táblán.</p>
+      <article class="project-card card-size-auto artwork-left">
+    <div class="card-main">
+      <div class="project-art project-art-bobblitz"><img src="./src/assets/projects/bobblitz/artwork/game-board.png" alt=""></div>
+      <div class="card-content">
+        <h3><a class="project-detail-link" href="projects/bobblitz/">Böbblitz</a></h3>
+        <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+      </div>
     </div>
+    <a class="project-url" href="https://asszem.github.io/bobblitz/" target="_blank" rel="noopener">asszem.github.io/bobblitz/</a>
   </article>
-      <article class="project-card">
-    <div class="project-art art-matrix-multiplication" aria-hidden="true"><div class="equation">
-    <div class="matrix matrix-first"><b>2</b><b>1</b><b>0</b><b>3</b></div>
-    <span>×</span>
-    <div class="matrix matrix-second"><b>1</b><b>4</b><b>2</b><b>0</b></div>
-  </div></div>
-    <div class="card-content">
-      <h3><a class="project-detail-link" href="projects/matrix-multiplication/">Mátrixszorzás</a></h3>
-      <p>A Mátrixszorzás egy egyszerű, de hatékony eszköz a mátrixok szorzásának vizualizálására.</p>
-<p>A felhasználó két mátrixot adhat meg, és a program kiszámítja a szorzatukat, miközben vizuálisan is bemutatja a folyamatot.</p>
-<p>Ez az eszköz különösen hasznos lehet a lineáris algebra tanulásában és megértésében.</p>
+      <article class="project-card card-size-medium artwork-bottom">
+    <div class="card-main">
+      <div class="project-art project-art-matrix-multiplication"><img src="./src/assets/projects/matrix-multiplication/artwork/Matrix-Artwork.png" alt=""></div>
+      <div class="card-content">
+        <h3><a class="project-detail-link" href="projects/matrix-multiplication/">Matrix multiplication</a></h3>
+        <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+      </div>
     </div>
+    <a class="project-url" href="https://asszem.github.io/matrix-multiplication/" target="_blank" rel="noopener">asszem.github.io/matrix-multiplication/</a>
   </article>
-      <article class="project-card">
-    <div class="project-art art-hexrex" aria-hidden="true"><div class="game-board"><i class="cell terrain" style="--x:35%;--y:28%"></i><i class="cell forest" style="--x:50%;--y:28%"></i><i class="cell terrain" style="--x:65%;--y:28%"></i><i class="cell forest" style="--x:27.5%;--y:49%"></i><i class="cell terrain fort" style="--x:42.5%;--y:49%"></i><i class="cell sand" style="--x:57.5%;--y:49%"></i><i class="cell sea" style="--x:72.5%;--y:49%"></i><i class="cell terrain" style="--x:35%;--y:70%"></i><i class="cell forest" style="--x:50%;--y:70%"></i><i class="cell sea" style="--x:65%;--y:70%"></i></div></div>
-    <div class="card-content">
-      <h3><a class="project-detail-link" href="projects/hexrex/">Hexrex</a></h3>
-      <p>A Hexrex egy egyszerű logikai játék, ahol a játékosnak egy hexagonális rácson kell elhelyeznie a különböző színű és formájú elemeket úgy, hogy azok megfeleljenek bizonyos szabályoknak.</p>
-<p>A játék célja, hogy a lehető legnagyobb területet foglaljuk el a rácson, miközben betartjuk a szabályokat.</p>
-<p>A játék különböző nehézségi szinteket kínál, így mindenki megtalálhatja a számára megfelelő kihívást.</p>
+      <article class="project-card card-size-auto artwork-right">
+    <div class="card-main">
+      <div class="project-art project-art-hexrex"><img src="./src/assets/projects/hexrex/artwork/Hexrex-Artwork.png" alt=""></div>
+      <div class="card-content">
+        <h3><a class="project-detail-link" href="projects/hexrex/">Hexrex</a></h3>
+        <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+      </div>
     </div>
+    <a class="project-url" href="https://asszem.github.io/hexrex/" target="_blank" rel="noopener">asszem.github.io/hexrex/</a>
   </article>
-      <article class="project-card">
-    <div class="project-art art-vectorion" aria-hidden="true"><div class="plot">
-    <i class="axis horizontal"></i><i class="axis vertical"></i>
-    <i class="vector vector-one"></i><i class="vector vector-two"></i>
-    <i class="plot-origin"></i>
-  </div></div>
-    <div class="card-content">
-      <h3><a class="project-detail-link" href="projects/vectorion/">Vectorion</a></h3>
-      <p>A Vectorion egy egyszerű szimulációs játékkezdemény, ahol a pályán különböző formájú alakzatok a megadott szabályok szerint mozognak és kapcsolódnak egymással.</p>
-<p>Minden entitás viselkedése megváltoztatható, az entitások csoportosíthatóak, ekkor csoportként viselkednek.</p>
-<p>A szimuláció bármikor megállítható</p>
+      <article class="project-card card-size-medium artwork-top">
+    <div class="card-main">
+      <div class="project-art project-art-vectorion"><img src="./src/assets/projects/vectorion/artwork/illustration.png" alt=""></div>
+      <div class="card-content">
+        <h3><a class="project-detail-link" href="projects/vectorion/">Vectorion</a></h3>
+        <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+      </div>
     </div>
+    <a class="project-url" href="https://asszem.github.io/vectorion/" target="_blank" rel="noopener">asszem.github.io/vectorion/</a>
   </article>
-      <article class="project-card">
-    <div class="project-art art-games-sandbox" aria-hidden="true"><div class="pixel-art">
-    <div class="gamepad"><i></i><b></b><b></b></div>
-    <i class="spark spark-one"></i><i class="spark spark-two"></i>
-    <i class="spark spark-three"></i>
-  </div></div>
-    <div class="card-content">
-      <h3><a class="project-detail-link" href="projects/games-sandbox/">Games sandbox</a></h3>
-      <p>Itt a valamilyen formában már kipróbálható játék ötleteim vannak, jelenleg egy petricsésze-szimulátor, ahol a baktériumtenyészetet vattacukorral lehet etetni és a baktériumok szaporodnak, ha elég tápanyag van.</p>
-<p>A játék célja, hogy a baktériumtenyészetet minél tovább életben tartsuk, miközben a környezetet is figyelembe vesszük.</p>
-<p>A játékban különböző baktériumtípusok és tápanyagok találhatók, amelyek különböző hatással vannak a tenyészetre.</p>
+      <article class="project-card card-size-medium artwork-right">
+    <div class="card-main">
+      <div class="project-art project-art-games-sandbox"><img src="./src/assets/projects/games-sandbox/artwork/illustration.png" alt=""></div>
+      <div class="card-content">
+        <h3><a class="project-detail-link" href="projects/games-sandbox/">Games sandbox</a></h3>
+        <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+      </div>
     </div>
   </article>
     </section>
   </main>
-  <footer class="site-footer">
-    <div class="container footer-inner">
-
-      <nav class="footer-nav" aria-label="Főmenü">
+  <template id="hungarian-page" data-title="Oláh András · Portfólió" data-description="Oláh András webes projektjei, játékai és kísérletei.">
+    <a class="skip-link" href="#content">Ugrás a tartalomra</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-identity"><img class="header-avatar" src="./src/assets/andras-avatar.webp" width="36" height="36" alt=""><div class="header-copy"><a class="header-title" href="./">Oláh András</a><p class="header-subtitle">Webes projektek, játékok és kísérletek</p></div></div>
+      <nav class="header-nav" aria-label="Főmenü">
         <a href="./#projects">Projektek</a>
-        <a href="#contact">Kapcsolat</a>
+        <a href="./contact/">Kapcsolat</a>
         <div class="language-switch" role="group" aria-label="Az oldal nyelve"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" data-language="hu" lang="hu" aria-label="Magyar" aria-pressed="true">HU</button></div>
       </nav>
     </div>
-  </footer>
+  </header>
+  <main id="content" class="container dashboard" tabindex="-1">
+    <section class="project-grid" id="projects" aria-label="Projektek">
+      <article class="project-card project-card-featured card-size-big artwork-left">
+    <div class="card-main">
+      <div class="project-art project-art-ma-megcsinalom"><img src="./src/assets/projects/ma-megcsinalom/artwork/Mobile-Open-Day.png" alt=""></div>
+      <div class="card-content">
+      <span class="featured-badge">Kiemelt</span>
+        <h3><a class="project-detail-link" href="projects/ma-megcsinalom/">Ma Megcsinálom!</a></h3>
+        <div class="card-summary"><p>A Ma megcsinálom! egy egyszerű napi fókuszalkalmazás. Ellentétben a hagyományos todo appokkal, a Ma Megcsinálom! szándékosan napi maximum öt feladatra van korlátozva.</p>
+<p>Miután eldöntötted, milyen feladatokat vállalsz aznapra, a listát lezárod és aznap már nem módosíthatod.</p>
+<p>Ezáltal a legfontosabb feladatok maradnak fókuszban. Másnap újra megnyithatod a listát, és új feladatokat adhatsz hozzá vagy áthozhatod a korábbi feladatokat.</p>
+<p>A Ma Megcsinálom! egy egyszerű, de hatékony eszköz a napi fókusz és produktivitás növelésére.</p></div>
+      </div>
+    </div>
+    <a class="project-url" href="https://mamegcsinalom.hu/" target="_blank" rel="noopener">mamegcsinalom.hu/</a>
+  </article>
+      <article class="project-card card-size-medium artwork-top">
+    <div class="card-main">
+      <div class="project-art project-art-hexcell"><img src="./src/assets/projects/hexcell/artwork/illustration.png" alt=""></div>
+      <div class="card-content">
+        <h3><a class="project-detail-link" href="projects/hexcell/">Hexcell</a></h3>
+        <div class="card-summary"><p>A Hexcell egy körökre osztott stratégiai játék, amiben egy hexagonális pályán különböző sejteket tudunk irányítani.</p>
+<p>A játék célja abszolút testreszabható, sokféle win conditiont állíthatunk be magunknak. 1-6 ember vagy AI játékos játszhatja.</p>
+<p>A játékban a sejtek különböző képességekkel rendelkeznek, és a játékosoknak stratégiát kell kidolgozniuk a győzelemhez.</p></div>
+      </div>
+    </div>
+    <a class="project-url" href="https://hexcell.hu/" target="_blank" rel="noopener">hexcell.hu/</a>
+  </article>
+      <article class="project-card card-size-auto artwork-left">
+    <div class="card-main">
+      <div class="project-art project-art-bobblitz"><img src="./src/assets/projects/bobblitz/artwork/game-board.png" alt=""></div>
+      <div class="card-content">
+        <h3><a class="project-detail-link" href="projects/bobblitz/">Böbblitz</a></h3>
+        <div class="card-summary"><p>A Böbblitz egy WordBlitz klón, ahol nem a sebességen van a hangsúly, hanem azon, hogy megtaláljuk az összes elrejtett szót a táblán.</p>
+<p>Magunk is készíthetünk feladványokat, amiket elküldhetünk ismerőseinknek, hogy próbálják megoldani.</p>
+<p>A játékban a szavak elrejtése és megtalálása is kihívást jelenthet, mivel a szavak különböző irányokban és formákban helyezkedhetnek el a táblán.</p></div>
+      </div>
+    </div>
+    <a class="project-url" href="https://asszem.github.io/bobblitz/" target="_blank" rel="noopener">asszem.github.io/bobblitz/</a>
+  </article>
+      <article class="project-card card-size-medium artwork-bottom">
+    <div class="card-main">
+      <div class="project-art project-art-matrix-multiplication"><img src="./src/assets/projects/matrix-multiplication/artwork/Matrix-Artwork.png" alt=""></div>
+      <div class="card-content">
+        <h3><a class="project-detail-link" href="projects/matrix-multiplication/">Mátrixszorzás</a></h3>
+        <div class="card-summary"><p>A Mátrixszorzás egy egyszerű, de hatékony eszköz a mátrixok szorzásának vizualizálására.</p>
+<p>A felhasználó két mátrixot adhat meg, és a program kiszámítja a szorzatukat, miközben vizuálisan is bemutatja a folyamatot.</p>
+<p>Ez az eszköz különösen hasznos lehet a lineáris algebra tanulásában és megértésében.</p></div>
+      </div>
+    </div>
+    <a class="project-url" href="https://asszem.github.io/matrix-multiplication/" target="_blank" rel="noopener">asszem.github.io/matrix-multiplication/</a>
+  </article>
+      <article class="project-card card-size-auto artwork-right">
+    <div class="card-main">
+      <div class="project-art project-art-hexrex"><img src="./src/assets/projects/hexrex/artwork/Hexrex-Artwork.png" alt=""></div>
+      <div class="card-content">
+        <h3><a class="project-detail-link" href="projects/hexrex/">Hexrex</a></h3>
+        <div class="card-summary"><p>A Hexrex egy egyszerű logikai játék, ahol a játékosnak egy hexagonális rácson kell elhelyeznie a különböző színű és formájú elemeket úgy, hogy azok megfeleljenek bizonyos szabályoknak.</p>
+<p>A játék célja, hogy a lehető legnagyobb területet foglaljuk el a rácson, miközben betartjuk a szabályokat.</p>
+<p>A játék különböző nehézségi szinteket kínál, így mindenki megtalálhatja a számára megfelelő kihívást.</p></div>
+      </div>
+    </div>
+    <a class="project-url" href="https://asszem.github.io/hexrex/" target="_blank" rel="noopener">asszem.github.io/hexrex/</a>
+  </article>
+      <article class="project-card card-size-medium artwork-top">
+    <div class="card-main">
+      <div class="project-art project-art-vectorion"><img src="./src/assets/projects/vectorion/artwork/illustration.png" alt=""></div>
+      <div class="card-content">
+        <h3><a class="project-detail-link" href="projects/vectorion/">Vectorion</a></h3>
+        <div class="card-summary"><p>A Vectorion egy egyszerű szimulációs játékkezdemény, ahol a pályán különböző formájú alakzatok a megadott szabályok szerint mozognak és kapcsolódnak egymással.</p>
+<p>Minden entitás viselkedése megváltoztatható, az entitások csoportosíthatóak, ekkor csoportként viselkednek.</p>
+<p>A szimuláció bármikor megállítható</p></div>
+      </div>
+    </div>
+    <a class="project-url" href="https://asszem.github.io/vectorion/" target="_blank" rel="noopener">asszem.github.io/vectorion/</a>
+  </article>
+      <article class="project-card card-size-medium artwork-right">
+    <div class="card-main">
+      <div class="project-art project-art-games-sandbox"><img src="./src/assets/projects/games-sandbox/artwork/illustration.png" alt=""></div>
+      <div class="card-content">
+        <h3><a class="project-detail-link" href="projects/games-sandbox/">Games sandbox</a></h3>
+        <div class="card-summary"><p>Itt a valamilyen formában már kipróbálható játék ötleteim vannak, jelenleg egy petricsésze-szimulátor, ahol a baktériumtenyészetet vattacukorral lehet etetni és a baktériumok szaporodnak, ha elég tápanyag van.</p>
+<p>A játék célja, hogy a baktériumtenyészetet minél tovább életben tartsuk, miközben a környezetet is figyelembe vesszük.</p>
+<p>A játékban különböző baktériumtípusok és tápanyagok találhatók, amelyek különböző hatással vannak a tenyészetre.</p></div>
+      </div>
+    </div>
+  </article>
+    </section>
+  </main>
   </template>
 </body>
 </html>

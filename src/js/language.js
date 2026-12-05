@@ -5,7 +5,7 @@ const translations = {
   en: {
     title: document.title,
     description: description.content,
-    nodes: [...document.querySelectorAll('body > .skip-link, body > main, body > footer')],
+    nodes: [...document.querySelectorAll('body > .skip-link, body > main, body > .site-header')],
   },
   hu: {
     title: hungarian.dataset.title,
@@ -40,7 +40,7 @@ document.addEventListener('click', (event) => {
   if (!button) return;
   const { language } = button.dataset;
   applyLanguage(language);
-  document.querySelector(`footer button[data-language="${language}"]`).focus({ preventScroll: true });
+  document.querySelector(`.site-header button[data-language="${language}"]`).focus({ preventScroll: true });
   try {
     localStorage.setItem(languageKey, language);
   } catch {

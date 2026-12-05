@@ -1,4 +1,9 @@
 {
+  "header": {
+    "title": "András Oláh",
+    "subtitle": "Web projects, games, and experiments",
+    "quote": null
+  },
   "profile": {
     "name": "András Oláh",
     "role": "Software developer",
@@ -6,6 +11,7 @@
   },
   "meta": "András Oláh’s portfolio of web projects, games, and experiments.",
   "ui": {
+    "featured": "Featured",
     "portfolio": "Portfolio",
     "projects": "Projects",
     "allProjects": "All projects",

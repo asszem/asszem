@@ -1,4 +1,9 @@
 {
+  "header": {
+    "title": "Oláh András",
+    "subtitle": "Webes projektek, játékok és kísérletek",
+    "quote": null
+  },
   "profile": {
     "name": "Oláh András",
     "role": "Vibe Coding for Fun",
@@ -6,6 +11,7 @@
   },
   "meta": "Oláh András webes projektjei, játékai és kísérletei.",
   "ui": {
+    "featured": "Kiemelt",
     "portfolio": "Portfólió",
     "projects": "Projektek",
     "allProjects": "Összes projekt",
@@ -20,7 +26,7 @@
     "ma-megcsinalom": {
       "name": "Ma Megcsinálom!",
       "card": {
-        "summary": "A Ma megcsinálom! egy egyszerű napi fókuszalkalmazás.\nEllentétben a hagyományos todo appokkal, a Ma Megcsinálom! szándékosan napi maximum öt feladatra van korlátozva.\nMiután eldöntötted, milyen feladatokat vállalsz aznapra, a listát lezárod és aznap már nem módosíthatod.\nEzáltal a legfontosabb feladatok maradnak fókuszban.\nMásnap újra megnyithatod a listát, és új feladatokat adhatsz hozzá vagy áthozhatod a korábbi feladatokat.\nA Ma Megcsinálom! egy egyszerű, de hatékony eszköz a napi fókusz és produktivitás növelésére."
+        "summary": "A Ma megcsinálom! egy egyszerű napi fókuszalkalmazás. Ellentétben a hagyományos todo appokkal, a Ma Megcsinálom! szándékosan napi maximum öt feladatra van korlátozva.\nMiután eldöntötted, milyen feladatokat vállalsz aznapra, a listát lezárod és aznap már nem módosíthatod.\nEzáltal a legfontosabb feladatok maradnak fókuszban. Másnap újra megnyithatod a listát, és új feladatokat adhatsz hozzá vagy áthozhatod a korábbi feladatokat.\nA Ma Megcsinálom! egy egyszerű, de hatékony eszköz a napi fókusz és produktivitás növelésére."
       },
       "page": {
         "description": [
