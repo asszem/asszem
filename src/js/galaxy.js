@@ -9,6 +9,7 @@ if (context && backdropContext) {
   const pageSeed = Math.floor(Math.random() * 4294967296);
   let width, height, stars, starGrid, frame;
   let pointer = null;
+  let trail = null;
   let seed;
 
   function random() {
@@ -67,12 +68,7 @@ if (context && backdropContext) {
     }
   }
 
-  function draw() {
-    frame = null;
-    context.clearRect(0, 0, width, height);
-    context.drawImage(backdrop, 0, 0, width, height);
-    if (!pointer) return;
-
+  function drawConnections() {
     const nearby = [];
     for (const star of stars) {
       if (star.size < .46) continue;
@@ -96,11 +92,150 @@ if (context && backdropContext) {
     }
   }
 
+  function visibleCards() {
+    return [...document.querySelectorAll('.project-grid > .project-card')].map((card) => ({
+      card,
+      bounds: card.getBoundingClientRect(),
+    })).filter(({ card, bounds }) => (
+      !trail.reached.has(card) && bounds.width && bounds.height &&
+      bounds.right > 0 && bounds.bottom > 0 && bounds.left < width && bounds.top < height
+    ));
+  }
+
+  function closestCard(point, cards) {
+    let closest;
+    for (const { bounds } of cards) {
+      const x = Math.max(bounds.left, Math.min(point.x, bounds.right));
+      const y = Math.max(bounds.top, Math.min(point.y, bounds.bottom));
+      const distance = Math.hypot(x - point.x, y - point.y);
+      if (!closest || distance < closest.distance) closest = { x, y, distance };
+    }
+    return closest;
+  }
+
+  function nearbyStar(from, toward) {
+    let closest;
+    let bestScore = Infinity;
+    for (const star of stars) {
+      if (trail.visited.has(star)) continue;
+      const length = Math.hypot(star.x - from.x, star.y - from.y);
+      if (length < 8 || length > 58) continue;
+      const direction = toward ? Math.hypot(star.x - toward.x, star.y - toward.y) : 0;
+      const score = direction + Math.abs(length - 34) * .45 - star.size * 3;
+      if (score < bestScore) {
+        closest = star;
+        bestScore = score;
+      }
+    }
+    if (closest) trail.visited.add(closest);
+    return closest;
+  }
+
+  function axisIntersection(start, delta, min, max) {
+    if (!delta) return start >= min && start <= max ? [-Infinity, Infinity] : [Infinity, -Infinity];
+    const first = (min - start) / delta;
+    const last = (max - start) / delta;
+    return [Math.min(first, last), Math.max(first, last)];
+  }
+
+  function trailLink(from, to, cards) {
+    const dx = to.x - from.x;
+    const dy = to.y - from.y;
+    let contact;
+    let fraction = 1;
+    for (const { card, bounds } of cards) {
+      const [enterX, exitX] = axisIntersection(from.x, dx, bounds.left, bounds.right);
+      const [enterY, exitY] = axisIntersection(from.y, dy, bounds.top, bounds.bottom);
+      const entry = Math.max(0, enterX, enterY);
+      if (entry <= fraction && entry <= Math.min(exitX, exitY)) {
+        contact = card;
+        fraction = entry;
+      }
+    }
+
+    return {
+      from,
+      to: { x: from.x + dx * fraction, y: from.y + dy * fraction },
+      length: Math.max(1, Math.hypot(dx, dy) * fraction),
+      progress: 0,
+      contact,
+    };
+  }
+
+  function nextTrailLink() {
+    const cards = visibleCards();
+    const extend = (from) => {
+      const target = closestCard(from, cards);
+      const to = target?.distance <= 48 ? target : nearbyStar(from, target);
+      return to && trailLink(from, to, cards);
+    };
+    const link = extend(trail.tip) || extend(trail.origin);
+    if (link) return link;
+    trail.visited.clear();
+    return extend(trail.origin);
+  }
+
+  function reachCard(card) {
+    if (!card || trail.reached.has(card)) return;
+    trail.reached.add(card);
+    card.animate?.([
+      { rotate: '0deg' },
+      { rotate: '-1deg' },
+      { rotate: '.75deg' },
+      { rotate: '-.35deg' },
+      { rotate: '0deg' },
+    ], { duration: 420, easing: 'ease-out' });
+  }
+
+  function drawTrail(now) {
+    const step = Math.max(0, Math.min(42, now - trail.time)) * .29;
+    trail.time = now;
+    trail.current ??= nextTrailLink();
+
+    for (const link of [...trail.branches, trail.current].filter(Boolean)) {
+      link.progress = Math.min(link.progress + step, link.length);
+      if (link.progress < link.length) continue;
+      trail.lines.push(link);
+      if (trail.lines.length > 180) trail.lines.shift();
+      reachCard(link.contact);
+      if (link === trail.current) {
+        trail.tip = link.contact ? link.from : link.to;
+        trail.current = null;
+      } else {
+        trail.branches = trail.branches.filter((branch) => branch !== link);
+      }
+    }
+
+    context.strokeStyle = `rgba(${connectionColor}, ${Math.min(.6, connectionOpacity * 3)})`;
+    context.beginPath();
+    for (const link of [...trail.lines, ...trail.branches, trail.current].filter(Boolean)) {
+      const fraction = link.progress / link.length;
+      context.moveTo(link.from.x, link.from.y);
+      context.lineTo(
+        link.from.x + (link.to.x - link.from.x) * fraction,
+        link.from.y + (link.to.y - link.from.y) * fraction,
+      );
+    }
+    context.stroke();
+  }
+
+  function draw(now) {
+    frame = null;
+    context.clearRect(0, 0, width, height);
+    context.drawImage(backdrop, 0, 0, width, height);
+    if (pointer) drawConnections();
+    if (trail) {
+      drawTrail(now);
+      schedule();
+    }
+  }
+
   function schedule() {
     if (frame == null) frame = requestAnimationFrame(draw);
   }
 
   function resize() {
+    trail = null;
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     if (!width || !height) return;
@@ -124,16 +259,50 @@ if (context && backdropContext) {
   window.addEventListener('resize', resize);
   window.addEventListener('pointermove', (event) => {
     if (reducedMotion.matches || event.pointerType === 'touch') return;
+    if (trail?.pointerId === event.pointerId && !(event.buttons & 1)) trail = null;
     pointer = { x: event.clientX, y: event.clientY };
     schedule();
   }, { passive: true });
 
   function resetPointer() {
     pointer = null;
+    trail = null;
     schedule();
   }
 
+  document.addEventListener('pointerdown', (event) => {
+    if (reducedMotion.matches || event.pointerType !== 'mouse' || event.button !== 0 || !event.isPrimary) return;
+    if (!event.target.matches('html, body, .dashboard, .project-grid')) return;
+    const board = document.querySelector('.project-grid');
+    if (!board || board.inert) return;
+
+    const origin = { x: event.clientX, y: event.clientY };
+    trail = {
+      origin, tip: origin, pointerId: event.pointerId, time: performance.now(),
+      visited: new Set(), reached: new Set(), lines: [], branches: [], current: null,
+    };
+    const cards = visibleCards();
+    const target = closestCard(origin, cards);
+    const direction = target ? Math.atan2(target.y - origin.y, target.x - origin.x) : Math.random() * Math.PI * 2;
+    trail.current = nextTrailLink();
+    for (const angle of [direction - 2, direction + 2]) {
+      const toward = { x: origin.x + Math.cos(angle) * 40, y: origin.y + Math.sin(angle) * 40 };
+      const star = nearbyStar(origin, toward);
+      if (star) trail.branches.push(trailLink(origin, star, cards));
+    }
+    schedule();
+  });
+
+  function releaseTrail(event) {
+    if (trail?.pointerId !== event.pointerId) return;
+    trail = null;
+    schedule();
+  }
+
+  window.addEventListener('pointerup', releaseTrail);
+  window.addEventListener('pointercancel', releaseTrail);
   document.documentElement.addEventListener('pointerleave', resetPointer);
+  document.addEventListener('portfolio:languagechange', resetPointer);
   window.addEventListener('blur', resetPointer);
   reducedMotion.addEventListener('change', resetPointer);
   resize();
