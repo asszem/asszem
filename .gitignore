@@ -19,3 +19,6 @@ node_modules/
 *.swp
 .DS_Store
 Thumbs.db
+
+# Generated static site
+/_site/

@@ -86,8 +86,9 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; letter-spacing: -.0
 .detail-hero .project-art { min-height: 0; aspect-ratio: 1.31; border-radius: .8125rem; }
 .primary-button { display: inline-flex; align-items: center; gap: .55rem; margin-top: 1.5rem; padding: .75rem 1rem; border-radius: .4375rem; background: var(--blue); color: var(--panel); font-weight: 700; }
 .primary-button:hover { background: var(--blue-dark); }
+.primary-button > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .project-description { margin-top: 1.5rem; }
-.project-description h2 { margin-bottom: .75rem; font-size: clamp(1.5rem, 3vw, 2.25rem); }
+:is(.project-description, .detail-section-copy) h2 { margin-bottom: .75rem; font-size: clamp(1.5rem, 3vw, 2.25rem); overflow-wrap: anywhere; }
 :is(.project-description, .detail-section-copy) p { max-width: 64ch; color: var(--muted); font-size: 1.0625rem; }
 :is(.project-description, .detail-section-copy) p + p { margin-top: .75rem; }
 .detail-section { display: grid; align-items: center; gap: clamp(1rem, 4vw, 3rem); padding-block: clamp(1.25rem, 4vw, 2.5rem); border-top: 1px solid var(--line); }
@@ -226,7 +227,8 @@ body:has(.project-grid.is-positioned) { height: 100dvh; overflow: clip; }
 .project-detail-link { color: #b8ccff; }
 .project-detail-link::after { position: absolute; inset: 0; z-index: 1; content: ""; }
 .project-card:has(> .project-url) .card-content { padding-block-end: 0; }
-.project-url { position: relative; z-index: 2; align-self: flex-start; margin: .5rem var(--card-inset) var(--card-padding-block); color: #a7c7ff; font: .75rem/1.35 var(--mono); overflow-wrap: anywhere; }
+.project-url { color: #a7c7ff; font: .75rem/1.35 var(--mono); overflow-wrap: anywhere; }
+.project-card > .project-url { position: relative; z-index: 2; align-self: flex-start; margin: .5rem var(--card-inset) var(--card-padding-block); }
 .project-url:hover, .project-url:focus-visible {
   color: #dceaff;
   text-decoration: underline;

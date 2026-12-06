@@ -1,9 +1,66 @@
 {
   "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum vel ligula at velit facilisis pretium.",
   "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-  "sectionText": ["Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean vel nisi vitae justo interdum consequat. Sed ut perspiciatis unde omnis iste natus error sit voluptatem."],
   "description": [
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.",
     "Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra."
-  ]
+  ],
+  "sections": {
+    "image-left": {
+      "en": {
+        "title": "Image on the left",
+        "text": [
+          "On wide screens, the image appears on the left and the text appears on the right. On narrow screens, the image appears above the text."
+        ]
+      },
+      "hu": {
+        "title": "Kép a bal oldalon",
+        "text": [
+          "Széles képernyőn a kép balra, a szöveg jobbra jelenik meg. Keskeny képernyőn a kép a szöveg fölé kerül."
+        ]
+      }
+    },
+    "image-right": {
+      "en": {
+        "title": "Image on the right",
+        "text": [
+          "On wide screens, the text appears on the left and the image appears on the right. On narrow screens, the image appears above the text."
+        ]
+      },
+      "hu": {
+        "title": "Kép a jobb oldalon",
+        "text": [
+          "Széles képernyőn a szöveg balra, a kép jobbra jelenik meg. Keskeny képernyőn a kép a szöveg fölé kerül."
+        ]
+      }
+    },
+    "stacked": {
+      "en": {
+        "title": "Image above the text",
+        "text": [
+          "The image spans the width of the section, with the title and text underneath at every screen size."
+        ]
+      },
+      "hu": {
+        "title": "Kép a szöveg fölött",
+        "text": [
+          "A kép a szakasz teljes szélességét kitölti. A cím és a szöveg minden képernyőméreten alatta jelenik meg."
+        ]
+      }
+    },
+    "text-only": {
+      "en": {
+        "title": "Text-only section",
+        "text": [
+          "This layout shows the title and text in a single column."
+        ]
+      },
+      "hu": {
+        "title": "Szöveges szakasz",
+        "text": [
+          "Ebben az elrendezésben a cím és a szöveg egy oszlopban jelenik meg."
+        ]
+      }
+    }
+  }
 }

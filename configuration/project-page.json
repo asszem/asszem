@@ -5,6 +5,7 @@
   "projects": [
     {
       "slug": "ma-megcsinalom",
+      "urlType": "link",
       "sections": [
         {
           "id": "feature-one",
@@ -26,6 +27,7 @@
     },
     {
       "slug": "hexcell",
+      "urlType": "link",
       "sections": [
         {
           "id": "feature-one",
@@ -47,6 +49,7 @@
     },
     {
       "slug": "bobblitz",
+      "urlType": "button",
       "sections": [
         {
           "id": "feature-one",
@@ -68,6 +71,7 @@
     },
     {
       "slug": "matrix-multiplication",
+      "urlType": "button",
       "sections": [
         {
           "id": "feature-one",
@@ -89,6 +93,7 @@
     },
     {
       "slug": "hexrex",
+      "urlType": "button",
       "sections": [
         {
           "id": "feature-one",
@@ -110,6 +115,7 @@
     },
     {
       "slug": "vectorion",
+      "urlType": "button",
       "sections": [
         {
           "id": "feature-one",
@@ -131,6 +137,7 @@
     },
     {
       "slug": "games-sandbox",
+      "urlType": "button",
       "sections": [
         {
           "id": "feature-one",

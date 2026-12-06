@@ -44,10 +44,26 @@
           "This description is about the project. It can be longer, even several paragraphs. You can explain why you made the project, what technologies you used, and share any other interesting details."
         ],
         "sections": {
-          "feature-one": null,
-          "feature-two": null,
-          "feature-three": null,
-          "feature-four": null
+          "feature-one": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-two": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-three": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-four": {
+            "title": null,
+            "text": null,
+            "image": null
+          }
         }
       }
     },
@@ -61,10 +77,26 @@
       "page": {
         "description": null,
         "sections": {
-          "feature-one": null,
-          "feature-two": null,
-          "feature-three": null,
-          "feature-four": null
+          "feature-one": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-two": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-three": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-four": {
+            "title": null,
+            "text": null,
+            "image": null
+          }
         }
       }
     },
@@ -78,10 +110,26 @@
       "page": {
         "description": null,
         "sections": {
-          "feature-one": null,
-          "feature-two": null,
-          "feature-three": null,
-          "feature-four": null
+          "feature-one": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-two": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-three": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-four": {
+            "title": null,
+            "text": null,
+            "image": null
+          }
         }
       }
     },
@@ -95,10 +143,26 @@
       "page": {
         "description": null,
         "sections": {
-          "feature-one": null,
-          "feature-two": null,
-          "feature-three": null,
-          "feature-four": null
+          "feature-one": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-two": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-three": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-four": {
+            "title": null,
+            "text": null,
+            "image": null
+          }
         }
       }
     },
@@ -112,10 +176,26 @@
       "page": {
         "description": null,
         "sections": {
-          "feature-one": null,
-          "feature-two": null,
-          "feature-three": null,
-          "feature-four": null
+          "feature-one": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-two": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-three": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-four": {
+            "title": null,
+            "text": null,
+            "image": null
+          }
         }
       }
     },
@@ -129,10 +209,26 @@
       "page": {
         "description": null,
         "sections": {
-          "feature-one": null,
-          "feature-two": null,
-          "feature-three": null,
-          "feature-four": null
+          "feature-one": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-two": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-three": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-four": {
+            "title": null,
+            "text": null,
+            "image": null
+          }
         }
       }
     },
@@ -146,10 +242,26 @@
       "page": {
         "description": null,
         "sections": {
-          "feature-one": null,
-          "feature-two": null,
-          "feature-three": null,
-          "feature-four": null
+          "feature-one": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-two": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-three": {
+            "title": null,
+            "text": null,
+            "image": null
+          },
+          "feature-four": {
+            "title": null,
+            "text": null,
+            "image": null
+          }
         }
       }
     }

@@ -66,7 +66,15 @@ for (const [index, social] of profileCard.socials.entries()) {
 validateText(placeholders.intro, 'configuration/placeholders.json → intro');
 validateText(placeholders.summary, 'configuration/placeholders.json → summary');
 validateParagraphs(placeholders.description, 'configuration/placeholders.json → description');
-validateParagraphs(placeholders.sectionText, 'configuration/placeholders.json → sectionText');
+const sectionLayouts = ['image-left', 'image-right', 'stacked', 'text-only'];
+for (const layout of sectionLayouts) {
+  for (const locale of Object.keys(locales)) {
+    const path = `configuration/placeholders.json → sections.${layout}.${locale}`;
+    const section = placeholders.sections?.[layout]?.[locale];
+    validateText(section?.title, `${path}.title`);
+    validateParagraphs(section?.text, `${path}.text`);
+  }
+}
 
 const headerFields = { title: 'showTitle', subtitle: 'showSubtitle', quote: 'showQuote' };
 for (const setting of ['showAvatar', 'showCategoryFilter', 'showStatusFilter', ...Object.values(headerFields)]) {
@@ -101,21 +109,23 @@ requireValue(Array.isArray(catalog), 'configuration/project-cards.json', 'an arr
 const projectPagesPath = 'configuration/project-page.json → projects';
 requireValue(Array.isArray(projectPage.projects), projectPagesPath, 'an array of projects');
 const catalogSlugs = new Set(catalog.map((project) => project?.slug));
-const sectionsBySlug = new Map();
+const projectPagesBySlug = new Map();
 for (const [index, project] of projectPage.projects.entries()) {
   const path = `${projectPagesPath}[${index}]`;
   const slug = project?.slug;
-  requireValue(typeof slug === 'string' && catalogSlugs.has(slug) && !sectionsBySlug.has(slug), `${path}.slug`, 'a unique slug from project-cards.json');
+  requireValue(typeof slug === 'string' && catalogSlugs.has(slug) && !projectPagesBySlug.has(slug), `${path}.slug`, 'a unique slug from project-cards.json');
+  const { urlType = 'button' } = project;
+  requireValue(['button', 'link'].includes(urlType), `${path}.urlType`, 'button or link');
   requireValue(Array.isArray(project.sections), `${path}.sections`, 'an array of sections');
   const sectionIds = new Set();
   for (const [sectionIndex, section] of project.sections.entries()) {
     const sectionPath = `${path}.sections[${sectionIndex}]`;
     const id = section?.id;
     requireValue(typeof id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && !sectionIds.has(id), `${sectionPath}.id`, 'a unique lowercase hyphen-separated ID');
-    requireValue(['image-left', 'image-right', 'stacked', 'text-only'].includes(section.layout), `${sectionPath}.layout`, 'image-left, image-right, stacked, or text-only');
+    requireValue(sectionLayouts.includes(section.layout), `${sectionPath}.layout`, 'image-left, image-right, stacked, or text-only');
     sectionIds.add(id);
   }
-  sectionsBySlug.set(slug, project.sections);
+  projectPagesBySlug.set(slug, { urlType, sections: project.sections });
 }
 
 async function validateImage(image, field, directory) {
@@ -134,6 +144,7 @@ async function loadSectionCopy(section, path, imageDirectory) {
   requireValue(typeof section === 'object' && !Array.isArray(section), path, 'an object or null');
   if (section.image != null) await validateImage(section.image, `${path}.image`, imageDirectory);
   if (section.alt != null) requireValue(typeof section.alt === 'string', `${path}.alt`, 'text');
+  if (section.title != null) validateText(section.title, `${path}.title`);
   if (section.text != null) validateParagraphs(section.text, `${path}.text`);
   return section;
 }
@@ -142,7 +153,7 @@ const slugs = new Set();
 const initialPositions = new Set();
 const artworkExtension = /\.(?:png|jpe?g|webp|avif|svg|gif)$/i;
 
-async function findArtwork(directory) {
+async function findCoverImage(directory) {
   const entries = await readdir(new URL(`../../${directory}/`, import.meta.url), { withFileTypes: true })
     .catch((error) => {
       throw new Error(`${directory}: ${error.message}`, { cause: error });
@@ -181,8 +192,8 @@ export const projects = await Promise.all(catalog.map(async (project, index) => 
     ['small', 'medium', 'big', 'auto'].includes(project.cardSize),
     `${path}.cardSize`, 'small, medium, big, or auto',
   );
-  const assetFolder = `src/assets/projects/${slug}`;
-  const artworkImage = await findArtwork(`${assetFolder}/artwork`);
+  const assetFolder = `assets/projects/${slug}`;
+  const coverImage = await findCoverImage(`${assetFolder}/cover-images`);
   const previewPath = `${assetFolder}/preview.webp`;
   const artworkPreview = await access(new URL(`../../${previewPath}`, import.meta.url)).then(
     () => previewPath,
@@ -201,15 +212,18 @@ export const projects = await Promise.all(catalog.map(async (project, index) => 
   validateText(english?.name, `content/en.json → projects.${slug}.name`);
   validateText(hungarian?.name, `content/hu.json → projects.${slug}.name`);
 
-  const sections = await Promise.all((sectionsBySlug.get(slug) ?? []).map(async ({ id, layout }) => {
+  const { urlType = 'button', sections: sectionSettings = [] } = projectPagesBySlug.get(slug) ?? {};
+  const sections = await Promise.all(sectionSettings.map(async ({ id, layout }) => {
     const [enSection, huSection] = await Promise.all(Object.entries(locales).map(([locale, copy]) => (
       loadSectionCopy(copy.projects[slug].page?.sections?.[id], `content/${locale}.json → projects.${slug}.page.sections.${id}`, `${assetFolder}/screenshots/`)
     )));
+    const fallback = placeholders.sections[layout];
     return {
       layout,
-      images: { en: enSection.image, hu: huSection.image },
+      title: { en: enSection.title ?? fallback.en.title, hu: huSection.title ?? fallback.hu.title },
+      images: { en: enSection.image ?? coverImage, hu: huSection.image ?? coverImage },
       alt: { en: enSection.alt, hu: huSection.alt },
-      text: { en: enSection.text, hu: huSection.text, la: placeholders.sectionText },
+      text: { en: enSection.text ?? fallback.en.text, hu: huSection.text ?? fallback.hu.text },
     };
   }));
 
@@ -217,8 +231,9 @@ export const projects = await Promise.all(catalog.map(async (project, index) => 
     ...project,
     categoryDisplay,
     statusDisplay,
-    artworkImage,
+    coverImage,
     artworkPreview,
+    urlType,
     sections,
     name: { en: english.name, hu: hungarian.name },
     category: localizedCopy(`projects.${slug}.category`, { en: english.category ?? null, hu: hungarian.category ?? null }, null, validateText),

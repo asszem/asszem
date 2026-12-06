@@ -18,7 +18,7 @@
     "statusDisplay": "on",
     "displayUrl": true,
     "screenshots": [
-      "src/assets/projects/hexcell/screenshots/HexCell-Full-Game-Screen.png"
+      "assets/projects/hexcell/screenshots/HexCell-Full-Game-Screen.png"
     ],
     "artworkPosition": "top",
     "featured": false,
@@ -32,7 +32,7 @@
     "statusDisplay": "on",
     "displayUrl": true,
     "screenshots": [
-      "src/assets/projects/bobblitz/screenshots/Game-Screen.png"
+      "assets/projects/bobblitz/screenshots/Game-Screen.png"
     ],
     "artworkPosition": "left",
     "featured": false,

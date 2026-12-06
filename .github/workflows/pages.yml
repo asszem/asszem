@@ -20,16 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Build and collect the static site
-        run: |
-          build_dir=$(mktemp -d)
-          cp -R src content configuration "$build_dir/"
-          node "$build_dir/src/build.mjs"
-          mkdir -p _site/src/js
-          cp "$build_dir/index.html" .nojekyll _site/
-          cp -R "$build_dir/projects" "$build_dir/contact" _site/
-          cp -R src/assets src/css _site/src/
-          cp src/js/*.js _site/src/js/
+      - name: Build the static site
+        run: npm run build
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

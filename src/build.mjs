@@ -1,24 +1,12 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { headerFilters, initialCardLoading, languages, projectPage, profile, projects, showHeaderAvatar } from './js/load.mjs';
 
+import { contactPage, contactPath } from './pages/contact.mjs';
+import { copyText, escape, paragraph } from './pages/html.mjs';
+
+const outputRoot = new URL('../_site/', import.meta.url);
 const starfield = JSON.parse(await readFile(new URL('../configuration/starfield.json', import.meta.url), 'utf8'));
 const mobileMedia = '(max-width: 43rem), (max-width: 56rem) and (hover: none) and (pointer: coarse)';
-
-const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-}[character]));
-
-function copyText(copy, language) {
-  return copy[language] ?? copy.la;
-}
-
-function paragraph(copy, language, className = '') {
-  const latin = copy[language] == null ? ' lang="la"' : '';
-  const classAttribute = className ? ` class="${className}"` : '';
-  return [].concat(copyText(copy, language)).flatMap((text) => text.split(/\r?\n/)).map((text) => (
-    `<p${latin}${classAttribute}>${escape(text)}</p>`
-  )).join('\n');
-}
 
 function projectName(project, language) {
   return escape(project.name[language]);
@@ -29,10 +17,8 @@ function projectArt(project, base, isCard = false) {
     ? 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
     : project.artworkPreview && `${base}${escape(project.artworkPreview)}`;
   const mobileSource = mobileArt ? `<source media="${mobileMedia}" srcset="${mobileArt}">` : '';
-  return `<picture class="project-art project-art-${project.slug}">${mobileSource}<img src="${base}${escape(project.artworkImage)}" alt=""></picture>`;
+  return `<picture class="project-art project-art-${project.slug}">${mobileSource}<img src="${base}${escape(project.coverImage)}" alt=""></picture>`;
 }
-
-const contactPath = 'contact/';
 
 function projectFilters(language) {
   const rows = Object.entries(headerFilters).filter(([, enabled]) => enabled).map(([field]) => {
@@ -91,6 +77,14 @@ function projectMetadata(project, language, display, context) {
 ` : '';
 }
 
+function projectUrlText(url) {
+  return url.replace(/^https:\/\//i, '').replace(/\/+$/, '');
+}
+
+function projectUrl(url, id) {
+  return `<a class="project-url" id="${escape(id)}" href="${escape(url)}" target="_blank" rel="noopener">${escape(projectUrlText(url))}</a>`;
+}
+
 function projectCard(project, language, base) {
   const name = projectName(project, language);
   const featured = project.featured ? ' project-card-featured' : '';
@@ -106,7 +100,7 @@ function projectCard(project, language, base) {
   const contentId = `card-content-${project.slug}`;
   const urlId = `card-url-${project.slug}`;
   const url = project.displayUrl ? `
-    <a class="project-url" id="${urlId}" href="${escape(project.url)}" target="_blank" rel="noopener">${escape(project.url.replace(/^https:\/\//i, ''))}</a>` : '';
+    ${projectUrl(project.url, urlId)}` : '';
   return `<article class="project-card${featured} card-size-${project.cardSize} artwork-${project.artworkPosition}" data-project="${project.slug}" data-initial-position="${project.initialPosition}"${filterAttributes}>
     <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="${contentId}${project.displayUrl ? ` ${urlId}` : ''}">${name}<span aria-hidden="true"></span></button></h3>
     <div class="card-main" id="${contentId}">
@@ -142,31 +136,16 @@ function projectsLink(language, base, isContact) {
   return `<a class="back-link" href="${href}"><span aria-hidden="true">←</span>${escape(languages[language].allProjects)}</a>`;
 }
 
-function contactPage(language, base) {
-  const words = languages[language];
-  return `<main id="content" class="container contact-page" tabindex="-1">
-    <section class="profile-panel" aria-labelledby="intro-heading">
-      <img class="profile-avatar" src="${base}${escape(profile.avatar)}" width="144" height="144" alt="${escape(words.name)}">
-      <div class="profile-copy">
-        <h1 id="intro-heading">${escape(words.name)}</h1>
-        <p class="profile-role">${escape(words.role)}</p>
-        ${paragraph(profile.intro, language, 'profile-intro')}
-        <a class="profile-email" id="contact" href="mailto:${escape(profile.email)}">${escape(profile.email)}</a>
-      </div>
-      <ul class="social-links">
-        ${profile.socials.map(({ name, url, icon }) => `<li><a href="${escape(url)}" aria-label="${escape(name)}" title="${escape(name)}"><img src="${base}${escape(icon)}" width="17" height="17" alt=""></a></li>`).join('\n        ')}
-      </ul>
-    </section>
-  </main>`;
-}
-
 function detailSection(section, language, base) {
-  const { layout, images, alt, text } = section;
+  const { layout, title, images, alt, text } = section;
   const image = layout === 'text-only' ? '' : `
-      <img src="${base}${escape(images[language] ?? 'src/assets/project-placeholder.png')}" alt="${escape(alt[language] ?? '')}" loading="lazy">`;
-  return `<div class="detail-section layout-${layout}">${image}
-      <div class="detail-section-copy">${paragraph(text, language)}</div>
-    </div>`;
+      <img src="${base}${escape(images[language])}" alt="${escape(alt[language] ?? '')}" loading="lazy">`;
+  return `<section class="detail-section layout-${layout}">${image}
+      <div class="detail-section-copy">
+        <h2>${escape(title[language])}</h2>
+        ${paragraph(text, language)}
+      </div>
+    </section>`;
 }
 
 function detailContent(language, base, project) {
@@ -177,6 +156,7 @@ function detailContent(language, base, project) {
   }, 'detail');
   const summary = projectPage.showSummary ? `        ${paragraph(project.summary, language, 'intro-copy')}
 ` : '';
+  const urlLabel = project.urlType === 'link' ? projectUrlText(project.url) : words.open;
   return `
     <h1 class="detail-title">${projectName(project, language)}</h1>
     <div class="detail-hero">
@@ -185,7 +165,7 @@ ${metadata}        <section class="project-description" aria-labelledby="about-h
           <h2 id="about-heading">${escape(words.about)}</h2>
           ${paragraph(project.description, language)}
         </section>
-${summary}        <a class="primary-button" href="${escape(project.url)}"><span class="icon-link" aria-hidden="true"></span>${escape(words.open)}</a>
+${summary}        <a class="primary-button" href="${escape(project.url)}"><span class="icon-link" aria-hidden="true"></span><span>${escape(urlLabel)}</span></a>
       </div>
       ${projectArt(project, base)}
     </div>
@@ -223,7 +203,7 @@ async function writePage(path = '', project) {
   const base = '../'.repeat(path.split('/').filter(Boolean).length) || './';
   const english = pageCopy('en', base, path, project);
   const hungarian = pageCopy('hu', base, path, project);
-  const output = new URL(`../${path}index.html`, import.meta.url);
+  const output = new URL(`${path}index.html`, outputRoot);
   await mkdir(new URL('./', output), { recursive: true });
   await writeFile(output, `<!doctype html>
 <html lang="en">
@@ -255,4 +235,17 @@ ${path === contactPath ? '' : `  <script src="${base}src/js/project-book.js" def
 `);
 }
 
+await rm(outputRoot, { recursive: true, force: true });
+await mkdir(new URL('src/js/', outputRoot), { recursive: true });
+const scripts = await readdir(new URL('./js/', import.meta.url));
+await Promise.all([
+  copyFile(new URL('./.nojekyll', import.meta.url), new URL('.nojekyll', outputRoot)),
+  cp(new URL('../assets/', import.meta.url), new URL('assets/', outputRoot), { recursive: true }),
+  ...['assets', 'css'].map((directory) => (
+    cp(new URL(`./${directory}/`, import.meta.url), new URL(`src/${directory}/`, outputRoot), { recursive: true })
+  )),
+  ...scripts.filter((script) => script.endsWith('.js')).map((script) => (
+    copyFile(new URL(`./js/${script}`, import.meta.url), new URL(`src/js/${script}`, outputRoot))
+  )),
+]);
 await Promise.all([writePage(), writePage(contactPath), ...projects.map((project) => writePage(`projects/${project.slug}/`, project))]);

@@ -2,15 +2,15 @@
 
 ## Project Structure
 
-- `configuration/profile-card.json` stores profile card settings and `configuration/project-cards.json` stores the ordered project catalog. Write Hungarian copy in `content/hu.json` and keep reviewed English translations in `content/en.json`.
-- `src/build.mjs` generates the homepage at `index.html` and project pages under `projects/<slug>/`, and the profile card page at `contact/`. Each page includes both translations and the language switch keeps the current URL.
-- `src/js/` contains JavaScript modules. `src/css/` contains stylesheets, and `src/assets/` contains images, icons, and fonts. Project artwork and screenshots live under `src/assets/projects/<slug>/`. `dashboard.js` handles card interactions, and `galaxy.js` draws the starfield using `configuration/starfield.json`.
-- GitHub Pages serves the repository root as static files. Use relative URLs so the site also works under a repository subpath.
+- `configuration/` stores site settings, including the project catalog, project-page layouts, profile card, and starfield. Write Hungarian copy in `content/hu.json` and keep reviewed English translations in `content/en.json`.
+- `src/build.mjs` generates the homepage, project pages, and Contact page in `_site/`. The Contact template and shared HTML helpers live in `src/pages/`. Each generated page includes both translations and the language switch keeps the current URL.
+- `src/js/` contains JavaScript modules, `src/css/` contains stylesheets, and `src/assets/` contains interface images, icons, and fonts. Keep cover images and screenshots in `cover-images/` and `screenshots/` under `assets/projects/<slug>/`. `dashboard.js` handles card interactions, and `galaxy.js` draws the starfield.
+- GitHub Actions publishes `_site/` to GitHub Pages. Use relative URLs so the generated site works from the domain root or a repository subpath.
 
 ## Build and Local Development
 
-- `node src/build.mjs` regenerates the HTML. Edit the source content or templates first, then include the regenerated pages in the same change.
-- `npm install` sets up the local preview. Run `npm run dev` for a Vite preview that rebuilds and refreshes on content edits. See [the development guide](docs/development.md).
+- Run `npm run build` or `node src/build.mjs` to recreate the static site in `_site/`. Edit the source and verify the generated output. Keep `_site/` out of version control.
+- Run `npm install` and `npm run dev` for the Vite preview. Its configuration lives in `src/vite.config.mjs`, and the preview rebuilds and refreshes on source edits. See [the development guide](docs/development.md).
 - `node --check src/js/dashboard.js` checks JavaScript syntax. Substitute the path of any changed JavaScript module. Run `git diff --check` to catch whitespace errors.
 
 ## Coding Style and Naming

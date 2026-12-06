@@ -2,7 +2,8 @@
   "name": "asszem-portfolio",
   "private": true,
   "scripts": {
-    "dev": "vite",
+    "predev": "npm run build",
+    "dev": "vite --config src/vite.config.mjs",
     "build": "node src/build.mjs"
   },
   "devDependencies": {

@@ -15,8 +15,9 @@ which header fields are visible. Edit the localized `header.title`,
 value hides that field. Edit
 `configuration/project-cards.json` for project order, URLs, asset paths, and
 the `displayUrl` card option. Set `displayUrl` to `true` to show a project's URL
-at the bottom of its card. Each project has an `artwork/` and `screenshots/`
-folder under `src/assets/projects/<slug>/`. The build uses the first image in the artwork folder in filename order.
+at the bottom of its card. Each project has `cover-images/` and `screenshots/` folders under
+`assets/projects/<slug>/`. The build uses the first image in `cover-images/`
+by filename.
 List screenshot paths separately. Set `artworkPosition` to `top`, `bottom`,
 `left`, `right`, or `none` to control how the image appears on the homepage pill.
 
@@ -82,11 +83,17 @@ in what order. Each section has an `id` unique within that project and a
 `text-only`. Side-by-side layouts stack on narrow screens. Use an empty
 `sections` array or omit the project entry to show the page without extra sections.
 
+Set the project's `urlType` to `button` for the localized Open project label
+or `link` to label the same button with the URL without `https://`. The
+default is `button`.
+
 For each project and language, put the section content under
-`page.sections.<id>`. Set `image` to a repository-relative path in
-`src/assets/projects/<slug>/screenshots/`, `alt` to localized alternative text,
-and `text` to an array of paragraphs. A missing or `null` entry uses the
-placeholder image and Lorem ipsum copy.
+`page.sections.<id>`. Set `title` to the section heading, `text` to an array
+of paragraphs, and `image` to a repository-relative path in
+`assets/projects/<slug>/screenshots/`. Add `alt` for localized image
+alternative text. A missing or `null` image uses the project's cover image.
+Missing or `null` title and text fields use localized copy for the selected
+layout.
 
 Ask Codex: "Translate the Hungarian copy I changed in `content/hu.json` into
 natural English. Update only the matching fields in `content/en.json`. Preserve
@@ -103,8 +110,10 @@ The preview rebuilds the HTML and refreshes the browser when you save a JSON
 file or a generation template. If a build fails, check the terminal for the
 error. The preview keeps serving the last successful build until you fix it.
 
-Run `npm run build` or `node src/build.mjs` for a one-off rebuild. Commit the generated
-HTML with its sources. GitHub Pages serves the repository root as static files.
+Run `npm run build` or `node src/build.mjs` to generate the complete static
+site in `_site/`. The Vite preview serves this directory and watches `src/`,
+`configuration/`, `content/`, and `assets/`.
+Commit the source changes. The generated output is ignored by Git.
 
 Keep every code file at or below 500 lines. Refactor files into smaller modules
 when they reach the limit. See [AGENTS.md](../AGENTS.md) for contributor guidance.
