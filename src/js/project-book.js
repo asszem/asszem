@@ -142,8 +142,8 @@ function getProjectBookPage(slug, href) {
     const template = card.querySelector('.project-book-content');
     const nodes = [...template.content.cloneNode(true).children];
     for (const node of nodes) {
-      for (const element of [node, ...node.querySelectorAll('[href], [src]')]) {
-        for (const attribute of ['href', 'src']) {
+      for (const element of [node, ...node.querySelectorAll('[href], [src], source[srcset]')]) {
+        for (const attribute of ['href', 'src', 'srcset']) {
           const value = element.getAttribute(attribute);
           if (value && !value.startsWith('#')) element.setAttribute(attribute, new URL(value, href).href);
         }
@@ -223,7 +223,7 @@ document.addEventListener('click', async (event) => {
   }
 
   const link = event.target.closest('.project-grid .project-detail-link');
-  if (!link) return;
+  if (!link || mobilePortfolio.matches) return;
   const card = link.closest('.project-card');
   const selection = window.getSelection();
   if (selection && !selection.isCollapsed && selection.containsNode(card, true)) {

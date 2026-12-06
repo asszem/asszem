@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { headerFilters, languages, profile, projects, showHeaderAvatar } from './js/load.mjs';
 
 const starfield = JSON.parse(await readFile(new URL('../configuration/starfield.json', import.meta.url), 'utf8'));
+const mobileMedia = '(max-width: 43rem), (max-width: 56rem) and (hover: none) and (pointer: coarse)';
 
 const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -23,8 +24,12 @@ function projectName(project, language) {
   return escape(project.name[language]);
 }
 
-function projectArt(project, base) {
-  return `<div class="project-art project-art-${project.slug}"><img src="${base}${escape(project.artworkImage)}" alt=""></div>`;
+function projectArt(project, base, isCard = false) {
+  const mobileArt = isCard
+    ? 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+    : project.artworkPreview && `${base}${escape(project.artworkPreview)}`;
+  const mobileSource = mobileArt ? `<source media="${mobileMedia}" srcset="${mobileArt}">` : '';
+  return `<picture class="project-art project-art-${project.slug}">${mobileSource}<img src="${base}${escape(project.artworkImage)}" alt=""></picture>`;
 }
 
 const contactPath = 'contact/';
@@ -79,7 +84,7 @@ function projectCard(project, language, base) {
   const name = projectName(project, language);
   const featured = project.featured ? ' project-card-featured' : '';
   const badge = project.featured ? `      <span class="featured-badge">${escape(languages[language].featured)}</span>\n` : '';
-  const artwork = project.artworkPosition === 'none' ? '' : `      ${projectArt(project, base)}\n`;
+  const artwork = project.artworkPosition === 'none' ? '' : `      ${projectArt(project, base, true)}\n`;
   const filterAttributes = Object.keys(headerFilters)
     .filter((field) => headerFilters[field] && project[field][language] !== null)
     .map((field) => ` data-${field}="${escape(project[field][language])}"`).join('');
@@ -113,6 +118,7 @@ function homePage(language, base) {
     <section class="project-grid" id="projects" aria-label="${escape(words.projects)}">
       ${orderedProjects.map((project) => projectCard(project, language, base)).join('\n      ')}
     </section>
+    <p class="filter-empty" role="status">${escape(words.noFilteredProjects)}</p>
     <div class="project-layout-menu" role="menu" aria-label="${escape(words.projects)}" hidden>
       <button type="button" role="menuitem" data-project-layout="spread">${escape(words.spreadCards)}</button>
       <button type="button" role="menuitem" data-project-layout="stacked">${escape(words.stacked)}</button>
@@ -130,7 +136,7 @@ function contactPage(language, base) {
   const words = languages[language];
   return `<main id="content" class="container contact-page" tabindex="-1">
     <section class="profile-panel" aria-labelledby="intro-heading">
-      <img class="profile-avatar" src="${base}${escape(profile.avatar)}" width="1000" height="1000" alt="${escape(words.name)}">
+      <img class="profile-avatar" src="${base}${escape(profile.avatar)}" width="144" height="144" alt="${escape(words.name)}">
       <div class="profile-copy">
         <h1 id="intro-heading">${escape(words.name)}</h1>
         <p class="profile-role">${escape(words.role)}</p>
@@ -202,6 +208,7 @@ async function writePage(path = '', project) {
   <link rel="icon" href="${base}${escape(profile.avatar)}" type="image/webp">
   <link rel="stylesheet" href="${base}src/css/portfolio.css">${path ? '' : `
   <link rel="stylesheet" href="${base}src/css/project-layout.css">`}
+  <link id="mobile-styles" rel="stylesheet" href="${base}src/css/mobile.css" media="${mobileMedia}">
   <script src="${base}src/js/galaxy.js" defer></script>
 ${path === contactPath ? '' : `  <script src="${base}src/js/project-book.js" defer></script>
 `}${path ? '' : `  <script src="${base}src/js/project-layout.js" defer></script>

@@ -27,7 +27,7 @@ function validateUrl(value, path) {
   requireValue(url && ['https:', 'http:'].includes(url.protocol), path, 'an HTTP or HTTPS URL');
 }
 
-const labels = ['featured', 'portfolio', 'projects', 'allProjects', 'open', 'about', 'contact', 'navigation', 'language', 'skip',
+const labels = ['featured', 'portfolio', 'projects', 'noFilteredProjects', 'allProjects', 'open', 'about', 'contact', 'navigation', 'language', 'skip',
   'spreadCards', 'stacked', 'circle', 'resetPositions'];
 const [profileCard, catalog, placeholders, headerSettings, en, hu] = await Promise.all(
   ['configuration/profile-card.json', 'configuration/project-cards.json', 'configuration/placeholders.json',
@@ -142,6 +142,14 @@ export const projects = await Promise.all(catalog.map(async (project, index) => 
   );
   const assetFolder = `src/assets/projects/${slug}`;
   const artworkImage = await findArtwork(`${assetFolder}/artwork`);
+  const previewPath = `${assetFolder}/preview.webp`;
+  const artworkPreview = await access(new URL(`../../${previewPath}`, import.meta.url)).then(
+    () => previewPath,
+    (error) => {
+      if (error.code !== 'ENOENT') throw error;
+      return null;
+    },
+  );
   requireValue(Array.isArray(project.screenshots), `${path}.screenshots`, 'an array of screenshot paths');
   for (const [imageIndex, screenshot] of project.screenshots.entries()) {
     await validateImage(screenshot, `${path}.screenshots[${imageIndex}]`, `${assetFolder}/screenshots/`);
@@ -157,6 +165,7 @@ export const projects = await Promise.all(catalog.map(async (project, index) => 
     categoryDisplay,
     statusDisplay,
     artworkImage,
+    artworkPreview,
     name: { en: english.name, hu: hungarian.name },
     category: localizedCopy(`projects.${slug}.card.category`, { en: english.card?.category ?? null, hu: hungarian.card?.category ?? null }, null, validateText),
     status: localizedCopy(`projects.${slug}.card.status`, { en: english.card?.status ?? null, hu: hungarian.card?.status ?? null }, null, validateText),

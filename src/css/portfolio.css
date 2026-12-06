@@ -92,6 +92,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; letter-spacing: -.0
 .project-description p { max-width: 64ch; margin-bottom: 1rem; color: var(--muted); font-size: 1.0625rem; }
 
 .project-art {
+  display: block;
   position: relative;
   min-height: 10.75rem;
   overflow: hidden;
@@ -311,30 +312,8 @@ body:has(.project-grid.is-positioned) { height: 100dvh; overflow: clip; }
   .social-links { grid-column: 1 / -1; }
 }
 
-@media (max-width: 39rem), (max-height: 40rem) {
+@media (max-height: 40rem) {
   .project-card .project-art, .card-summary { display: none; }
-}
-
-@media (max-width: 39rem) {
-  .dashboard { width: calc(100% - 1.5rem); }
-  .project-grid { grid-template-columns: 1fr; gap: .375rem; }
-  .is-positioned > .project-card { max-width: 46vw; }
-  .is-positioned > .card-size-small { max-width: 38vw; }
-  .is-positioned > .card-size-big { max-width: 48vw; }
-  .card-main { min-height: 0; }
-  .project-card { --card-inset: .75rem; --card-padding-block: .375rem; }
-  .card-content { flex: 1; }
-  .card-content h3 { font-size: 1.125rem; }
-}
-
-@media (max-width: 24rem), (max-width: 39rem) and (max-height: 43rem) {
-  .card-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
-}
-
-@media (max-width: 24rem) {
-  .dashboard { padding-block: .5rem; }
-  .project-grid { gap: .25rem; }
-  .card-content { align-items: center; min-height: 2.125rem; }
 }
 
 :root { color-scheme: dark; }
@@ -390,6 +369,7 @@ body { isolation: isolate; display: flex; min-height: 100dvh; flex-direction: co
   .subpage-header .header-title { flex-basis: 100%; order: 1; padding-bottom: .375rem; }
 }
 .header-filters { display: grid; flex: 0 0 100%; gap: .25rem; min-width: 0; order: 1; }
+.filter-empty { display: none; }
 .header-filter-row {
   display: flex;
   justify-content: safe center;
@@ -426,7 +406,7 @@ body { isolation: isolate; display: flex; min-height: 100dvh; flex-direction: co
 }
 .site-header:has(.header-filters) + .dashboard { padding-block: .5rem; }
 @media (min-width: 40rem) and (max-height: 48rem) {
-  .site-header:has(.header-filters) + .dashboard .card-summary { max-block-size: 3.9em; }
+  :where(.site-header:has(.header-filters)) + .dashboard .card-summary { max-block-size: 3.9em; }
 }
 .profile-email { color: var(--blue-dark); text-decoration: underline; text-underline-offset: .15em; }
 .profile-email { display: inline-block; margin-top: .35rem; font-size: .875rem; overflow-wrap: anywhere; }

@@ -22,6 +22,7 @@
     "featured": "Featured",
     "portfolio": "Portfolio",
     "projects": "Projects",
+    "noFilteredProjects": "No projects match these filters.",
     "allProjects": "All projects",
     "open": "Open project",
     "about": "About the project",

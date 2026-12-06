@@ -1,7 +1,8 @@
+const mobilePortfolio = matchMedia(document.querySelector('#mobile-styles').media);
 const cardWiggles = new WeakMap();
 
 function wiggleProjectCard(card) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (mobilePortfolio.matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!card.animate) return;
   cardWiggles.get(card)?.cancel();
   cardWiggles.set(card, card.animate([
@@ -327,10 +328,11 @@ if (context && backdropContext && completedContext) {
     fadingTrails = [];
     hoverFocus = null;
     hoverFade = null;
+    pointer = null;
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     if (!width || !height) return;
-    const scale = Math.min(devicePixelRatio || 1, 2);
+    const scale = mobilePortfolio.matches ? 1 : Math.min(devicePixelRatio || 1, 2);
     canvas.width = backdrop.width = completedTrail.width = Math.round(width * scale);
     canvas.height = backdrop.height = completedTrail.height = Math.round(height * scale);
     context.setTransform(scale, 0, 0, scale, 0, 0);
@@ -350,7 +352,7 @@ if (context && backdropContext && completedContext) {
 
   window.addEventListener('resize', resize);
   window.addEventListener('pointermove', (event) => {
-    if (reducedMotion.matches || event.pointerType === 'touch') return;
+    if (mobilePortfolio.matches || reducedMotion.matches || event.pointerType === 'touch') return;
     const point = { x: event.clientX, y: event.clientY };
     if (event.pointerType === 'mouse') {
       if (leftMouseHeld && !(event.buttons & 1)) releaseTrail(event);
@@ -402,7 +404,7 @@ if (context && backdropContext && completedContext) {
   }
 
   document.addEventListener('pointerdown', (event) => {
-    if (reducedMotion.matches || event.pointerType !== 'mouse' || event.button !== 0 || !event.isPrimary) return;
+    if (mobilePortfolio.matches || reducedMotion.matches || event.pointerType !== 'mouse' || event.button !== 0 || !event.isPrimary) return;
     leftMouseHeld = true;
     schedule();
     if (!event.target.matches(starfieldBackground) || document.querySelector('.project-grid')?.inert) return;
@@ -426,6 +428,7 @@ if (context && backdropContext && completedContext) {
   });
 
   function releaseTrail(event) {
+    if (mobilePortfolio.matches) return;
     if (event.pointerType === 'mouse' && !(event.buttons & 1)) {
       leftMouseHeld = false;
       hoverFade = null;

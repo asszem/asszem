@@ -22,6 +22,7 @@
     "featured": "Kiemelt",
     "portfolio": "Portfólió",
     "projects": "Projektek",
+    "noFilteredProjects": "Egyetlen projekt sem felel meg a szűrőknek.",
     "allProjects": "Összes projekt",
     "open": "Megnyitás",
     "about": "A projektről",

@@ -289,6 +289,7 @@ function spreadCardPositions(cards, area) {
   }
 
   document.addEventListener('contextmenu', (event) => {
+    if (mobilePortfolio.matches) return;
     const board = event.target.closest('.dashboard');
     if (!board) return;
     if (event.ctrlKey) {
@@ -315,6 +316,7 @@ function spreadCardPositions(cards, area) {
   });
 
   document.addEventListener('keydown', (event) => {
+    if (mobilePortfolio.matches) return;
     const board = event.target.closest('.dashboard');
     if (board && (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10'))) {
       event.preventDefault();
@@ -345,4 +347,7 @@ function spreadCardPositions(cards, area) {
 
   document.addEventListener('portfolio:languagechange', () => closeMenu());
   window.addEventListener('resize', () => closeMenu(true));
+  mobilePortfolio.addEventListener('change', () => {
+    if (mobilePortfolio.matches && gridOverlay) togglePlacementGrid();
+  });
 }

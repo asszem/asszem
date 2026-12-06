@@ -1,6 +1,6 @@
 if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
   document.addEventListener('pointermove', (event) => {
-    if (drag?.active) return;
+    if (mobilePortfolio.matches || drag?.active) return;
     const card = event.target.closest('.project-grid .project-card');
     if (!card) return;
     const bounds = card.getBoundingClientRect();
@@ -23,7 +23,8 @@ const startingOffsets = new Map();
 const introOffsets = new Map();
 const positionGridSize = 3;
 const introSquare = 5;
-let introPending = !projectBookHistoryReturn && !reducedMotion.matches && typeof Element.prototype.animate === 'function';
+let introPending = !mobilePortfolio.matches && !projectBookHistoryReturn &&
+  !reducedMotion.matches && typeof Element.prototype.animate === 'function';
 let introGrid;
 let introAnimations = [];
 let destinationsReady = false;
@@ -125,15 +126,19 @@ function stopIntro() {
   introGrid = null;
 }
 
+function clearPlacements(grid) {
+  for (const card of grid.children) {
+    card.classList.remove('is-placed', 'is-highlighted');
+    for (const property of ['translate', 'scale', '--placement-layer']) card.style.removeProperty(property);
+  }
+}
+
 function applyPlacements(grid, introPhase, arrangement) {
   grid.classList.add('is-positioned');
   const area = availableArea();
   const cards = [...grid.children];
   grid.style.setProperty('--card-layer-count', cards.length + 1);
-  for (const card of cards) {
-    card.classList.remove('is-placed');
-    for (const property of ['translate', 'scale', '--placement-layer']) card.style.removeProperty(property);
-  }
+  clearPlacements(grid);
 
   const circle = arrangement === 'circle' || (!arrangement && cards.length > 0 &&
     cards.every((card) => destinations.get(card.dataset.project)?.layout === 'circle'));
@@ -233,13 +238,15 @@ function restoreLayout(arrangement) {
   stopIntro();
   const grid = document.querySelector('.project-grid');
   if (!grid) return;
-  grid.classList.toggle('is-accordion', accordionMode);
+  grid.classList.toggle('is-accordion', !mobilePortfolio.matches && accordionMode);
+  if (mobilePortfolio.matches) {
+    grid.classList.remove('is-positioned');
+    clearPlacements(grid);
+    return;
+  }
   if (accordionMode) {
     grid.classList.add('is-positioned');
-    for (const card of grid.children) {
-      card.classList.remove('is-placed');
-      for (const property of ['translate', 'scale', '--placement-layer']) card.style.removeProperty(property);
-    }
+    clearPlacements(grid);
     updateAccordion(grid);
   } else {
     applyPlacements(grid, introPending ? 'stage' : undefined, arrangement);
@@ -247,6 +254,7 @@ function restoreLayout(arrangement) {
 }
 
 document.addEventListener('portfolio:layout', (event) => {
+  if (mobilePortfolio.matches) return;
   const grid = document.querySelector('.project-grid');
   const origins = new Map([...grid.children].map((card) => [card, card.getBoundingClientRect()]));
   introPending = false;
@@ -299,7 +307,7 @@ document.addEventListener('dragstart', (event) => {
 });
 
 document.addEventListener('pointerdown', (event) => {
-  if (!event.isPrimary || event.button !== 0 || drag) return;
+  if (mobilePortfolio.matches || !event.isPrimary || event.button !== 0 || drag) return;
   if (event.pointerType === 'mouse') document.body.classList.add('is-left-button-held');
   suppressClick = false;
   const card = event.target.closest(cardSelector);
@@ -371,6 +379,7 @@ window.addEventListener('pageshow', (event) => {
 });
 
 document.addEventListener('keydown', (event) => {
+  if (mobilePortfolio.matches) return;
   if (drag) {
     if (event.key === 'Escape') endDrag();
     return;
@@ -402,6 +411,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const motion = introPending && !reducedMotion.matches;
   introPending = false;
   destinationsReady = true;
+  if (mobilePortfolio.matches) return;
   if (accordionMode) {
     if (projectBookHistoryReturn) document.querySelector('.dashboard').scrollTop = projectBookHistoryReturn.scrollTop;
     return;
