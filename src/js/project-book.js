@@ -216,7 +216,7 @@ document.addEventListener('click', async (event) => {
   if (event.defaultPrevented || event.button !== 0 ||
       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-  if (event.target.closest('.project-header .back-link') && history.state?.projectBookRoute) {
+  if (event.target.closest('.subpage-header .back-link') && history.state?.projectBookRoute) {
     event.preventDefault();
     if (!projectBookBusy) history.back();
     return;

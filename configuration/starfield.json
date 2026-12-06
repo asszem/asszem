@@ -7,7 +7,8 @@
     "177, 218, 228"
   ],
   "galaxies": {
-    "number": 7,
+    "minNumber": 3,
+    "maxNumber": 7,
     "minSize": 0.14,
     "maxSize": 0.8,
     "minArms": 1,

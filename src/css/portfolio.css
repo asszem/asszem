@@ -72,13 +72,11 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; letter-spacing: -.0
 .card-content h3 { font-size: clamp(1.35rem, 2.15vw, 1.7rem); overflow-wrap: anywhere; }
 .card-content p { margin: .5rem 0 1.125rem; color: var(--muted); }
 
-.icon-link, .icon-grid { display: inline-block; flex: none; position: relative; vertical-align: middle; }
+.icon-link { display: inline-block; flex: none; position: relative; vertical-align: middle; }
 .icon-link { width: .875rem; height: .925rem; transform: rotate(38deg); }
 .icon-link::before, .icon-link::after { position: absolute; left: .2375rem; width: .4rem; height: .54rem; border: 1.5px solid currentColor; border-radius: 50px; content: ""; }
 .icon-link::before { top: 0; border-bottom-color: transparent; }
 .icon-link::after { bottom: 0; border-top-color: transparent; }
-.icon-grid { width: .875rem; height: .875rem; }
-.icon-grid::before { position: absolute; width: .35rem; height: .35rem; border-radius: 1px; background: currentColor; box-shadow: .525rem 0, 0 .525rem, .525rem .525rem; content: ""; }
 
 
 .detail-page { padding-block: 2.625rem 4.5rem; }
@@ -137,7 +135,6 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; letter-spacing: -.0
 }
 
 .contact-page { width: min(100% - 2rem, 36rem); padding-block: 1.5rem; }
-.contact-page > .back-link { margin-bottom: .75rem; }
 
 .profile-panel {
   display: grid;
@@ -384,13 +381,13 @@ body { isolation: isolate; display: flex; min-height: 100dvh; flex-direction: co
 .header-quote { font-style: italic; }
 .header-nav { margin-inline-start: auto; }
 .header-nav [aria-current="page"] { color: var(--blue); }
-.project-header .back-link { min-height: 2.75rem; white-space: nowrap; }
-.project-header .header-title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.subpage-header .back-link { min-height: 2.75rem; white-space: nowrap; }
+.subpage-header .header-title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .detail-page .detail-hero { margin-top: 0; }
 @media (max-width: 37rem) {
-  .project-header { column-gap: .625rem; }
-  .project-header .header-nav { column-gap: .625rem; }
-  .project-header .header-title { flex-basis: 100%; order: 1; padding-bottom: .375rem; }
+  .subpage-header { column-gap: .625rem; }
+  .subpage-header .header-nav { column-gap: .625rem; }
+  .subpage-header .header-title { flex-basis: 100%; order: 1; padding-bottom: .375rem; }
 }
 .header-filters { display: grid; flex: 0 0 100%; gap: .25rem; min-width: 0; order: 1; }
 .header-filter-row {

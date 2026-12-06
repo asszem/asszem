@@ -38,9 +38,10 @@ if (context && backdropContext && completedContext) {
     return seed / 4294967296;
   }
 
-  const { number, minSize, maxSize, minArms, maxArms } = galaxySettings;
+  const { minNumber, maxNumber, minSize, maxSize, minArms, maxArms } = galaxySettings;
+  const galaxyCount = minNumber + Math.floor(random() * (maxNumber - minNumber + 1));
   const galaxyTints = ['105, 127, 219', '158, 109, 188', '87, 154, 179'];
-  const galaxies = Array.from({ length: number }, () => ({
+  const galaxies = Array.from({ length: galaxyCount }, () => ({
     x: random(),
     y: random(),
     size: minSize + random() * (maxSize - minSize),

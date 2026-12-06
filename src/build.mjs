@@ -53,7 +53,8 @@ function header(language, base, path, project) {
     ? `<img class="header-avatar" src="${base}${escape(profile.avatar)}" width="36" height="36" alt="${title ? '' : escape(words.name)}">`
     : '';
   const copy = heading ? `<div class="header-copy">${heading}</div>` : '';
-  const currentContact = path === contactPath ? ' aria-current="page"' : '';
+  const isContact = path === contactPath;
+  const pageHeading = project ? projectName(project, language) : isContact ? escape(words.contact) : '';
   const contactHref = `${base}${contactPath}`;
   const identityLabel = escape(`${words.contact} · ${words.name}`);
   const filters = path ? '' : projectFilters(language);
@@ -64,12 +65,11 @@ function header(language, base, path, project) {
   }).join('');
 
   return `<header class="site-header">
-    <div class="header-inner${project ? ' project-header' : ''}">
-${project ? `      ${projectsLink(language, base, '←')}
-      <span class="header-title">${projectName(project, language)}</span>` : avatar || copy ? `      <a class="header-identity" href="${contactHref}" aria-label="${identityLabel}"${currentContact}>${avatar}${copy}</a>` : ''}
+    <div class="header-inner${path ? ' subpage-header' : ''}">
+${path ? `      ${projectsLink(language, base)}
+      <span class="header-title">${pageHeading}</span>` : avatar || copy ? `      <a class="header-identity" href="${contactHref}" aria-label="${identityLabel}">${avatar}${copy}</a>` : ''}
 ${filters ? `      ${filters}\n` : ''}      <nav class="header-nav" aria-label="${escape(words.navigation)}">
-        <a href="${contactHref}"${currentContact}>${escape(words.contact)}</a>
-        <div class="language-switch" role="group" aria-label="${escape(words.language)}">${localizedLinks}</div>
+${isContact ? '' : `        <a href="${contactHref}">${escape(words.contact)}</a>\n`}        <div class="language-switch" role="group" aria-label="${escape(words.language)}">${localizedLinks}</div>
       </nav>
     </div>
   </header>`;
@@ -122,14 +122,13 @@ function homePage(language, base) {
   </main>`;
 }
 
-function projectsLink(language, base, arrow = '') {
-  return `<a class="back-link" href="${base}#projects"><span${arrow ? '' : ' class="icon-grid"'} aria-hidden="true">${arrow}</span>${escape(languages[language].allProjects)}</a>`;
+function projectsLink(language, base) {
+  return `<a class="back-link" href="${base}#projects"><span aria-hidden="true">←</span>${escape(languages[language].allProjects)}</a>`;
 }
 
 function contactPage(language, base) {
   const words = languages[language];
   return `<main id="content" class="container contact-page" tabindex="-1">
-    ${projectsLink(language, base)}
     <section class="profile-panel" aria-labelledby="intro-heading">
       <img class="profile-avatar" src="${base}${escape(profile.avatar)}" width="1000" height="1000" alt="${escape(words.name)}">
       <div class="profile-copy">
