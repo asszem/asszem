@@ -34,5 +34,13 @@
   ],
   "starSpacing": 10,
   "connectionColor": "133, 155, 193",
-  "connectionOpacity": 0.18
+  "connectionOpacity": 0.18,
+  "trailColors": [
+    "247, 102, 125",
+    "55, 220, 218",
+    "255, 195, 70",
+    "185, 133, 255",
+    "149, 223, 86",
+    "78, 155, 255"
+  ]
 }

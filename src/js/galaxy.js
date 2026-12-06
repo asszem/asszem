@@ -22,12 +22,15 @@ const completedContext = completedTrail.getContext('2d');
 
 if (context && backdropContext && completedContext) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const { colors, galaxies, starSpacing, connectionColor, connectionOpacity } = JSON.parse(canvas.dataset.starfield);
-  const connectionChannels = connectionColor.split(',').map(Number);
+  const { colors, galaxies, starSpacing, connectionColor, connectionOpacity, trailColors = [] } = JSON.parse(canvas.dataset.starfield);
   const pageSeed = Math.floor(Math.random() * 4294967296);
   let width, height, stars, starGrid, frame;
   let pointer = null;
+  let hoverFocus = null;
+  let hoverFade = null;
+  let leftMouseHeld = false;
   let trail = null;
+  let fadingTrails = [];
   let seed;
 
   function random() {
@@ -86,11 +89,11 @@ if (context && backdropContext && completedContext) {
     }
   }
 
-  function drawConnections() {
+  function drawConnections(focus, opacity = 1) {
     const nearby = [];
     for (const star of stars) {
       if (star.size < .46) continue;
-      const distance = Math.hypot(star.x - pointer.x, star.y - pointer.y);
+      const distance = Math.hypot(star.x - focus.x, star.y - focus.y);
       if (distance < 135) nearby.push({ ...star, distance });
     }
 
@@ -101,7 +104,7 @@ if (context && backdropContext && completedContext) {
         const distance = Math.hypot(a.x - b.x, a.y - b.y);
         if (distance >= 85) continue;
         const fade = (1 - distance / 85) * (1 - Math.max(a.distance, b.distance) / 135);
-        context.strokeStyle = `rgba(${connectionColor}, ${fade * connectionOpacity})`;
+        context.strokeStyle = `rgba(${connectionColor}, ${fade * connectionOpacity * opacity})`;
         context.beginPath();
         context.moveTo(a.x, a.y);
         context.lineTo(b.x, b.y);
@@ -207,6 +210,25 @@ if (context && backdropContext && completedContext) {
     layer.stroke();
   }
 
+  function activeTrailLinks() {
+    return trail.fronts.flatMap((front) => [...front.branches, front.current]).filter(Boolean);
+  }
+
+  function fadeTrail() {
+    const snapshot = document.createElement('canvas');
+    snapshot.width = completedTrail.width;
+    snapshot.height = completedTrail.height;
+    const snapshotContext = snapshot.getContext('2d');
+    if (snapshotContext) {
+      snapshotContext.drawImage(completedTrail, 0, 0);
+      snapshotContext.setTransform(completedContext.getTransform());
+      for (const link of activeTrailLinks()) strokeTrailLink(snapshotContext, link);
+      fadingTrails.push({ snapshot, startedAt: performance.now() });
+    }
+    trail = null;
+    schedule();
+  }
+
   function drawTrail(now) {
     const milestone = Math.floor(trail.reachedStars * 10 / Math.max(1, stars.length));
     const step = Math.max(0, Math.min(42, now - trail.time)) * .29 * 1.22 ** milestone;
@@ -252,7 +274,7 @@ if (context && backdropContext && completedContext) {
     }
 
     context.drawImage(completedTrail, 0, 0, width, height);
-    const active = trail.fronts.flatMap((front) => [...front.branches, front.current]).filter(Boolean);
+    const active = activeTrailLinks();
     for (const link of active) strokeTrailLink(context, link);
     return trail.resumePoint || trail.reachedStars < stars.length || active.length;
   }
@@ -261,8 +283,26 @@ if (context && backdropContext && completedContext) {
     frame = null;
     context.clearRect(0, 0, width, height);
     context.drawImage(backdrop, 0, 0, width, height);
-    if (pointer) drawConnections();
-    if (trail && drawTrail(now)) schedule();
+    fadingTrails = fadingTrails.filter(({ snapshot, startedAt }) => {
+      const opacity = 1 - Math.max(0, now - startedAt) / 400;
+      if (opacity <= 0) return false;
+      context.save();
+      context.globalAlpha = opacity;
+      context.drawImage(snapshot, 0, 0, width, height);
+      context.restore();
+      return true;
+    });
+    hoverFocus = null;
+    if (hoverFade) {
+      const opacity = 1 - Math.max(0, now - hoverFade.startedAt) / 220;
+      if (opacity > 0) drawConnections(hoverFade.focus, opacity);
+      else hoverFade = null;
+    } else if (pointer && !leftMouseHeld) {
+      hoverFocus = pointer;
+      drawConnections(hoverFocus);
+    }
+    const trailActive = trail && drawTrail(now);
+    if (trailActive || hoverFade || fadingTrails.length) schedule();
   }
 
   function schedule() {
@@ -271,6 +311,9 @@ if (context && backdropContext && completedContext) {
 
   function resize() {
     trail = null;
+    fadingTrails = [];
+    hoverFocus = null;
+    hoverFade = null;
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     if (!width || !height) return;
@@ -296,9 +339,13 @@ if (context && backdropContext && completedContext) {
   window.addEventListener('pointermove', (event) => {
     if (reducedMotion.matches || event.pointerType === 'touch') return;
     const point = { x: event.clientX, y: event.clientY };
+    if (event.pointerType === 'mouse') {
+      if (leftMouseHeld && !(event.buttons & 1)) releaseTrail(event);
+      leftMouseHeld = Boolean(event.buttons & 1);
+    }
     if (trail?.pointerId === event.pointerId) {
       if (!(event.buttons & 1)) {
-        trail = null;
+        fadeTrail();
       } else if (point.x !== pointer?.x || point.y !== pointer?.y) {
         trail.resumePoint = point;
         trail.resumeAt = performance.now() + 150;
@@ -310,16 +357,24 @@ if (context && backdropContext && completedContext) {
 
   function resetPointer() {
     pointer = null;
+    hoverFocus = null;
+    hoverFade = null;
+    leftMouseHeld = false;
     trail = null;
+    if (reducedMotion.matches) fadingTrails = [];
     schedule();
   }
 
   function startTrailAt(origin) {
     if (trail.reachedStars === stars.length) return;
-    const color = trail.fronts.length ? connectionChannels.map((channel) => {
-      const offset = (Math.random() < .5 ? -1 : 1) * (8 + Math.floor(Math.random() * 11));
-      return Math.max(0, Math.min(255, channel + offset));
-    }).join(', ') : connectionColor;
+    let color = connectionColor;
+    if (trail.fronts.length) {
+      if (!trail.availableColors.length) {
+        trail.availableColors = trailColors.filter((shade) => shade !== trail.fronts.at(-1).color);
+      }
+      const index = Math.floor(Math.random() * trail.availableColors.length);
+      [color = connectionColor] = trail.availableColors.splice(index, 1);
+    }
     const front = { origin, tip: origin, branches: [], current: null, reached: new Set(), color };
     const cards = visibleCards();
     const target = closestCard(origin, cards);
@@ -335,25 +390,33 @@ if (context && backdropContext && completedContext) {
 
   document.addEventListener('pointerdown', (event) => {
     if (reducedMotion.matches || event.pointerType !== 'mouse' || event.button !== 0 || !event.isPrimary) return;
+    leftMouseHeld = true;
+    schedule();
     if (!event.target.matches('html, body, .dashboard, .project-grid')) return;
     const board = document.querySelector('.project-grid');
     if (!board || board.inert) return;
 
     const origin = { x: event.clientX, y: event.clientY };
+    if (hoverFocus) hoverFade = { focus: hoverFocus, startedAt: performance.now() };
     pointer = origin;
     completedContext.clearRect(0, 0, width, height);
     trail = {
       pointerId: event.pointerId, time: performance.now(),
-      claimed: new Set(), reachedStars: 0, fronts: [],
+      claimed: new Set(), reachedStars: 0, fronts: [], availableColors: [...trailColors],
     };
     startTrailAt(origin);
     schedule();
   });
 
   function releaseTrail(event) {
-    if (trail?.pointerId !== event.pointerId) return;
-    trail = null;
-    schedule();
+    if (event.pointerType === 'mouse' && !(event.buttons & 1)) {
+      leftMouseHeld = false;
+      hoverFade = null;
+      schedule();
+    }
+    if (trail?.pointerId === event.pointerId) {
+      fadeTrail();
+    }
   }
 
   window.addEventListener('pointerup', releaseTrail);
