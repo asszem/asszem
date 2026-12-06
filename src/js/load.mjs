@@ -29,11 +29,17 @@ function validateUrl(value, path) {
 
 const labels = ['featured', 'portfolio', 'projects', 'noFilteredProjects', 'allProjects', 'open', 'about', 'contact', 'navigation', 'language', 'skip',
   'spreadCards', 'stacked', 'circle', 'resetPositions'];
-const [profileCard, catalog, placeholders, headerSettings, en, hu] = await Promise.all(
+const [profileCard, catalog, placeholders, headerSettings, mainPageSettings, en, hu] = await Promise.all(
   ['configuration/profile-card.json', 'configuration/project-cards.json', 'configuration/placeholders.json',
-    'configuration/header.json', 'content/en.json', 'content/hu.json'].map(readJson),
+    'configuration/header.json', 'configuration/main-page.json', 'content/en.json', 'content/hu.json'].map(readJson),
 );
 const locales = { en, hu };
+
+export const initialCardLoading = mainPageSettings?.initialCardLoading;
+requireValue(
+  ['Circle', 'Spread', 'Stacked', 'Initial'].includes(initialCardLoading),
+  'configuration/main-page.json → initialCardLoading', 'Circle, Spread, Stacked, or Initial',
+);
 
 function localizedCopy(path, fields, fallback, validate) {
   for (const [locale, value] of Object.entries(fields)) {

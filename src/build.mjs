@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { headerFilters, languages, profile, projects, showHeaderAvatar } from './js/load.mjs';
+import { headerFilters, initialCardLoading, languages, profile, projects, showHeaderAvatar } from './js/load.mjs';
 
 const starfield = JSON.parse(await readFile(new URL('../configuration/starfield.json', import.meta.url), 'utf8'));
 const mobileMedia = '(max-width: 43rem), (max-width: 56rem) and (hover: none) and (pointer: coarse)';
@@ -115,7 +115,7 @@ function homePage(language, base) {
   const words = languages[language];
   const orderedProjects = projects.toSorted((a, b) => Number(b.featured) - Number(a.featured));
   return `<main id="content" class="container dashboard" tabindex="-1">
-    <section class="project-grid" id="projects" aria-label="${escape(words.projects)}">
+    <section class="project-grid" id="projects" aria-label="${escape(words.projects)}" data-initial-card-loading="${escape(initialCardLoading)}">
       ${orderedProjects.map((project) => projectCard(project, language, base)).join('\n      ')}
     </section>
     <p class="filter-empty" role="status">${escape(words.noFilteredProjects)}</p>

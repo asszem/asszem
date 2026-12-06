@@ -26,18 +26,20 @@ half the standard grid span, `medium` for the standard span, `big` for
 one and a half times that span, or `auto` to fit the content within a
 standard grid slot.
 
-Set a unique `initialPosition` from 1 to 9 for each project. The homepage
-divides the space below the header into three rows and three columns, numbered
-left to right and top to bottom. The first visit chooses a random destination
-in each assigned square. On each load, cards start in square 5 and move together
-to their saved destinations. Dropping or moving a card with the keyboard
-updates its destination in browser storage. With reduced motion enabled,
-cards appear directly at their saved destinations.
+Set `initialCardLoading` in `configuration/main-page.json` to choose the
+desktop layout on each open or reload. `Spread` is the default and arranges
+cards without overlap. `Circle` places them around the board, and `Stacked`
+starts with the first card expanded. With `Initial`, each card gets a random
+destination in its configured `initialPosition` square. Set a unique
+`initialPosition` from 1 to 9 for each project. Squares are numbered left to
+right and top to bottom across a three-by-three grid. With reduced motion
+enabled, cards appear directly in the selected layout.
 
 Right-click the project area or press Shift+F10 while it has focus to open
 the layout menu. **Spread cards** rearranges the cards across the available
-space without overlap and saves their new positions. **Reset positions** gives every card a new
-position within its configured starting square and saves the result.
+space without overlap. **Reset positions** gives every card a new position
+within its configured starting square. Manual changes apply until the next
+open or reload.
 **Stacked** shows a stack with one project open
 at a time. **Circle** arranges cards clockwise around the board, starting
 with featured projects at the upper left and retaining card sizes. Choose

@@ -17,7 +17,7 @@ if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const cardSelector = '.project-grid > .project-card';
-const destinationKey = 'portfolio-card-destinations';
+const initialCardLoading = document.querySelector('.project-grid').dataset.initialCardLoading;
 const destinations = new Map();
 const startingOffsets = new Map();
 const introOffsets = new Map();
@@ -28,26 +28,24 @@ let introPending = !mobilePortfolio.matches && !projectBookHistoryReturn &&
 let introGrid;
 let introAnimations = [];
 let destinationsReady = false;
-let accordionMode = projectBookHistoryReturn?.accordionMode ?? false;
-let expandedProject = projectBookHistoryReturn?.expandedProject;
+let startupArrangement = !projectBookHistoryReturn && ['Circle', 'Spread'].includes(initialCardLoading)
+  ? initialCardLoading.toLowerCase()
+  : undefined;
+let accordionMode = projectBookHistoryReturn?.accordionMode ?? initialCardLoading === 'Stacked';
+let expandedProject = projectBookHistoryReturn
+  ? projectBookHistoryReturn.expandedProject
+  : accordionMode ? document.querySelector(cardSelector)?.dataset.project : undefined;
 let drag;
 let suppressClick = false;
 
-try {
-  const saved = projectBookHistoryReturn?.destinations ?? JSON.parse(localStorage.getItem(destinationKey));
-  if (Array.isArray(saved)) {
-    for (const entry of saved) {
-      if (!Array.isArray(entry)) continue;
-      const [slug, position] = entry;
-      if (typeof slug === 'string' && Number.isFinite(position?.x) && position.x >= 0 &&
-          Number.isFinite(position.y) && position.y >= 0 &&
-          Number.isFinite(position.scale) && position.scale > 0 && position.scale <= 1) {
-        destinations.set(slug, position);
-      }
-    }
+for (const entry of projectBookHistoryReturn?.destinations ?? []) {
+  if (!Array.isArray(entry)) continue;
+  const [slug, position] = entry;
+  if (typeof slug === 'string' && Number.isFinite(position?.x) && position.x >= 0 &&
+      Number.isFinite(position.y) && position.y >= 0 &&
+      Number.isFinite(position.scale) && position.scale > 0 && position.scale <= 1) {
+    destinations.set(slug, position);
   }
-} catch {
-  // Use the configured squares when storage is unavailable or invalid.
 }
 
 function captureProjectBookLayout() {
@@ -59,18 +57,9 @@ function captureProjectBookLayout() {
   };
 }
 
-function saveDestinations() {
-  try {
-    localStorage.setItem(destinationKey, JSON.stringify([...destinations]));
-  } catch {
-    // Keep destinations for the current page if they cannot be saved.
-  }
-}
-
 function rememberManualPosition(slug, position) {
   destinations.delete(slug);
   destinations.set(slug, { ...position, manual: true });
-  saveDestinations();
 }
 
 function availableArea() {
@@ -162,7 +151,6 @@ function applyPlacements(grid, introPhase, arrangement) {
   }
   const startTime = document.timeline.currentTime;
   const animations = [];
-  let addedDestination = false;
   if (introPhase) {
     introGrid = grid;
     grid.inert = true;
@@ -174,7 +162,6 @@ function applyPlacements(grid, introPhase, arrangement) {
     const position = saved ?? positionInSquare(card, bounds, area, Number(card.dataset.initialPosition), startingOffsets);
     if (!saved && destinationsReady) {
       destinations.set(slug, position);
-      addedDestination = true;
     }
     const { x, y } = position;
     const scale = Math.min(position.scale, area.width / bounds.width, area.height / bounds.height);
@@ -195,7 +182,6 @@ function applyPlacements(grid, introPhase, arrangement) {
       card.classList.add('is-placed');
     }
   }
-  if (addedDestination) saveDestinations();
   if (introPhase === 'animate') {
     introAnimations = animations;
     Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
@@ -233,7 +219,7 @@ function updateAccordion(grid) {
   }
 }
 
-function restoreLayout(arrangement) {
+function restoreLayout(arrangement = startupArrangement) {
   endDrag();
   stopIntro();
   const grid = document.querySelector('.project-grid');
@@ -244,6 +230,7 @@ function restoreLayout(arrangement) {
     clearPlacements(grid);
     return;
   }
+  if (destinationsReady) startupArrangement = undefined;
   if (accordionMode) {
     grid.classList.add('is-positioned');
     clearPlacements(grid);
@@ -258,6 +245,8 @@ document.addEventListener('portfolio:layout', (event) => {
   const grid = document.querySelector('.project-grid');
   const origins = new Map([...grid.children].map((card) => [card, card.getBoundingClientRect()]));
   introPending = false;
+  startupArrangement = undefined;
+  destinationsReady = true;
   accordionMode = event.detail === 'stacked';
 
   if (accordionMode) {
@@ -270,10 +259,8 @@ document.addEventListener('portfolio:layout', (event) => {
   if (event.detail === 'reset') {
     destinations.clear();
     startingOffsets.clear();
-    destinationsReady = true;
   }
   restoreLayout(event.detail);
-  if (event.detail !== 'reset') saveDestinations();
   const focusTarget = grid.closest('.dashboard');
   animateLayout(grid, origins, focusTarget);
 });
@@ -418,5 +405,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   if (drag || !grid) return;
   stopIntro();
-  applyPlacements(grid, motion ? 'animate' : undefined);
+  const arrangement = startupArrangement;
+  startupArrangement = undefined;
+  applyPlacements(grid, motion ? 'animate' : undefined, arrangement);
 });
