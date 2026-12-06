@@ -169,7 +169,7 @@ function stopIntro() {
   introGrid = null;
 }
 
-function applyPlacements(grid, introPhase) {
+function applyPlacements(grid, introPhase, arrangement) {
   grid.classList.add('is-positioned');
   const area = availableArea();
   const cards = [...grid.children];
@@ -177,6 +177,22 @@ function applyPlacements(grid, introPhase) {
   for (const card of cards) {
     card.classList.remove('is-placed');
     for (const property of ['translate', 'scale', '--placement-layer']) card.style.removeProperty(property);
+  }
+
+  const circle = arrangement === 'circle' || (!arrangement && cards.length > 0 &&
+    cards.every((card) => destinations.get(card.dataset.project)?.layout === 'circle'));
+  if (cards.length && (circle || arrangement === 'spread')) {
+    const dimensions = cards.map((card) => {
+      const { width, height } = card.getBoundingClientRect();
+      return {
+        slug: card.dataset.project, width, height,
+        featured: card.classList.contains('project-card-featured'),
+      };
+    });
+    const arrange = circle ? circleCardPositions : spreadCardPositions;
+    for (const [slug, position] of arrange(dimensions, area)) {
+      destinations.set(slug, circle ? { ...position, layout: 'circle' } : position);
+    }
   }
 
   const layers = new Map();
@@ -256,7 +272,7 @@ function updateAccordion(grid) {
   }
 }
 
-function restoreLayout() {
+function restoreLayout(arrangement) {
   endDrag();
   stopIntro();
   const grid = document.querySelector('.project-grid');
@@ -269,7 +285,7 @@ function restoreLayout() {
     }
     updateAccordion(grid);
   } else {
-    applyPlacements(grid, introPending ? 'stage' : undefined);
+    applyPlacements(grid, introPending ? 'stage' : undefined, arrangement);
   }
 }
 
@@ -291,25 +307,9 @@ document.addEventListener('portfolio:layout', (event) => {
     startingOffsets.clear();
     destinationsReady = true;
   }
-  restoreLayout();
+  restoreLayout(event.detail);
+  if (event.detail !== 'reset') saveDestinations();
   const focusTarget = grid.closest('.dashboard');
-  if (event.detail === 'reset') {
-    animateLayout(grid, origins, focusTarget);
-    return;
-  }
-  const cards = [...grid.children].map((card) => ({
-    slug: card.dataset.project,
-    width: card.offsetWidth,
-    height: card.offsetHeight,
-    scale: Number(card.style.scale) || 1,
-  }));
-  if (!cards.length) return;
-  const arrange = event.detail === 'circle' ? circleCardPositions : spreadCardPositions;
-  for (const [slug, position] of arrange(cards, availableArea())) {
-    destinations.set(slug, position);
-  }
-  saveDestinations();
-  applyPlacements(grid);
   animateLayout(grid, origins, focusTarget);
 });
 
@@ -399,7 +399,7 @@ window.addEventListener('blur', () => {
   document.body.classList.remove('is-left-button-held');
   endDrag();
 });
-window.addEventListener('resize', restoreLayout);
+window.addEventListener('resize', () => restoreLayout());
 
 document.addEventListener('click', (event) => {
   if (!suppressClick || !event.detail) return;
@@ -408,7 +408,7 @@ document.addEventListener('click', (event) => {
   event.stopImmediatePropagation();
 }, { capture: true });
 
-document.addEventListener('portfolio:languagechange', restoreLayout);
+document.addEventListener('portfolio:languagechange', () => restoreLayout());
 window.addEventListener('pageshow', (event) => {
   if (event.persisted) restoreLayout();
 });

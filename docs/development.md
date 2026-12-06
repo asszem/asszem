@@ -43,6 +43,9 @@ at a time. **Circle** arranges cards clockwise around the board, starting
 with featured projects at the upper left and retaining card sizes. Choose
 **Spread cards** or **Circle** to return to the board.
 
+Ctrl+right-click shows or hides the placement grid. Red dots track the cards’
+centers. Yellow dots mark their top-left placement coordinates.
+
 Set `card.category` and `card.status` in the language files to show those
 values on the homepage card. Both default to `null`, which hides the field
 in that language. The catalog switches `categoryDisplay` and `statusDisplay`

@@ -1,3 +1,12 @@
+.card-placement-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
 .project-layout-menu {
   position: fixed;
   z-index: 10;

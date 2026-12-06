@@ -1,21 +1,143 @@
 function circleCardPositions(cards, area) {
-  const centerX = area.width / 2;
-  const centerY = area.height / 2;
-  const margin = Math.min(16, area.width / 20, area.height / 20);
-  let radius = Infinity;
-  const positions = cards.map(({ slug, width, height, scale }, index) => {
-    const angle = -3 * Math.PI / 4 + index * 2 * Math.PI / cards.length;
-    const dx = Math.cos(angle);
-    const dy = Math.sin(angle);
-    const halfWidth = width * scale / 2;
-    const halfHeight = height * scale / 2;
-    if (Math.abs(dx) > .0001) radius = Math.min(radius, (centerX - halfWidth - margin) / Math.abs(dx));
-    if (Math.abs(dy) > .0001) radius = Math.min(radius, (centerY - halfHeight - margin) / Math.abs(dy));
-    return { slug, dx, dy, halfWidth, halfHeight, scale };
-  });
-  radius = Math.max(0, radius);
-  return new Map(positions.map(({ slug, dx, dy, halfWidth, halfHeight, scale }) => [
-    slug, { x: centerX + dx * radius - halfWidth, y: centerY + dy * radius - halfHeight, scale },
+  const turn = 2 * Math.PI;
+  const firstMin = -Math.PI + .1;
+  const firstMax = -Math.PI / 2 - .1;
+  const step = turn / cards.length;
+  const boxes = cards.map(({ slug, width, height, featured }) => ({
+    slug, halfWidth: width / 2, halfHeight: height / 2, featured,
+  })).sort((a, b) => Number(b.featured) - Number(a.featured));
+  const featuredCount = Math.max(1, boxes.filter((box) => box.featured).length);
+  const margin = Math.min(8, area.width / 20, area.height / 20);
+  const gap = Math.min(6, margin);
+  const aspect = area.width / area.height;
+  const minStep = Math.min(step / 4, (firstMax - firstMin) / (featuredCount + 1));
+  const maxScale = Math.min(1, ...boxes.flatMap(({ halfWidth, halfHeight }) => [
+    (area.width - 2 * margin) / (2 * halfWidth),
+    (area.height - 2 * margin) / (2 * halfHeight),
+  ]));
+
+  function evaluate(angles, order = boxes, scale, ratio) {
+    const offsets = angles.map((angle) => ({ x: Math.cos(angle) * ratio, y: Math.sin(angle) }));
+    let radius = order.length === 1 ? 0 : Infinity;
+    for (const [index, a] of order.entries()) {
+      for (let other = index + 1; other < order.length; other++) {
+        const b = order[other];
+        const dx = Math.abs(offsets[index].x - offsets[other].x);
+        const dy = Math.abs(offsets[index].y - offsets[other].y);
+        // Opposite edges of each pair must fit within the available width and height.
+        if (dx > .0001) radius = Math.min(radius, (area.width - 2 * margin - (a.halfWidth + b.halfWidth) * scale) / dx);
+        if (dy > .0001) radius = Math.min(radius, (area.height - 2 * margin - (a.halfHeight + b.halfHeight) * scale) / dy);
+      }
+    }
+    radius = Math.max(0, radius);
+
+    let clearance = Infinity;
+    let totalClearance = 0;
+    for (const [index, a] of order.entries()) {
+      for (let other = index + 1; other < order.length; other++) {
+        const b = order[other];
+        const dx = Math.abs(offsets[index].x - offsets[other].x) * radius - (a.halfWidth + b.halfWidth) * scale;
+        const dy = Math.abs(offsets[index].y - offsets[other].y) * radius - (a.halfHeight + b.halfHeight) * scale;
+        const separation = Math.max(dx, dy);
+        clearance = Math.min(clearance, separation);
+        totalClearance += separation;
+      }
+    }
+    return { angles, order, offsets, radius, scale, ratio, clearance, totalClearance };
+  }
+
+  function isBetter(candidate, current) {
+    return !current || candidate.clearance > current.clearance + .01 ||
+      (Math.abs(candidate.clearance - current.clearance) <= .01 && candidate.totalClearance > current.totalClearance);
+  }
+
+  function refine(candidate) {
+    // Give wider or taller neighbors more space while keeping clockwise order.
+    for (let adjustment = step / 4; adjustment >= .015; adjustment /= 2) {
+      for (const [index] of cards.entries()) {
+        const { angles } = candidate;
+        const previous = angles[index - 1] ?? angles.at(-1) - turn;
+        const next = angles[index + 1] ?? angles[0] + turn;
+        const min = Math.max(previous + minStep, index < featuredCount ? firstMin : -Infinity);
+        const max = Math.min(next - minStep, index < featuredCount ? firstMax : Infinity);
+        for (const delta of [-adjustment, adjustment]) {
+          const angle = angles[index] + delta;
+          if (angle < min || angle > max) continue;
+          const trial = angles.slice();
+          trial[index] = angle;
+          const result = evaluate(trial, candidate.order, candidate.scale, candidate.ratio);
+          if (isBetter(result, candidate)) candidate = result;
+        }
+      }
+    }
+    return candidate;
+  }
+
+  function findRing(scale, previous) {
+    let best = previous && refine(evaluate(previous.angles, previous.order, scale, previous.ratio));
+    const lastStart = firstMax - (featuredCount - 1) * minStep;
+    for (const ratio of [aspect * .85, aspect, aspect * 1.2]) {
+      for (let phase = 0; phase <= 12; phase++) {
+        const start = firstMin + (lastStart - firstMin) * phase / 12;
+        const featuredStep = (firstMax - start) / Math.max(1, featuredCount - 1);
+        const remainingStep = (turn - featuredStep * (featuredCount - 1)) / (boxes.length - featuredCount + 1);
+        const angles = boxes.map((_, index) => index < featuredCount
+          ? start + index * featuredStep
+          : start + (featuredCount - 1) * featuredStep + (index - featuredCount + 1) * remainingStep);
+        const candidate = refine(evaluate(angles, boxes, scale, ratio));
+        if (isBetter(candidate, best)) best = candidate;
+      }
+    }
+
+    // Try alternate neighbors for large cards while keeping featured cards first.
+    for (let pass = 0; pass < 3; pass++) {
+      const baseline = best;
+      for (let index = featuredCount; index < boxes.length; index++) {
+        for (let other = index + 1; other < boxes.length; other++) {
+          const order = baseline.order.slice();
+          [order[index], order[other]] = [order[other], order[index]];
+          const candidate = refine(evaluate(baseline.angles, order, scale, baseline.ratio));
+          if (isBetter(candidate, best)) best = candidate;
+        }
+      }
+      if (best === baseline) break;
+    }
+    return best;
+  }
+
+  let best = findRing(maxScale);
+  if (best.clearance < gap) {
+    let low = 0;
+    let high = maxScale;
+    const emptyRing = evaluate(best.angles, best.order, 0, best.ratio);
+    const targetGap = Math.min(gap, emptyRing.clearance / 2);
+    for (let iteration = 0; iteration < 8; iteration++) {
+      const trial = findRing((low + high) / 2, best);
+      if (trial.clearance >= targetGap) {
+        best = trial;
+        low = trial.scale;
+      } else {
+        high = trial.scale;
+      }
+    }
+    while (best.clearance < targetGap) {
+      best = evaluate(best.angles, best.order, best.scale / 2, best.ratio);
+    }
+  }
+
+  const { offsets, radius, order, scale } = best;
+  const left = Math.min(...order.map((box, index) => offsets[index].x * radius - box.halfWidth * scale));
+  const right = Math.max(...order.map((box, index) => offsets[index].x * radius + box.halfWidth * scale));
+  const top = Math.min(...order.map((box, index) => offsets[index].y * radius - box.halfHeight * scale));
+  const bottom = Math.max(...order.map((box, index) => offsets[index].y * radius + box.halfHeight * scale));
+  const centerX = (area.width - left - right) / 2;
+  const centerY = (area.height - top - bottom) / 2;
+  return new Map(order.map(({ slug, halfWidth, halfHeight }, index) => [
+    slug, {
+      x: centerX + offsets[index].x * radius - halfWidth * scale,
+      y: centerY + offsets[index].y * radius - halfHeight * scale,
+      scale,
+    },
   ]));
 }
 
@@ -85,6 +207,67 @@ function spreadCardPositions(cards, area) {
 {
   let menu;
   let previousFocus;
+  let gridOverlay;
+  let overlayFrame;
+
+  function drawPlacementGrid() {
+    const area = availableArea();
+    const height = document.documentElement.clientHeight;
+    const scale = window.devicePixelRatio || 1;
+    const pixelWidth = Math.round(area.width * scale);
+    const pixelHeight = Math.round(height * scale);
+    if (gridOverlay.width !== pixelWidth) gridOverlay.width = pixelWidth;
+    if (gridOverlay.height !== pixelHeight) gridOverlay.height = pixelHeight;
+    const context = gridOverlay.getContext('2d');
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    context.clearRect(0, 0, area.width, height);
+
+    const cellWidth = area.width / positionGridSize;
+    const cellHeight = area.height / positionGridSize;
+    context.strokeStyle = '#b8ccff';
+    context.beginPath();
+    context.rect(.5, area.top + .5, area.width - 1, area.height - 1);
+    for (let index = 1; index < positionGridSize; index++) {
+      const x = index * cellWidth;
+      const y = area.top + index * cellHeight;
+      context.moveTo(x, area.top);
+      context.lineTo(x, height);
+      context.moveTo(0, y);
+      context.lineTo(area.width, y);
+    }
+    context.stroke();
+
+    function dot(x, y, radius, color) {
+      context.beginPath();
+      context.arc(x, y, radius, 0, Math.PI * 2);
+      context.fillStyle = color;
+      context.fill();
+    }
+
+    const bounds = [...document.querySelectorAll('.project-grid > .project-card')]
+      .map((card) => card.getBoundingClientRect());
+    for (const box of bounds) {
+      dot(box.left + box.width / 2, box.top + box.height / 2, 7, '#ff2929');
+    }
+    for (const box of bounds) {
+      dot(box.left, box.top, 4, '#ffe600');
+    }
+    overlayFrame = requestAnimationFrame(drawPlacementGrid);
+  }
+
+  function togglePlacementGrid() {
+    if (gridOverlay) {
+      cancelAnimationFrame(overlayFrame);
+      gridOverlay.remove();
+      gridOverlay = null;
+      return;
+    }
+    gridOverlay = document.createElement('canvas');
+    gridOverlay.className = 'card-placement-overlay';
+    gridOverlay.setAttribute('aria-hidden', 'true');
+    document.body.append(gridOverlay);
+    drawPlacementGrid();
+  }
 
   function closeMenu(restoreFocus = false) {
     if (!menu) return;
@@ -107,7 +290,14 @@ function spreadCardPositions(cards, area) {
 
   document.addEventListener('contextmenu', (event) => {
     const board = event.target.closest('.dashboard');
-    if (!board || event.target.closest('.project-url')) return;
+    if (!board) return;
+    if (event.ctrlKey) {
+      event.preventDefault();
+      closeMenu();
+      togglePlacementGrid();
+      return;
+    }
+    if (event.target.closest('.project-url')) return;
     event.preventDefault();
     showMenu(board, event.clientX, event.clientY);
   });
