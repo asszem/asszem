@@ -69,7 +69,8 @@ document.addEventListener('click', async (event) => {
 });
 
 const cardSelector = '.project-grid > .project-card';
-const placements = new Map();
+const destinationKey = 'portfolio-card-destinations';
+const destinations = new Map();
 const startingOffsets = new Map();
 const introOffsets = new Map();
 const positionGridSize = 3;
@@ -77,8 +78,40 @@ const introSquare = 5;
 let introPending = !reducedMotion.matches && typeof Element.prototype.animate === 'function';
 let introGrid;
 let introAnimations = [];
+let destinationsReady = false;
 let drag;
 let suppressClick = false;
+
+try {
+  const saved = JSON.parse(localStorage.getItem(destinationKey));
+  if (Array.isArray(saved)) {
+    for (const entry of saved) {
+      if (!Array.isArray(entry)) continue;
+      const [slug, position] = entry;
+      if (typeof slug === 'string' && Number.isFinite(position?.x) && position.x >= 0 &&
+          Number.isFinite(position.y) && position.y >= 0 &&
+          Number.isFinite(position.scale) && position.scale > 0 && position.scale <= 1) {
+        destinations.set(slug, position);
+      }
+    }
+  }
+} catch {
+  // Use the configured squares when storage is unavailable or invalid.
+}
+
+function saveDestinations() {
+  try {
+    localStorage.setItem(destinationKey, JSON.stringify([...destinations]));
+  } catch {
+    // Keep destinations for the current page if they cannot be saved.
+  }
+}
+
+function rememberManualPosition(slug, position) {
+  destinations.delete(slug);
+  destinations.set(slug, { ...position, manual: true });
+  saveDestinations();
+}
 
 function availableArea() {
   const top = document.querySelector('.site-header').getBoundingClientRect().bottom;
@@ -143,19 +176,28 @@ function applyPlacements(grid, introPhase) {
     for (const property of ['translate', 'scale', '--placement-layer']) card.style.removeProperty(property);
   }
 
-  const layers = new Map([...placements.keys()].map((slug, index) => [slug, index + 1]));
+  const layers = new Map();
+  for (const [slug, position] of destinations) {
+    if (position.manual === true) layers.set(slug, layers.size + 1);
+  }
   const startTime = document.timeline.currentTime;
   const animations = [];
+  let addedDestination = false;
   if (introPhase) {
     introGrid = grid;
     grid.inert = true;
   }
   for (const card of cards) {
     const bounds = card.getBoundingClientRect();
-    const placement = placements.get(card.dataset.project);
-    const start = positionInSquare(card, bounds, area, Number(card.dataset.initialPosition), startingOffsets);
-    const scale = placement ? Math.min(placement.scale, area.width / bounds.width, area.height / bounds.height) : start.scale;
-    const { x, y } = placement ?? start;
+    const slug = card.dataset.project;
+    const saved = destinations.get(slug);
+    const position = saved ?? positionInSquare(card, bounds, area, Number(card.dataset.initialPosition), startingOffsets);
+    if (!saved && destinationsReady) {
+      destinations.set(slug, position);
+      addedDestination = true;
+    }
+    const { x, y } = position;
+    const scale = Math.min(position.scale, area.width / bounds.width, area.height / bounds.height);
     const destination = placementStyles({ x, y, scale }, bounds, area);
     const origin = introPhase && placementStyles(positionInSquare(card, bounds, area, introSquare, introOffsets), bounds, area);
     Object.assign(card.style, introPhase === 'stage' ? origin : destination);
@@ -168,11 +210,12 @@ function applyPlacements(grid, introPhase) {
       if (startTime !== null) animation.startTime = startTime;
       animations.push(animation);
     }
-    if (placement) {
-      card.style.setProperty('--placement-layer', layers.get(card.dataset.project));
+    if (layers.has(slug)) {
+      card.style.setProperty('--placement-layer', layers.get(slug));
       card.classList.add('is-placed');
     }
   }
+  if (addedDestination) saveDestinations();
   if (introPhase === 'animate') {
     introAnimations = animations;
     Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
@@ -196,9 +239,9 @@ function endDrag(commit = false) {
   }
 
   const bounds = card.getBoundingClientRect();
-  const slug = card.dataset.project;
-  placements.delete(slug);
-  placements.set(slug, { x: bounds.left, y: bounds.top - availableArea().top, scale: Number(card.style.scale) });
+  rememberManualPosition(card.dataset.project, {
+    x: bounds.left, y: bounds.top - availableArea().top, scale: Number(card.style.scale),
+  });
   applyPlacements(grid);
 }
 
@@ -291,9 +334,7 @@ document.addEventListener('keydown', (event) => {
   const card = link.closest(cardSelector);
   const bounds = card.getBoundingClientRect();
   const area = availableArea();
-  const slug = card.dataset.project;
-  placements.delete(slug);
-  placements.set(slug, {
+  rememberManualPosition(card.dataset.project, {
     x: clamp(bounds.left + direction[0], 0, area.width - bounds.width),
     y: clamp(bounds.top - area.top + direction[1], 0, area.height - bounds.height),
     scale: Number(card.style.scale),
@@ -307,6 +348,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   await document.fonts.ready;
   const motion = introPending && !reducedMotion.matches;
   introPending = false;
+  destinationsReady = true;
   if (drag) return;
   stopIntro();
   applyPlacements(document.querySelector('.project-grid'), motion ? 'animate' : undefined);

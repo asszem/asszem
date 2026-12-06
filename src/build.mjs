@@ -45,7 +45,7 @@ function header(language, base, path) {
   const words = languages[language];
   const { title, subtitle, quote } = words.header;
   const heading = [
-    title && `<a class="header-title" href="${base}">${escape(title)}</a>`,
+    title && `<span class="header-title">${escape(title)}</span>`,
     subtitle && `<p class="header-subtitle">${escape(subtitle)}</p>`,
     quote && `<blockquote class="header-quote">${escape(quote)}</blockquote>`,
   ].filter(Boolean).join('');
@@ -54,6 +54,8 @@ function header(language, base, path) {
     : '';
   const copy = heading ? `<div class="header-copy">${heading}</div>` : '';
   const currentContact = path === contactPath ? ' aria-current="page"' : '';
+  const contactHref = `${base}${contactPath}`;
+  const identityLabel = escape(`${words.contact} · ${words.name}`);
   const filters = path ? '' : projectFilters(language);
   const localizedLinks = Object.keys(languages).map((locale) => {
     const label = locale === 'en' ? 'English' : 'Magyar';
@@ -63,10 +65,9 @@ function header(language, base, path) {
 
   return `<header class="site-header">
     <div class="header-inner">
-${avatar || copy ? `      <div class="header-identity">${avatar}${copy}</div>` : ''}
+${avatar || copy ? `      <a class="header-identity" href="${contactHref}" aria-label="${identityLabel}"${currentContact}>${avatar}${copy}</a>` : ''}
 ${filters ? `      ${filters}\n` : ''}      <nav class="header-nav" aria-label="${escape(words.navigation)}">
-        <a href="${base}#projects">${escape(words.projects)}</a>
-        <a href="${base}${contactPath}"${currentContact}>${escape(words.contact)}</a>
+        <a href="${contactHref}"${currentContact}>${escape(words.contact)}</a>
         <div class="language-switch" role="group" aria-label="${escape(words.language)}">${localizedLinks}</div>
       </nav>
     </div>
@@ -85,7 +86,7 @@ function projectCard(project, language, base) {
     .filter((field) => project[`${field}Display`] === 'on' && project[field][language] !== null)
     .map((field) => {
       const label = languages[language].labels[field];
-      return `<span><strong>${escape(label)}:</strong> ${escape(project[field][language])}</span>`;
+      return `<span><strong>${escape(label)}:</strong> <span class="card-${field}">${escape(project[field][language])}</span></span>`;
     }).join('');
   const labels = metadata ? `        <div class="card-metadata">${metadata}</div>\n` : '';
   const url = project.displayUrl ? `
@@ -110,9 +111,14 @@ function homePage(language, base) {
   </main>`;
 }
 
+function projectsLink(language, base) {
+  return `<a class="back-link" href="${base}#projects"><span class="icon-grid" aria-hidden="true"></span>${escape(languages[language].allProjects)}</a>`;
+}
+
 function contactPage(language, base) {
   const words = languages[language];
   return `<main id="content" class="container contact-page" tabindex="-1">
+    ${projectsLink(language, base)}
     <section class="profile-panel" aria-labelledby="intro-heading">
       <img class="profile-avatar" src="${base}${escape(profile.avatar)}" width="1000" height="1000" alt="${escape(words.name)}">
       <div class="profile-copy">
@@ -131,7 +137,7 @@ function contactPage(language, base) {
 function detailPage(language, base, project) {
   const words = languages[language];
   return `<main id="content" class="container detail-page" tabindex="-1">
-    <a class="back-link" href="${base}#projects"><span class="icon-grid" aria-hidden="true"></span>${escape(words.allProjects)}</a>
+    ${projectsLink(language, base)}
     <div class="detail-hero">
       <div class="detail-intro">
         <h1>${projectName(project, language)}</h1>
