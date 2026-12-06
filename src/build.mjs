@@ -89,12 +89,15 @@ function projectCard(project, language, base) {
       return `<span><strong>${escape(label)}:</strong> <span class="card-${field}">${escape(project[field][language])}</span></span>`;
     }).join('');
   const labels = metadata ? `        <div class="card-metadata">${metadata}</div>\n` : '';
+  const contentId = `card-content-${project.slug}`;
+  const urlId = `card-url-${project.slug}`;
   const url = project.displayUrl ? `
-    <a class="project-url" href="${escape(project.url)}" target="_blank" rel="noopener">${escape(project.url.replace(/^https:\/\//i, ''))}</a>` : '';
+    <a class="project-url" id="${urlId}" href="${escape(project.url)}" target="_blank" rel="noopener">${escape(project.url.replace(/^https:\/\//i, ''))}</a>` : '';
   return `<article class="project-card${featured} card-size-${project.cardSize} artwork-${project.artworkPosition}" data-project="${project.slug}" data-initial-position="${project.initialPosition}"${filterAttributes}>
-    <div class="card-main">
+    <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="${contentId}${project.displayUrl ? ` ${urlId}` : ''}">${name}<span aria-hidden="true"></span></button></h3>
+    <div class="card-main" id="${contentId}">
 ${artwork}      <div class="card-content">
-${badge}        <h3><a class="project-detail-link" href="projects/${project.slug}/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight">${name}</a></h3>
+${badge}        <h3><a class="project-detail-link" href="projects/${project.slug}/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">${name}</span><span class="card-accordion-detail">${escape(languages[language].about)}</span></a></h3>
 ${labels}        <div class="card-summary">${paragraph(project.summary, language)}</div>
       </div>
     </div>${url}
@@ -108,6 +111,11 @@ function homePage(language, base) {
     <section class="project-grid" id="projects" aria-label="${escape(words.projects)}">
       ${orderedProjects.map((project) => projectCard(project, language, base)).join('\n      ')}
     </section>
+    <div class="project-layout-menu" role="menu" aria-label="${escape(words.projects)}" hidden>
+      <button type="button" role="menuitem" data-project-layout="spread">${escape(words.spreadCards)}</button>
+      <button type="button" role="menuitem" data-project-layout="accordion">${escape(words.accordion)}</button>
+      <button type="button" role="menuitem" data-project-layout="circle">${escape(words.circle)}</button>
+    </div>
   </main>`;
 }
 
@@ -179,9 +187,11 @@ async function writePage(path = '', project) {
   <meta name="theme-color" content="#080b16">
   <title>${escape(english.title)}</title>
   <link rel="icon" href="${base}${escape(profile.avatar)}" type="image/webp">
-  <link rel="stylesheet" href="${base}src/css/portfolio.css">
+  <link rel="stylesheet" href="${base}src/css/portfolio.css">${path ? '' : `
+  <link rel="stylesheet" href="${base}src/css/project-layout.css">`}
   <script src="${base}src/js/galaxy.js" defer></script>
-${path ? '' : `  <script src="${base}src/js/dashboard.js" defer></script>
+${path ? '' : `  <script src="${base}src/js/project-layout.js" defer></script>
+  <script src="${base}src/js/dashboard.js" defer></script>
   <script src="${base}src/js/project-filters.js" defer></script>`}
   <script src="${base}src/js/language.js" defer></script>
 </head>

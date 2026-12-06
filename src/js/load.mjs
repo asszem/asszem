@@ -27,7 +27,8 @@ function validateUrl(value, path) {
   requireValue(url && ['https:', 'http:'].includes(url.protocol), path, 'an HTTP or HTTPS URL');
 }
 
-const labels = ['featured', 'portfolio', 'projects', 'allProjects', 'open', 'about', 'contact', 'navigation', 'language', 'skip'];
+const labels = ['featured', 'portfolio', 'projects', 'allProjects', 'open', 'about', 'contact', 'navigation', 'language', 'skip',
+  'spreadCards', 'accordion', 'circle'];
 const [profileCard, catalog, placeholders, headerSettings, en, hu] = await Promise.all(
   ['configuration/profile-card.json', 'configuration/project-cards.json', 'configuration/placeholders.json',
     'configuration/header.json', 'content/en.json', 'content/hu.json'].map(readJson),

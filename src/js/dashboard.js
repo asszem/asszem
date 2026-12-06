@@ -28,7 +28,7 @@ document.addEventListener('click', async (event) => {
     event.preventDefault();
     return;
   }
-  if (reducedMotion.matches || typeof card.animate !== 'function') return;
+  if (card.parentElement.classList.contains('is-accordion') || reducedMotion.matches || typeof card.animate !== 'function') return;
 
   event.preventDefault();
   if (opening) return;
@@ -46,12 +46,13 @@ document.addEventListener('click', async (event) => {
 
   const page = document.createElement('div');
   page.className = 'project-book-page';
-  page.textContent = card.querySelector('h3').textContent;
+  page.textContent = card.querySelector('.card-project-title').textContent;
   const cover = card.cloneNode(true);
   cover.classList.remove('is-highlighted', 'is-placed');
   cover.style.removeProperty('translate');
   cover.style.removeProperty('scale');
   cover.style.removeProperty('--placement-layer');
+  for (const element of cover.querySelectorAll('[id]')) element.removeAttribute('id');
   cover.classList.add('project-book-cover');
   book.append(page, cover);
   document.body.append(book);
@@ -79,6 +80,8 @@ let introPending = !reducedMotion.matches && typeof Element.prototype.animate ==
 let introGrid;
 let introAnimations = [];
 let destinationsReady = false;
+let accordionMode = false;
+let expandedProject;
 let drag;
 let suppressClick = false;
 
@@ -245,11 +248,66 @@ function endDrag(commit = false) {
   applyPlacements(grid);
 }
 
+function updateAccordion(grid) {
+  for (const card of grid.children) {
+    const expanded = card.dataset.project === expandedProject;
+    card.classList.toggle('is-expanded', expanded);
+    card.querySelector('.card-accordion-toggle').setAttribute('aria-expanded', expanded);
+  }
+}
+
 function restoreLayout() {
   endDrag();
   stopIntro();
-  applyPlacements(document.querySelector('.project-grid'), introPending ? 'stage' : undefined);
+  const grid = document.querySelector('.project-grid');
+  grid.classList.toggle('is-accordion', accordionMode);
+  if (accordionMode) {
+    grid.classList.add('is-positioned');
+    for (const card of grid.children) {
+      card.classList.remove('is-placed');
+      for (const property of ['translate', 'scale', '--placement-layer']) card.style.removeProperty(property);
+    }
+    updateAccordion(grid);
+  } else {
+    applyPlacements(grid, introPending ? 'stage' : undefined);
+  }
 }
+
+document.addEventListener('portfolio:layout', (event) => {
+  const grid = document.querySelector('.project-grid');
+  introPending = false;
+  accordionMode = event.detail === 'accordion';
+
+  if (accordionMode) {
+    expandedProject = grid.firstElementChild?.dataset.project;
+    restoreLayout();
+    grid.querySelector('.card-accordion-toggle')?.focus({ preventScroll: true });
+    return;
+  }
+
+  restoreLayout();
+  const cards = [...grid.children].map((card) => ({
+    slug: card.dataset.project,
+    width: card.offsetWidth,
+    height: card.offsetHeight,
+  }));
+  if (!cards.length) return;
+  const arrange = event.detail === 'circle' ? circleCardPositions : spreadCardPositions;
+  for (const [slug, position] of arrange(cards, availableArea())) {
+    destinations.set(slug, position);
+  }
+  saveDestinations();
+  applyPlacements(grid);
+  grid.closest('.dashboard').focus({ preventScroll: true });
+});
+
+document.addEventListener('click', (event) => {
+  const toggle = event.target.closest('.card-accordion-toggle');
+  if (!accordionMode || !toggle) return;
+  const card = toggle.closest(cardSelector);
+  expandedProject = expandedProject === card.dataset.project ? null : card.dataset.project;
+  updateAccordion(card.parentElement);
+});
 
 document.addEventListener('dragstart', (event) => {
   if (event.target.closest(cardSelector)) event.preventDefault();
@@ -259,7 +317,7 @@ document.addEventListener('pointerdown', (event) => {
   if (!event.isPrimary || event.button !== 0 || drag) return;
   suppressClick = false;
   const card = event.target.closest(cardSelector);
-  if (!card || opening || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (!card || accordionMode || opening || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
 
   drag = { card, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY };
 });
@@ -325,7 +383,7 @@ document.addEventListener('keydown', (event) => {
   }
 
   const link = event.target.closest('.project-detail-link');
-  if (!link || !event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (!link || accordionMode || !event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   const directions = { ArrowUp: [0, -16], ArrowDown: [0, 16], ArrowLeft: [-16, 0], ArrowRight: [16, 0] };
   const direction = directions[event.key];
   if (!direction) return;
@@ -349,7 +407,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const motion = introPending && !reducedMotion.matches;
   introPending = false;
   destinationsReady = true;
-  if (drag) return;
+  if (drag || accordionMode) return;
   stopIntro();
   applyPlacements(document.querySelector('.project-grid'), motion ? 'animate' : undefined);
 });

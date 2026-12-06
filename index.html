@@ -8,7 +8,9 @@
   <title>András Oláh · Portfolio</title>
   <link rel="icon" href="./src/assets/andras-avatar.webp" type="image/webp">
   <link rel="stylesheet" href="./src/css/portfolio.css">
+  <link rel="stylesheet" href="./src/css/project-layout.css">
   <script src="./src/js/galaxy.js" defer></script>
+  <script src="./src/js/project-layout.js" defer></script>
   <script src="./src/js/dashboard.js" defer></script>
   <script src="./src/js/project-filters.js" defer></script>
   <script src="./src/js/language.js" defer></script>
@@ -28,76 +30,88 @@
   <main id="content" class="container dashboard" tabindex="-1">
     <section class="project-grid" id="projects" aria-label="Projects">
       <article class="project-card project-card-featured card-size-big artwork-left" data-project="ma-megcsinalom" data-initial-position="4">
-    <div class="card-main">
+    <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-ma-megcsinalom card-url-ma-megcsinalom">Ma megcsinálom<span aria-hidden="true"></span></button></h3>
+    <div class="card-main" id="card-content-ma-megcsinalom">
       <div class="project-art project-art-ma-megcsinalom"><img src="./src/assets/projects/ma-megcsinalom/artwork/Mobile-Open-Day.png" alt=""></div>
       <div class="card-content">
       <span class="featured-badge">Featured</span>
-        <h3><a class="project-detail-link" href="projects/ma-megcsinalom/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight">Ma megcsinálom</a></h3>
+        <h3><a class="project-detail-link" href="projects/ma-megcsinalom/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Ma megcsinálom</span><span class="card-accordion-detail">About the project</span></a></h3>
         <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
       </div>
     </div>
-    <a class="project-url" href="https://mamegcsinalom.hu/" target="_blank" rel="noopener">mamegcsinalom.hu/</a>
+    <a class="project-url" id="card-url-ma-megcsinalom" href="https://mamegcsinalom.hu/" target="_blank" rel="noopener">mamegcsinalom.hu/</a>
   </article>
       <article class="project-card card-size-medium artwork-top" data-project="hexcell" data-initial-position="5">
-    <div class="card-main">
+    <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-hexcell card-url-hexcell">Hexcell<span aria-hidden="true"></span></button></h3>
+    <div class="card-main" id="card-content-hexcell">
       <div class="project-art project-art-hexcell"><img src="./src/assets/projects/hexcell/artwork/illustration.png" alt=""></div>
       <div class="card-content">
-        <h3><a class="project-detail-link" href="projects/hexcell/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight">Hexcell</a></h3>
+        <h3><a class="project-detail-link" href="projects/hexcell/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Hexcell</span><span class="card-accordion-detail">About the project</span></a></h3>
         <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
       </div>
     </div>
-    <a class="project-url" href="https://hexcell.hu/" target="_blank" rel="noopener">hexcell.hu/</a>
+    <a class="project-url" id="card-url-hexcell" href="https://hexcell.hu/" target="_blank" rel="noopener">hexcell.hu/</a>
   </article>
       <article class="project-card card-size-auto artwork-left" data-project="bobblitz" data-initial-position="1">
-    <div class="card-main">
+    <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-bobblitz card-url-bobblitz">Böbblitz<span aria-hidden="true"></span></button></h3>
+    <div class="card-main" id="card-content-bobblitz">
       <div class="project-art project-art-bobblitz"><img src="./src/assets/projects/bobblitz/artwork/game-board.png" alt=""></div>
       <div class="card-content">
-        <h3><a class="project-detail-link" href="projects/bobblitz/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight">Böbblitz</a></h3>
+        <h3><a class="project-detail-link" href="projects/bobblitz/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Böbblitz</span><span class="card-accordion-detail">About the project</span></a></h3>
         <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
       </div>
     </div>
-    <a class="project-url" href="https://asszem.github.io/bobblitz/" target="_blank" rel="noopener">asszem.github.io/bobblitz/</a>
+    <a class="project-url" id="card-url-bobblitz" href="https://asszem.github.io/bobblitz/" target="_blank" rel="noopener">asszem.github.io/bobblitz/</a>
   </article>
       <article class="project-card card-size-auto artwork-bottom" data-project="matrix-multiplication" data-initial-position="2">
-    <div class="card-main">
+    <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-matrix-multiplication card-url-matrix-multiplication">Matrix multiplication<span aria-hidden="true"></span></button></h3>
+    <div class="card-main" id="card-content-matrix-multiplication">
       <div class="project-art project-art-matrix-multiplication"><img src="./src/assets/projects/matrix-multiplication/artwork/Matrix-Artwork.png" alt=""></div>
       <div class="card-content">
-        <h3><a class="project-detail-link" href="projects/matrix-multiplication/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight">Matrix multiplication</a></h3>
+        <h3><a class="project-detail-link" href="projects/matrix-multiplication/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Matrix multiplication</span><span class="card-accordion-detail">About the project</span></a></h3>
         <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
       </div>
     </div>
-    <a class="project-url" href="https://asszem.github.io/matrix-multiplication/" target="_blank" rel="noopener">asszem.github.io/matrix-multiplication/</a>
+    <a class="project-url" id="card-url-matrix-multiplication" href="https://asszem.github.io/matrix-multiplication/" target="_blank" rel="noopener">asszem.github.io/matrix-multiplication/</a>
   </article>
       <article class="project-card card-size-auto artwork-right" data-project="hexrex" data-initial-position="6">
-    <div class="card-main">
+    <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-hexrex card-url-hexrex">Hexrex<span aria-hidden="true"></span></button></h3>
+    <div class="card-main" id="card-content-hexrex">
       <div class="project-art project-art-hexrex"><img src="./src/assets/projects/hexrex/artwork/Hexrex-Artwork.png" alt=""></div>
       <div class="card-content">
-        <h3><a class="project-detail-link" href="projects/hexrex/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight">Hexrex</a></h3>
+        <h3><a class="project-detail-link" href="projects/hexrex/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Hexrex</span><span class="card-accordion-detail">About the project</span></a></h3>
         <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
       </div>
     </div>
-    <a class="project-url" href="https://asszem.github.io/hexrex/" target="_blank" rel="noopener">asszem.github.io/hexrex/</a>
+    <a class="project-url" id="card-url-hexrex" href="https://asszem.github.io/hexrex/" target="_blank" rel="noopener">asszem.github.io/hexrex/</a>
   </article>
       <article class="project-card card-size-medium artwork-top" data-project="vectorion" data-initial-position="7">
-    <div class="card-main">
+    <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-vectorion card-url-vectorion">Vectorion<span aria-hidden="true"></span></button></h3>
+    <div class="card-main" id="card-content-vectorion">
       <div class="project-art project-art-vectorion"><img src="./src/assets/projects/vectorion/artwork/illustration.png" alt=""></div>
       <div class="card-content">
-        <h3><a class="project-detail-link" href="projects/vectorion/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight">Vectorion</a></h3>
+        <h3><a class="project-detail-link" href="projects/vectorion/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Vectorion</span><span class="card-accordion-detail">About the project</span></a></h3>
         <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
       </div>
     </div>
-    <a class="project-url" href="https://asszem.github.io/vectorion/" target="_blank" rel="noopener">asszem.github.io/vectorion/</a>
+    <a class="project-url" id="card-url-vectorion" href="https://asszem.github.io/vectorion/" target="_blank" rel="noopener">asszem.github.io/vectorion/</a>
   </article>
       <article class="project-card card-size-medium artwork-right" data-project="games-sandbox" data-initial-position="8">
-    <div class="card-main">
+    <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-games-sandbox">Games sandbox<span aria-hidden="true"></span></button></h3>
+    <div class="card-main" id="card-content-games-sandbox">
       <div class="project-art project-art-games-sandbox"><img src="./src/assets/projects/games-sandbox/artwork/illustration.png" alt=""></div>
       <div class="card-content">
-        <h3><a class="project-detail-link" href="projects/games-sandbox/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight">Games sandbox</a></h3>
+        <h3><a class="project-detail-link" href="projects/games-sandbox/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Games sandbox</span><span class="card-accordion-detail">About the project</span></a></h3>
         <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
       </div>
     </div>
   </article>
     </section>
+    <div class="project-layout-menu" role="menu" aria-label="Projects" hidden>
+      <button type="button" role="menuitem" data-project-layout="spread">Spread cards</button>
+      <button type="button" role="menuitem" data-project-layout="accordion">Accordion</button>
+      <button type="button" role="menuitem" data-project-layout="circle">Circle</button>
+    </div>
   </main>
   <template id="hungarian-page" data-title="Oláh András · Portfólió" data-description="Oláh András webes projektjei, játékai és kísérletei.">
     <a class="skip-link" href="#content">Ugrás a tartalomra</a>
@@ -114,11 +128,12 @@
   <main id="content" class="container dashboard" tabindex="-1">
     <section class="project-grid" id="projects" aria-label="Projektek">
       <article class="project-card project-card-featured card-size-big artwork-left" data-project="ma-megcsinalom" data-initial-position="4" data-category="Produktivitás" data-status="Kész">
-    <div class="card-main">
+    <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-ma-megcsinalom card-url-ma-megcsinalom">Ma Megcsinálom!<span aria-hidden="true"></span></button></h3>
+    <div class="card-main" id="card-content-ma-megcsinalom">
       <div class="project-art project-art-ma-megcsinalom"><img src="./src/assets/projects/ma-megcsinalom/artwork/Mobile-Open-Day.png" alt=""></div>
       <div class="card-content">
       <span class="featured-badge">Kiemelt</span>
-        <h3><a class="project-detail-link" href="projects/ma-megcsinalom/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight">Ma Megcsinálom!</a></h3>
+        <h3><a class="project-detail-link" href="projects/ma-megcsinalom/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Ma Megcsinálom!</span><span class="card-accordion-detail">A projektről</span></a></h3>
         <div class="card-metadata"><span><strong>Kategória:</strong> <span class="card-category">Produktivitás</span></span><span><strong>Státusz:</strong> <span class="card-status">Kész</span></span></div>
         <div class="card-summary"><p>A Ma megcsinálom! egy egyszerű napi fókuszalkalmazás. Ellentétben a hagyományos todo appokkal, a Ma Megcsinálom! szándékosan napi maximum öt feladatra van korlátozva.</p>
 <p>Miután eldöntötted, milyen feladatokat vállalsz aznapra, a listát lezárod és aznap már nem módosíthatod.</p>
@@ -126,78 +141,84 @@
 <p>A Ma Megcsinálom! egy egyszerű, de hatékony eszköz a napi fókusz és produktivitás növelésére.</p></div>
       </div>
     </div>
-    <a class="project-url" href="https://mamegcsinalom.hu/" target="_blank" rel="noopener">mamegcsinalom.hu/</a>
+    <a class="project-url" id="card-url-ma-megcsinalom" href="https://mamegcsinalom.hu/" target="_blank" rel="noopener">mamegcsinalom.hu/</a>
   </article>
       <article class="project-card card-size-medium artwork-top" data-project="hexcell" data-initial-position="5" data-category="Játék" data-status="Fejlesztés alatt, de játszható">
-    <div class="card-main">
+    <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-hexcell card-url-hexcell">Hexcell<span aria-hidden="true"></span></button></h3>
+    <div class="card-main" id="card-content-hexcell">
       <div class="project-art project-art-hexcell"><img src="./src/assets/projects/hexcell/artwork/illustration.png" alt=""></div>
       <div class="card-content">
-        <h3><a class="project-detail-link" href="projects/hexcell/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight">Hexcell</a></h3>
+        <h3><a class="project-detail-link" href="projects/hexcell/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Hexcell</span><span class="card-accordion-detail">A projektről</span></a></h3>
         <div class="card-metadata"><span><strong>Kategória:</strong> <span class="card-category">Játék</span></span><span><strong>Státusz:</strong> <span class="card-status">Fejlesztés alatt, de játszható</span></span></div>
         <div class="card-summary"><p>A Hexcell egy körökre osztott stratégiai játék, amiben egy hexagonális pályán különböző sejteket tudunk irányítani.</p>
 <p>A játék célja abszolút testreszabható, sokféle win conditiont állíthatunk be magunknak. 1-6 ember vagy AI játékos játszhatja.</p>
 <p>A játékban a sejtek különböző képességekkel rendelkeznek, és a játékosoknak stratégiát kell kidolgozniuk a győzelemhez.</p></div>
       </div>
     </div>
-    <a class="project-url" href="https://hexcell.hu/" target="_blank" rel="noopener">hexcell.hu/</a>
+    <a class="project-url" id="card-url-hexcell" href="https://hexcell.hu/" target="_blank" rel="noopener">hexcell.hu/</a>
   </article>
       <article class="project-card card-size-auto artwork-left" data-project="bobblitz" data-initial-position="1" data-category="Játék" data-status="Kész">
-    <div class="card-main">
+    <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-bobblitz card-url-bobblitz">Böbblitz<span aria-hidden="true"></span></button></h3>
+    <div class="card-main" id="card-content-bobblitz">
       <div class="project-art project-art-bobblitz"><img src="./src/assets/projects/bobblitz/artwork/game-board.png" alt=""></div>
       <div class="card-content">
-        <h3><a class="project-detail-link" href="projects/bobblitz/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight">Böbblitz</a></h3>
+        <h3><a class="project-detail-link" href="projects/bobblitz/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Böbblitz</span><span class="card-accordion-detail">A projektről</span></a></h3>
         <div class="card-metadata"><span><strong>Kategória:</strong> <span class="card-category">Játék</span></span><span><strong>Státusz:</strong> <span class="card-status">Kész</span></span></div>
         <div class="card-summary"><p>A Böbblitz egy WordBlitz klón, ahol nem a sebességen van a hangsúly, hanem azon, hogy megtaláljuk az összes elrejtett szót a táblán.</p>
 <p>Magunk is készíthetünk feladványokat, amiket elküldhetünk ismerőseinknek, hogy próbálják megoldani.</p>
 <p>A játékban a szavak elrejtése és megtalálása is kihívást jelenthet, mivel a szavak különböző irányokban és formákban helyezkedhetnek el a táblán.</p></div>
       </div>
     </div>
-    <a class="project-url" href="https://asszem.github.io/bobblitz/" target="_blank" rel="noopener">asszem.github.io/bobblitz/</a>
+    <a class="project-url" id="card-url-bobblitz" href="https://asszem.github.io/bobblitz/" target="_blank" rel="noopener">asszem.github.io/bobblitz/</a>
   </article>
       <article class="project-card card-size-auto artwork-bottom" data-project="matrix-multiplication" data-initial-position="2" data-category="Tanulás" data-status="Kész">
-    <div class="card-main">
+    <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-matrix-multiplication card-url-matrix-multiplication">Mátrixszorzás<span aria-hidden="true"></span></button></h3>
+    <div class="card-main" id="card-content-matrix-multiplication">
       <div class="project-art project-art-matrix-multiplication"><img src="./src/assets/projects/matrix-multiplication/artwork/Matrix-Artwork.png" alt=""></div>
       <div class="card-content">
-        <h3><a class="project-detail-link" href="projects/matrix-multiplication/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight">Mátrixszorzás</a></h3>
+        <h3><a class="project-detail-link" href="projects/matrix-multiplication/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Mátrixszorzás</span><span class="card-accordion-detail">A projektről</span></a></h3>
         <div class="card-metadata"><span><strong>Kategória:</strong> <span class="card-category">Tanulás</span></span><span><strong>Státusz:</strong> <span class="card-status">Kész</span></span></div>
         <div class="card-summary"><p>A Mátrixszorzás egy egyszerű, de hatékony eszköz a mátrixok szorzásának vizualizálására.</p>
 <p>A felhasználó két mátrixot adhat meg, és a program kiszámítja a szorzatukat, miközben vizuálisan is bemutatja a folyamatot.</p>
 <p>Ez az eszköz különösen hasznos lehet a lineáris algebra tanulásában és megértésében.</p></div>
       </div>
     </div>
-    <a class="project-url" href="https://asszem.github.io/matrix-multiplication/" target="_blank" rel="noopener">asszem.github.io/matrix-multiplication/</a>
+    <a class="project-url" id="card-url-matrix-multiplication" href="https://asszem.github.io/matrix-multiplication/" target="_blank" rel="noopener">asszem.github.io/matrix-multiplication/</a>
   </article>
       <article class="project-card card-size-auto artwork-right" data-project="hexrex" data-initial-position="6" data-category="Játék" data-status="Kész">
-    <div class="card-main">
+    <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-hexrex card-url-hexrex">Hexrex<span aria-hidden="true"></span></button></h3>
+    <div class="card-main" id="card-content-hexrex">
       <div class="project-art project-art-hexrex"><img src="./src/assets/projects/hexrex/artwork/Hexrex-Artwork.png" alt=""></div>
       <div class="card-content">
-        <h3><a class="project-detail-link" href="projects/hexrex/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight">Hexrex</a></h3>
+        <h3><a class="project-detail-link" href="projects/hexrex/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Hexrex</span><span class="card-accordion-detail">A projektről</span></a></h3>
         <div class="card-metadata"><span><strong>Kategória:</strong> <span class="card-category">Játék</span></span><span><strong>Státusz:</strong> <span class="card-status">Kész</span></span></div>
         <div class="card-summary"><p>A Hexrex egy egyszerű logikai játék, ahol a játékosnak egy hexagonális rácson kell elhelyeznie a különböző színű és formájú elemeket úgy, hogy azok megfeleljenek bizonyos szabályoknak.</p>
 <p>A játék célja, hogy a lehető legnagyobb területet foglaljuk el a rácson, miközben betartjuk a szabályokat.</p>
 <p>A játék különböző nehézségi szinteket kínál, így mindenki megtalálhatja a számára megfelelő kihívást.</p></div>
       </div>
     </div>
-    <a class="project-url" href="https://asszem.github.io/hexrex/" target="_blank" rel="noopener">asszem.github.io/hexrex/</a>
+    <a class="project-url" id="card-url-hexrex" href="https://asszem.github.io/hexrex/" target="_blank" rel="noopener">asszem.github.io/hexrex/</a>
   </article>
       <article class="project-card card-size-medium artwork-top" data-project="vectorion" data-initial-position="7" data-category="Játék" data-status="Félbehagyva, de nyomkodható">
-    <div class="card-main">
+    <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-vectorion card-url-vectorion">Vectorion<span aria-hidden="true"></span></button></h3>
+    <div class="card-main" id="card-content-vectorion">
       <div class="project-art project-art-vectorion"><img src="./src/assets/projects/vectorion/artwork/illustration.png" alt=""></div>
       <div class="card-content">
-        <h3><a class="project-detail-link" href="projects/vectorion/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight">Vectorion</a></h3>
+        <h3><a class="project-detail-link" href="projects/vectorion/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Vectorion</span><span class="card-accordion-detail">A projektről</span></a></h3>
         <div class="card-metadata"><span><strong>Kategória:</strong> <span class="card-category">Játék</span></span><span><strong>Státusz:</strong> <span class="card-status">Félbehagyva, de nyomkodható</span></span></div>
         <div class="card-summary"><p>A Vectorion egy egyszerű szimulációs játékkezdemény, ahol a pályán különböző formájú alakzatok a megadott szabályok szerint mozognak és kapcsolódnak egymással.</p>
 <p>Minden entitás viselkedése megváltoztatható, az entitások csoportosíthatóak, ekkor csoportként viselkednek.</p>
 <p>A szimuláció bármikor megállítható</p></div>
       </div>
     </div>
-    <a class="project-url" href="https://asszem.github.io/vectorion/" target="_blank" rel="noopener">asszem.github.io/vectorion/</a>
+    <a class="project-url" id="card-url-vectorion" href="https://asszem.github.io/vectorion/" target="_blank" rel="noopener">asszem.github.io/vectorion/</a>
   </article>
       <article class="project-card card-size-medium artwork-right" data-project="games-sandbox" data-initial-position="8" data-category="Játék" data-status="Félbehagyva">
-    <div class="card-main">
+    <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-games-sandbox">Games sandbox<span aria-hidden="true"></span></button></h3>
+    <div class="card-main" id="card-content-games-sandbox">
       <div class="project-art project-art-games-sandbox"><img src="./src/assets/projects/games-sandbox/artwork/illustration.png" alt=""></div>
       <div class="card-content">
-        <h3><a class="project-detail-link" href="projects/games-sandbox/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight">Games sandbox</a></h3>
+        <h3><a class="project-detail-link" href="projects/games-sandbox/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Games sandbox</span><span class="card-accordion-detail">A projektről</span></a></h3>
         <div class="card-metadata"><span><strong>Kategória:</strong> <span class="card-category">Játék</span></span><span><strong>Státusz:</strong> <span class="card-status">Félbehagyva</span></span></div>
         <div class="card-summary"><p>Itt a valamilyen formában már kipróbálható játék ötleteim vannak, jelenleg egy petricsésze-szimulátor, ahol a baktériumtenyészetet vattacukorral lehet etetni és a baktériumok szaporodnak, ha elég tápanyag van.</p>
 <p>A játék célja, hogy a baktériumtenyészetet minél tovább életben tartsuk, miközben a környezetet is figyelembe vesszük.</p>
@@ -206,6 +227,11 @@
     </div>
   </article>
     </section>
+    <div class="project-layout-menu" role="menu" aria-label="Projektek" hidden>
+      <button type="button" role="menuitem" data-project-layout="spread">Kártyák szétterítése</button>
+      <button type="button" role="menuitem" data-project-layout="accordion">Harmonika</button>
+      <button type="button" role="menuitem" data-project-layout="circle">Kör</button>
+    </div>
   </main>
   </template>
 </body>

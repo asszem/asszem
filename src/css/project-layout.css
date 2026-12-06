@@ -1,0 +1,68 @@
+.project-layout-menu {
+  position: fixed;
+  z-index: 10;
+  min-width: 10rem;
+  padding: .25rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: #131b2d;
+  box-shadow: 0 .45rem 1.15rem #0008;
+}
+.project-layout-menu button {
+  display: block;
+  width: 100%;
+  padding: .42rem .65rem;
+  border: 0;
+  border-radius: .3rem;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.project-layout-menu button:is(:hover, :focus-visible) {
+  outline: none;
+  background: var(--blue);
+  color: var(--panel);
+}
+
+.card-accordion-heading, .card-accordion-detail { display: none; }
+.dashboard:has(> .is-accordion) { overflow-y: auto; }
+.project-grid.is-accordion {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 44rem);
+  margin-inline: auto;
+  align-self: start;
+  gap: .4rem;
+}
+.is-accordion > .project-card {
+  width: 100%;
+  max-width: none;
+  align-self: stretch;
+  cursor: auto;
+  touch-action: auto;
+}
+.is-accordion .card-accordion-heading { display: block; }
+.card-accordion-toggle {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .65rem 1rem;
+  border: 0;
+  background: transparent;
+  color: #b8ccff;
+  text-align: left;
+  font: 700 1rem/1.35 var(--display);
+  cursor: pointer;
+}
+.card-accordion-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: -3px; }
+.card-accordion-toggle > span::after { content: "+"; }
+.card-accordion-toggle[aria-expanded="true"] > span::after { content: "−"; }
+.is-accordion > .project-card:not(.is-expanded) > :not(.card-accordion-heading) { display: none; }
+.is-accordion .card-project-title { display: none; }
+.is-accordion .card-accordion-detail { display: inline; }
+.is-accordion .project-detail-link { font-size: .95rem; }
+.is-accordion .project-detail-link::after { content: none; }
