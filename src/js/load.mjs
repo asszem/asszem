@@ -29,9 +29,9 @@ function validateUrl(value, path) {
 
 const labels = ['featured', 'portfolio', 'projects', 'noFilteredProjects', 'allProjects', 'open', 'about', 'contact', 'navigation', 'language', 'skip',
   'spreadCards', 'stacked', 'circle', 'resetPositions'];
-const [profileCard, catalog, placeholders, headerSettings, mainPageSettings, en, hu] = await Promise.all(
+const [profileCard, catalog, placeholders, headerSettings, mainPageSettings, projectPageSettings, en, hu] = await Promise.all(
   ['configuration/profile-card.json', 'configuration/project-cards.json', 'configuration/placeholders.json',
-    'configuration/header.json', 'configuration/main-page.json', 'content/en.json', 'content/hu.json'].map(readJson),
+    'configuration/header.json', 'configuration/main-page.json', 'configuration/project-page.json', 'content/en.json', 'content/hu.json'].map(readJson),
 );
 const locales = { en, hu };
 
@@ -40,6 +40,11 @@ requireValue(
   ['Circle', 'Spread', 'Stacked', 'Initial'].includes(initialCardLoading),
   'configuration/main-page.json → initialCardLoading', 'Circle, Spread, Stacked, or Initial',
 );
+
+for (const setting of ['showCategory', 'showStatus', 'showSummary']) {
+  requireValue(typeof projectPageSettings?.[setting] === 'boolean', `configuration/project-page.json → ${setting}`, 'true or false');
+}
+export const projectPage = projectPageSettings;
 
 function localizedCopy(path, fields, fallback, validate) {
   for (const [locale, value] of Object.entries(fields)) {
@@ -61,6 +66,7 @@ for (const [index, social] of profileCard.socials.entries()) {
 validateText(placeholders.intro, 'configuration/placeholders.json → intro');
 validateText(placeholders.summary, 'configuration/placeholders.json → summary');
 validateParagraphs(placeholders.description, 'configuration/placeholders.json → description');
+validateParagraphs(placeholders.sectionText, 'configuration/placeholders.json → sectionText');
 
 const headerFields = { title: 'showTitle', subtitle: 'showSubtitle', quote: 'showQuote' };
 for (const setting of ['showAvatar', 'showCategoryFilter', 'showStatusFilter', ...Object.values(headerFields)]) {
@@ -92,6 +98,26 @@ export const profile = {
 };
 
 requireValue(Array.isArray(catalog), 'configuration/project-cards.json', 'an array of projects');
+const projectPagesPath = 'configuration/project-page.json → projects';
+requireValue(Array.isArray(projectPage.projects), projectPagesPath, 'an array of projects');
+const catalogSlugs = new Set(catalog.map((project) => project?.slug));
+const sectionsBySlug = new Map();
+for (const [index, project] of projectPage.projects.entries()) {
+  const path = `${projectPagesPath}[${index}]`;
+  const slug = project?.slug;
+  requireValue(typeof slug === 'string' && catalogSlugs.has(slug) && !sectionsBySlug.has(slug), `${path}.slug`, 'a unique slug from project-cards.json');
+  requireValue(Array.isArray(project.sections), `${path}.sections`, 'an array of sections');
+  const sectionIds = new Set();
+  for (const [sectionIndex, section] of project.sections.entries()) {
+    const sectionPath = `${path}.sections[${sectionIndex}]`;
+    const id = section?.id;
+    requireValue(typeof id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && !sectionIds.has(id), `${sectionPath}.id`, 'a unique lowercase hyphen-separated ID');
+    requireValue(['image-left', 'image-right', 'stacked', 'text-only'].includes(section.layout), `${sectionPath}.layout`, 'image-left, image-right, stacked, or text-only');
+    sectionIds.add(id);
+  }
+  sectionsBySlug.set(slug, project.sections);
+}
+
 async function validateImage(image, field, directory) {
   requireValue(
     typeof image === 'string' && image.startsWith(directory) &&
@@ -101,6 +127,15 @@ async function validateImage(image, field, directory) {
   await access(new URL(`../../${image}`, import.meta.url)).catch((error) => {
     throw new Error(`${field}: ${error.message}`, { cause: error });
   });
+}
+
+async function loadSectionCopy(section, path, imageDirectory) {
+  if (section == null) return {};
+  requireValue(typeof section === 'object' && !Array.isArray(section), path, 'an object or null');
+  if (section.image != null) await validateImage(section.image, `${path}.image`, imageDirectory);
+  if (section.alt != null) requireValue(typeof section.alt === 'string', `${path}.alt`, 'text');
+  if (section.text != null) validateParagraphs(section.text, `${path}.text`);
+  return section;
 }
 
 const slugs = new Set();
@@ -166,15 +201,28 @@ export const projects = await Promise.all(catalog.map(async (project, index) => 
   validateText(english?.name, `content/en.json → projects.${slug}.name`);
   validateText(hungarian?.name, `content/hu.json → projects.${slug}.name`);
 
+  const sections = await Promise.all((sectionsBySlug.get(slug) ?? []).map(async ({ id, layout }) => {
+    const [enSection, huSection] = await Promise.all(Object.entries(locales).map(([locale, copy]) => (
+      loadSectionCopy(copy.projects[slug].page?.sections?.[id], `content/${locale}.json → projects.${slug}.page.sections.${id}`, `${assetFolder}/screenshots/`)
+    )));
+    return {
+      layout,
+      images: { en: enSection.image, hu: huSection.image },
+      alt: { en: enSection.alt, hu: huSection.alt },
+      text: { en: enSection.text, hu: huSection.text, la: placeholders.sectionText },
+    };
+  }));
+
   return {
     ...project,
     categoryDisplay,
     statusDisplay,
     artworkImage,
     artworkPreview,
+    sections,
     name: { en: english.name, hu: hungarian.name },
-    category: localizedCopy(`projects.${slug}.card.category`, { en: english.card?.category ?? null, hu: hungarian.card?.category ?? null }, null, validateText),
-    status: localizedCopy(`projects.${slug}.card.status`, { en: english.card?.status ?? null, hu: hungarian.card?.status ?? null }, null, validateText),
+    category: localizedCopy(`projects.${slug}.category`, { en: english.category ?? null, hu: hungarian.category ?? null }, null, validateText),
+    status: localizedCopy(`projects.${slug}.status`, { en: english.status ?? null, hu: hungarian.status ?? null }, null, validateText),
     summary: localizedCopy(`projects.${slug}.card.summary`, { en: english.card?.summary, hu: hungarian.card?.summary }, placeholders.summary, validateText),
     description: localizedCopy(`projects.${slug}.page.description`, { en: english.page?.description, hu: hungarian.page?.description }, placeholders.description, validateParagraphs),
   };

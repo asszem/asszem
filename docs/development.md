@@ -48,8 +48,9 @@ with featured projects at the upper left and retaining card sizes. Choose
 Ctrl+right-click shows or hides the placement grid. Red dots track the cards’
 centers. Yellow dots mark their top-left placement coordinates.
 
-Set `card.category` and `card.status` in the language files to show those
-values on the homepage card. Both default to `null`, which hides the field
+Set `category` and `status` alongside each project's `name` in the language
+files to share those values between the card and the project page.
+Both default to `null`, which hides the field
 in that language. The catalog switches `categoryDisplay` and `statusDisplay`
 default to `on`. Set either to `off` to hide the field in both languages.
 Edit `ui.labels.category` and `ui.labels.status` for the text shown before
@@ -72,6 +73,20 @@ Each language uses `configuration/placeholders.json` for its own `null` fields.
 Within each project, edit `card.summary` for the main dashboard card and
 `page.description` for the dedicated project page. Keep the project `name`
 alongside those sections.
+
+In `configuration/project-page.json`, find the entry in `projects` whose
+`slug` matches the project in `configuration/project-cards.json`. Its
+`sections` array controls which sections appear below the main artwork and
+in what order. Each section has an `id` unique within that project and a
+`layout` of `image-left`, `image-right`, `stacked` (image above text), or
+`text-only`. Side-by-side layouts stack on narrow screens. Use an empty
+`sections` array or omit the project entry to show the page without extra sections.
+
+For each project and language, put the section content under
+`page.sections.<id>`. Set `image` to a repository-relative path in
+`src/assets/projects/<slug>/screenshots/`, `alt` to localized alternative text,
+and `text` to an array of paragraphs. A missing or `null` entry uses the
+placeholder image and Lorem ipsum copy.
 
 Ask Codex: "Translate the Hungarian copy I changed in `content/hu.json` into
 natural English. Update only the matching fields in `content/en.json`. Preserve

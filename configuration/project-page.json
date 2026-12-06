@@ -1,0 +1,154 @@
+{
+  "showCategory": true,
+  "showStatus": true,
+  "showSummary": false,
+  "projects": [
+    {
+      "slug": "ma-megcsinalom",
+      "sections": [
+        {
+          "id": "feature-one",
+          "layout": "image-left"
+        },
+        {
+          "id": "feature-two",
+          "layout": "image-right"
+        },
+        {
+          "id": "feature-three",
+          "layout": "stacked"
+        },
+        {
+          "id": "feature-four",
+          "layout": "image-left"
+        }
+      ]
+    },
+    {
+      "slug": "hexcell",
+      "sections": [
+        {
+          "id": "feature-one",
+          "layout": "image-left"
+        },
+        {
+          "id": "feature-two",
+          "layout": "image-right"
+        },
+        {
+          "id": "feature-three",
+          "layout": "stacked"
+        },
+        {
+          "id": "feature-four",
+          "layout": "image-left"
+        }
+      ]
+    },
+    {
+      "slug": "bobblitz",
+      "sections": [
+        {
+          "id": "feature-one",
+          "layout": "image-left"
+        },
+        {
+          "id": "feature-two",
+          "layout": "image-right"
+        },
+        {
+          "id": "feature-three",
+          "layout": "stacked"
+        },
+        {
+          "id": "feature-four",
+          "layout": "image-left"
+        }
+      ]
+    },
+    {
+      "slug": "matrix-multiplication",
+      "sections": [
+        {
+          "id": "feature-one",
+          "layout": "image-left"
+        },
+        {
+          "id": "feature-two",
+          "layout": "image-right"
+        },
+        {
+          "id": "feature-three",
+          "layout": "stacked"
+        },
+        {
+          "id": "feature-four",
+          "layout": "image-left"
+        }
+      ]
+    },
+    {
+      "slug": "hexrex",
+      "sections": [
+        {
+          "id": "feature-one",
+          "layout": "image-left"
+        },
+        {
+          "id": "feature-two",
+          "layout": "image-right"
+        },
+        {
+          "id": "feature-three",
+          "layout": "stacked"
+        },
+        {
+          "id": "feature-four",
+          "layout": "image-left"
+        }
+      ]
+    },
+    {
+      "slug": "vectorion",
+      "sections": [
+        {
+          "id": "feature-one",
+          "layout": "image-left"
+        },
+        {
+          "id": "feature-two",
+          "layout": "image-right"
+        },
+        {
+          "id": "feature-three",
+          "layout": "stacked"
+        },
+        {
+          "id": "feature-four",
+          "layout": "image-left"
+        }
+      ]
+    },
+    {
+      "slug": "games-sandbox",
+      "sections": [
+        {
+          "id": "feature-one",
+          "layout": "image-left"
+        },
+        {
+          "id": "feature-two",
+          "layout": "image-right"
+        },
+        {
+          "id": "feature-three",
+          "layout": "stacked"
+        },
+        {
+          "id": "feature-four",
+          "layout": "image-left"
+        }
+      ]
+    }
+  ]
+}

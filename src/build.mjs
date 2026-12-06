@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { headerFilters, initialCardLoading, languages, profile, projects, showHeaderAvatar } from './js/load.mjs';
+import { headerFilters, initialCardLoading, languages, projectPage, profile, projects, showHeaderAvatar } from './js/load.mjs';
 
 const starfield = JSON.parse(await readFile(new URL('../configuration/starfield.json', import.meta.url), 'utf8'));
 const mobileMedia = '(max-width: 43rem), (max-width: 56rem) and (hover: none) and (pointer: coarse)';
@@ -70,7 +70,7 @@ function header(language, base, path, project) {
   }).join('');
 
   return `<header class="site-header">
-    <div class="header-inner${path ? ' subpage-header' : ''}">
+    <div class="header-inner${path ? ' subpage-header' : ''}${project ? ' project-header' : ''}">
 ${path ? `      ${projectsLink(language, base, isContact)}
       <span class="header-title">${pageHeading}</span>` : avatar || copy ? `      <a class="header-identity" href="${contactHref}" data-contact-link aria-label="${identityLabel}">${avatar}${copy}</a>` : ''}
 ${filters ? `      ${filters}\n` : ''}      <nav class="header-nav" aria-label="${escape(words.navigation)}">
@@ -78,6 +78,17 @@ ${isContact ? '' : `        <a href="${contactHref}"${path ? '' : ' data-contact
       </nav>
     </div>
   </header>`;
+}
+
+function projectMetadata(project, language, display, context) {
+  const values = ['category', 'status']
+    .filter((field) => display[field] && project[field][language] !== null)
+    .map((field) => {
+      const label = languages[language].labels[field];
+      return `<span><strong>${escape(label)}:</strong> <span class="${context}-${field}">${escape(project[field][language])}</span></span>`;
+    }).join('');
+  return values ? `        <div class="${context}-metadata">${values}</div>
+` : '';
 }
 
 function projectCard(project, language, base) {
@@ -88,13 +99,10 @@ function projectCard(project, language, base) {
   const filterAttributes = Object.keys(headerFilters)
     .filter((field) => headerFilters[field] && project[field][language] !== null)
     .map((field) => ` data-${field}="${escape(project[field][language])}"`).join('');
-  const metadata = ['category', 'status']
-    .filter((field) => project[`${field}Display`] === 'on' && project[field][language] !== null)
-    .map((field) => {
-      const label = languages[language].labels[field];
-      return `<span><strong>${escape(label)}:</strong> <span class="card-${field}">${escape(project[field][language])}</span></span>`;
-    }).join('');
-  const labels = metadata ? `        <div class="card-metadata">${metadata}</div>\n` : '';
+  const metadata = projectMetadata(project, language, {
+    category: project.categoryDisplay === 'on',
+    status: project.statusDisplay === 'on',
+  }, 'card');
   const contentId = `card-content-${project.slug}`;
   const urlId = `card-url-${project.slug}`;
   const url = project.displayUrl ? `
@@ -104,7 +112,7 @@ function projectCard(project, language, base) {
     <div class="card-main" id="${contentId}">
 ${artwork}      <div class="card-content">
 ${badge}        <h3><a class="project-detail-link" href="projects/${project.slug}/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">${name}</span><span class="card-accordion-detail">${escape(languages[language].about)}</span></a></h3>
-${labels}        <div class="card-summary">${paragraph(project.summary, language)}</div>
+${metadata}        <div class="card-summary">${paragraph(project.summary, language)}</div>
       </div>
     </div>${url}
     ${projectBookTemplate(project, language)}
@@ -152,21 +160,36 @@ function contactPage(language, base) {
   </main>`;
 }
 
+function detailSection(section, language, base) {
+  const { layout, images, alt, text } = section;
+  const image = layout === 'text-only' ? '' : `
+      <img src="${base}${escape(images[language] ?? 'src/assets/project-placeholder.png')}" alt="${escape(alt[language] ?? '')}" loading="lazy">`;
+  return `<div class="detail-section layout-${layout}">${image}
+      <div class="detail-section-copy">${paragraph(text, language)}</div>
+    </div>`;
+}
+
 function detailContent(language, base, project) {
   const words = languages[language];
+  const metadata = projectMetadata(project, language, {
+    category: projectPage.showCategory,
+    status: projectPage.showStatus,
+  }, 'detail');
+  const summary = projectPage.showSummary ? `        ${paragraph(project.summary, language, 'intro-copy')}
+` : '';
   return `
+    <h1 class="detail-title">${projectName(project, language)}</h1>
     <div class="detail-hero">
       <div class="detail-intro">
-        <h1>${projectName(project, language)}</h1>
-        ${paragraph(project.summary, language, 'intro-copy')}
-        <a class="primary-button" href="${escape(project.url)}"><span class="icon-link" aria-hidden="true"></span>${escape(words.open)}</a>
+${metadata}        <section class="project-description" aria-labelledby="about-heading">
+          <h2 id="about-heading">${escape(words.about)}</h2>
+          ${paragraph(project.description, language)}
+        </section>
+${summary}        <a class="primary-button" href="${escape(project.url)}"><span class="icon-link" aria-hidden="true"></span>${escape(words.open)}</a>
       </div>
       ${projectArt(project, base)}
     </div>
-    <section class="project-description" aria-labelledby="about-heading">
-      <h2 id="about-heading">${escape(words.about)}</h2>
-      ${paragraph(project.description, language)}
-    </section>`;
+    ${project.sections.map((section) => detailSection(section, language, base)).join('\n    ')}`;
 }
 
 function detailPage(language, base, project) {
