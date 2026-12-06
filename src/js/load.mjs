@@ -28,7 +28,7 @@ function validateUrl(value, path) {
 }
 
 const labels = ['featured', 'portfolio', 'projects', 'allProjects', 'open', 'about', 'contact', 'navigation', 'language', 'skip',
-  'spreadCards', 'stacked', 'circle'];
+  'spreadCards', 'stacked', 'circle', 'resetPositions'];
 const [profileCard, catalog, placeholders, headerSettings, en, hu] = await Promise.all(
   ['configuration/profile-card.json', 'configuration/project-cards.json', 'configuration/placeholders.json',
     'configuration/header.json', 'content/en.json', 'content/hu.json'].map(readJson),

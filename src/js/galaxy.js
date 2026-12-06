@@ -1,22 +1,29 @@
+const cardWiggles = new WeakMap();
+
 function wiggleProjectCard(card) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  card.animate?.([
+  if (!card.animate) return;
+  cardWiggles.get(card)?.cancel();
+  cardWiggles.set(card, card.animate([
     { rotate: '0deg' },
     { rotate: '-1deg' },
     { rotate: '.75deg' },
     { rotate: '-.35deg' },
     { rotate: '0deg' },
-  ], { duration: 420, easing: 'ease-out' });
+  ], { duration: 420, easing: 'ease-out' }));
 }
 
 const canvas = document.querySelector('.galaxy-map');
 const context = canvas.getContext('2d');
 const backdrop = document.createElement('canvas');
 const backdropContext = backdrop.getContext('2d');
+const completedTrail = document.createElement('canvas');
+const completedContext = completedTrail.getContext('2d');
 
-if (context && backdropContext) {
+if (context && backdropContext && completedContext) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const { colors, galaxies, starSpacing, connectionColor, connectionOpacity } = JSON.parse(canvas.dataset.starfield);
+  const connectionChannels = connectionColor.split(',').map(Number);
   const pageSeed = Math.floor(Math.random() * 4294967296);
   let width, height, stars, starGrid, frame;
   let pointer = null;
@@ -107,29 +114,35 @@ if (context && backdropContext) {
     return [...document.querySelectorAll('.project-grid > .project-card')].map((card) => ({
       card,
       bounds: card.getBoundingClientRect(),
-    })).filter(({ card, bounds }) => (
-      !trail.reached.has(card) && bounds.width && bounds.height &&
+    })).filter(({ bounds }) => (
+      bounds.width && bounds.height &&
       bounds.right > 0 && bounds.bottom > 0 && bounds.left < width && bounds.top < height
     ));
   }
 
   function closestCard(point, cards) {
     let closest;
-    for (const { bounds } of cards) {
+    for (const { card, bounds } of cards) {
       const x = Math.max(bounds.left, Math.min(point.x, bounds.right));
       const y = Math.max(bounds.top, Math.min(point.y, bounds.bottom));
       const distance = Math.hypot(x - point.x, y - point.y);
-      if (!closest || distance < closest.distance) closest = { x, y, distance };
+      if (!closest || distance < closest.distance) closest = { card, x, y, distance };
     }
     return closest;
   }
 
-  function nearbyStar(from, toward) {
+  function nearbyStar(from, toward, allowDistant = false) {
     let closest;
+    let nearest;
+    let shortest = Infinity;
     let bestScore = Infinity;
     for (const star of stars) {
-      if (trail.visited.has(star)) continue;
+      if (trail.claimed.has(star)) continue;
       const length = Math.hypot(star.x - from.x, star.y - from.y);
+      if (length < shortest) {
+        nearest = star;
+        shortest = length;
+      }
       if (length < 8 || length > 58) continue;
       const direction = toward ? Math.hypot(star.x - toward.x, star.y - toward.y) : 0;
       const score = direction + Math.abs(length - 34) * .45 - star.size * 3;
@@ -138,7 +151,8 @@ if (context && backdropContext) {
         bestScore = score;
       }
     }
-    if (closest) trail.visited.add(closest);
+    if (allowDistant) closest ??= nearest;
+    if (closest) trail.claimed.add(closest);
     return closest;
   }
 
@@ -149,79 +163,98 @@ if (context && backdropContext) {
     return [Math.min(first, last), Math.max(first, last)];
   }
 
-  function trailLink(from, to, cards) {
+  function trailLink(from, to, cards, color, star) {
     const dx = to.x - from.x;
     const dy = to.y - from.y;
-    let contact;
-    let fraction = 1;
+    const length = Math.max(1, Math.hypot(dx, dy));
+    const contacts = [];
     for (const { card, bounds } of cards) {
       const [enterX, exitX] = axisIntersection(from.x, dx, bounds.left, bounds.right);
       const [enterY, exitY] = axisIntersection(from.y, dy, bounds.top, bounds.bottom);
       const entry = Math.max(0, enterX, enterY);
-      if (entry <= fraction && entry <= Math.min(exitX, exitY)) {
-        contact = card;
-        fraction = entry;
+      if (entry > 0 && entry <= 1 && entry <= Math.min(exitX, exitY)) {
+        contacts.push({ card, distance: entry * length });
       }
     }
+    if (to.card && !contacts.some(({ card }) => card === to.card)) {
+      contacts.push({ card: to.card, distance: length });
+    }
+    contacts.sort((a, b) => a.distance - b.distance);
 
-    return {
-      from,
-      to: { x: from.x + dx * fraction, y: from.y + dy * fraction },
-      length: Math.max(1, Math.hypot(dx, dy) * fraction),
-      progress: 0,
-      contact,
-    };
+    return { from, to, length, progress: 0, contacts, color, star };
   }
 
-  function nextTrailLink() {
+  function nextTrailLink(front) {
+    if (trail.reachedStars === stars.length) return;
     const cards = visibleCards();
-    const extend = (from) => {
-      const target = closestCard(from, cards);
-      const to = target?.distance <= 48 ? target : nearbyStar(from, target);
-      return to && trailLink(from, to, cards);
-    };
-    const link = extend(trail.tip) || extend(trail.origin);
-    if (link) return link;
-    trail.visited.clear();
-    return extend(trail.origin);
+    const unreached = cards.filter(({ card }) => !front.reached.has(card));
+    const { tip } = front;
+    const target = closestCard(tip, unreached);
+    if (target?.distance <= 48) return trailLink(tip, target, cards, front.color);
+    const star = nearbyStar(tip, target, true);
+    return star && trailLink(tip, star, cards, front.color, star);
   }
 
-  function reachCard(card) {
-    if (!card || trail.reached.has(card)) return;
-    trail.reached.add(card);
-    wiggleProjectCard(card);
+  function strokeTrailLink(layer, link) {
+    const fraction = link.progress / link.length;
+    layer.strokeStyle = `rgba(${link.color}, ${Math.min(.6, connectionOpacity * 3)})`;
+    layer.beginPath();
+    layer.moveTo(link.from.x, link.from.y);
+    layer.lineTo(
+      link.from.x + (link.to.x - link.from.x) * fraction,
+      link.from.y + (link.to.y - link.from.y) * fraction,
+    );
+    layer.stroke();
   }
 
   function drawTrail(now) {
-    const step = Math.max(0, Math.min(42, now - trail.time)) * .29;
+    const milestone = Math.floor(trail.reachedStars * 10 / Math.max(1, stars.length));
+    const step = Math.max(0, Math.min(42, now - trail.time)) * .29 * 1.22 ** milestone;
     trail.time = now;
-    trail.current ??= nextTrailLink();
-
-    for (const link of [...trail.branches, trail.current].filter(Boolean)) {
-      link.progress = Math.min(link.progress + step, link.length);
-      if (link.progress < link.length) continue;
-      trail.lines.push(link);
-      if (trail.lines.length > 180) trail.lines.shift();
-      reachCard(link.contact);
-      if (link === trail.current) {
-        trail.tip = link.contact ? link.from : link.to;
-        trail.current = null;
-      } else {
-        trail.branches = trail.branches.filter((branch) => branch !== link);
+    if (trail.resumePoint && now >= trail.resumeAt) {
+      const { x, y } = trail.resumePoint;
+      trail.resumePoint = null;
+      if (document.elementFromPoint(x, y)?.matches('html, body, .dashboard, .project-grid') &&
+          !trail.fronts.some(({ origin }) => origin.x === x && origin.y === y)) {
+        startTrailAt({ x, y });
       }
     }
 
-    context.strokeStyle = `rgba(${connectionColor}, ${Math.min(.6, connectionOpacity * 3)})`;
-    context.beginPath();
-    for (const link of [...trail.lines, ...trail.branches, trail.current].filter(Boolean)) {
-      const fraction = link.progress / link.length;
-      context.moveTo(link.from.x, link.from.y);
-      context.lineTo(
-        link.from.x + (link.to.x - link.from.x) * fraction,
-        link.from.y + (link.to.y - link.from.y) * fraction,
-      );
+    function advance(front, link) {
+      while (link.contacts[0]?.distance <= link.progress) {
+        const { card } = link.contacts.shift();
+        front.reached.add(card);
+        wiggleProjectCard(card);
+      }
+      if (link.progress < link.length) return false;
+      if (link.star) trail.reachedStars++;
+      strokeTrailLink(completedContext, link);
+      return true;
     }
-    context.stroke();
+
+    for (const front of trail.fronts) {
+      front.branches = front.branches.filter((link) => {
+        link.progress = Math.min(link.progress + step, link.length);
+        return !advance(front, link);
+      });
+      let remaining = step;
+      while (remaining > 0) {
+        front.current ??= nextTrailLink(front);
+        if (!front.current) break;
+        const link = front.current;
+        const distance = Math.min(remaining, link.length - link.progress);
+        link.progress += distance;
+        if (!advance(front, link)) break;
+        remaining -= distance;
+        if (link.star) front.tip = link.star;
+        front.current = null;
+      }
+    }
+
+    context.drawImage(completedTrail, 0, 0, width, height);
+    const active = trail.fronts.flatMap((front) => [...front.branches, front.current]).filter(Boolean);
+    for (const link of active) strokeTrailLink(context, link);
+    return trail.resumePoint || trail.reachedStars < stars.length || active.length;
   }
 
   function draw(now) {
@@ -229,10 +262,7 @@ if (context && backdropContext) {
     context.clearRect(0, 0, width, height);
     context.drawImage(backdrop, 0, 0, width, height);
     if (pointer) drawConnections();
-    if (trail) {
-      drawTrail(now);
-      schedule();
-    }
+    if (trail && drawTrail(now)) schedule();
   }
 
   function schedule() {
@@ -245,10 +275,11 @@ if (context && backdropContext) {
     height = canvas.clientHeight;
     if (!width || !height) return;
     const scale = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = backdrop.width = Math.round(width * scale);
-    canvas.height = backdrop.height = Math.round(height * scale);
+    canvas.width = backdrop.width = completedTrail.width = Math.round(width * scale);
+    canvas.height = backdrop.height = completedTrail.height = Math.round(height * scale);
     context.setTransform(scale, 0, 0, scale, 0, 0);
     backdropContext.setTransform(scale, 0, 0, scale, 0, 0);
+    completedContext.setTransform(scale, 0, 0, scale, 0, 0);
     seed = pageSeed;
     stars = [];
     starGrid = Array.from({ length: Math.floor(height / starSpacing) + 1 }, () => []);
@@ -264,8 +295,16 @@ if (context && backdropContext) {
   window.addEventListener('resize', resize);
   window.addEventListener('pointermove', (event) => {
     if (reducedMotion.matches || event.pointerType === 'touch') return;
-    if (trail?.pointerId === event.pointerId && !(event.buttons & 1)) trail = null;
-    pointer = { x: event.clientX, y: event.clientY };
+    const point = { x: event.clientX, y: event.clientY };
+    if (trail?.pointerId === event.pointerId) {
+      if (!(event.buttons & 1)) {
+        trail = null;
+      } else if (point.x !== pointer?.x || point.y !== pointer?.y) {
+        trail.resumePoint = point;
+        trail.resumeAt = performance.now() + 150;
+      }
+    }
+    pointer = point;
     schedule();
   }, { passive: true });
 
@@ -275,6 +314,25 @@ if (context && backdropContext) {
     schedule();
   }
 
+  function startTrailAt(origin) {
+    if (trail.reachedStars === stars.length) return;
+    const color = trail.fronts.length ? connectionChannels.map((channel) => {
+      const offset = (Math.random() < .5 ? -1 : 1) * (8 + Math.floor(Math.random() * 11));
+      return Math.max(0, Math.min(255, channel + offset));
+    }).join(', ') : connectionColor;
+    const front = { origin, tip: origin, branches: [], current: null, reached: new Set(), color };
+    const cards = visibleCards();
+    const target = closestCard(origin, cards);
+    const direction = target ? Math.atan2(target.y - origin.y, target.x - origin.x) : Math.random() * Math.PI * 2;
+    front.current = nextTrailLink(front);
+    for (const angle of [direction - 2, direction + 2]) {
+      const toward = { x: origin.x + Math.cos(angle) * 40, y: origin.y + Math.sin(angle) * 40 };
+      const star = nearbyStar(origin, toward);
+      if (star) front.branches.push(trailLink(origin, star, cards, color, star));
+    }
+    trail.fronts.push(front);
+  }
+
   document.addEventListener('pointerdown', (event) => {
     if (reducedMotion.matches || event.pointerType !== 'mouse' || event.button !== 0 || !event.isPrimary) return;
     if (!event.target.matches('html, body, .dashboard, .project-grid')) return;
@@ -282,19 +340,13 @@ if (context && backdropContext) {
     if (!board || board.inert) return;
 
     const origin = { x: event.clientX, y: event.clientY };
+    pointer = origin;
+    completedContext.clearRect(0, 0, width, height);
     trail = {
-      origin, tip: origin, pointerId: event.pointerId, time: performance.now(),
-      visited: new Set(), reached: new Set(), lines: [], branches: [], current: null,
+      pointerId: event.pointerId, time: performance.now(),
+      claimed: new Set(), reachedStars: 0, fronts: [],
     };
-    const cards = visibleCards();
-    const target = closestCard(origin, cards);
-    const direction = target ? Math.atan2(target.y - origin.y, target.x - origin.x) : Math.random() * Math.PI * 2;
-    trail.current = nextTrailLink();
-    for (const angle of [direction - 2, direction + 2]) {
-      const toward = { x: origin.x + Math.cos(angle) * 40, y: origin.y + Math.sin(angle) * 40 };
-      const star = nearbyStar(origin, toward);
-      if (star) trail.branches.push(trailLink(origin, star, cards));
-    }
+    startTrailAt(origin);
     schedule();
   });
 

@@ -115,6 +115,7 @@ function homePage(language, base) {
       <button type="button" role="menuitem" data-project-layout="spread">${escape(words.spreadCards)}</button>
       <button type="button" role="menuitem" data-project-layout="stacked">${escape(words.stacked)}</button>
       <button type="button" role="menuitem" data-project-layout="circle">${escape(words.circle)}</button>
+      <button type="button" role="menuitem" data-project-layout="reset">${escape(words.resetPositions)}</button>
     </div>
   </main>`;
 }

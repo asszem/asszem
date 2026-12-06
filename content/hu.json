@@ -14,6 +14,7 @@
     "spreadCards": "Kártyák szétterítése",
     "stacked": "Halmozott",
     "circle": "Kör",
+    "resetPositions": "Pozíciók visszaállítása",
     "labels": {
       "category": "Kategória",
       "status": "Státusz"

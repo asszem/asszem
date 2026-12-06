@@ -286,7 +286,19 @@ document.addEventListener('portfolio:layout', (event) => {
     return;
   }
 
+  const saved = new Set(destinations.keys());
+  if (event.detail === 'reset') {
+    destinations.clear();
+    startingOffsets.clear();
+    destinationsReady = true;
+  }
   restoreLayout();
+  const focusTarget = grid.closest('.dashboard');
+  if (event.detail === 'reset' ||
+      (event.detail === 'spread' && [...grid.children].every((card) => saved.has(card.dataset.project)))) {
+    animateLayout(grid, origins, focusTarget);
+    return;
+  }
   const cards = [...grid.children].map((card) => ({
     slug: card.dataset.project,
     width: card.offsetWidth,
@@ -296,11 +308,11 @@ document.addEventListener('portfolio:layout', (event) => {
   if (!cards.length) return;
   const arrange = event.detail === 'circle' ? circleCardPositions : spreadCardPositions;
   for (const [slug, position] of arrange(cards, availableArea())) {
-    destinations.set(slug, position);
+    if (event.detail === 'circle' || !saved.has(slug)) destinations.set(slug, position);
   }
   saveDestinations();
   applyPlacements(grid);
-  animateLayout(grid, origins, grid.closest('.dashboard'));
+  animateLayout(grid, origins, focusTarget);
 });
 
 function animateLayout(grid, origins, focusTarget) {
@@ -333,6 +345,7 @@ document.addEventListener('dragstart', (event) => {
 
 document.addEventListener('pointerdown', (event) => {
   if (!event.isPrimary || event.button !== 0 || drag) return;
+  if (event.pointerType === 'mouse') document.body.classList.add('is-left-button-held');
   suppressClick = false;
   const card = event.target.closest(cardSelector);
   if (!card || accordionMode || opening || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -341,6 +354,9 @@ document.addEventListener('pointerdown', (event) => {
 });
 
 document.addEventListener('pointermove', (event) => {
+  if (event.pointerType === 'mouse' && !(event.buttons & 1)) {
+    document.body.classList.remove('is-left-button-held');
+  }
   if (!drag || event.pointerId !== drag.pointerId) return;
   const { card, startX, startY } = drag;
   const gridBounds = card.parentElement.getBoundingClientRect();
@@ -372,14 +388,19 @@ document.addEventListener('pointermove', (event) => {
 });
 
 document.addEventListener('pointerup', (event) => {
+  if (event.pointerType === 'mouse') document.body.classList.remove('is-left-button-held');
   if (drag?.pointerId === event.pointerId) endDrag(true);
 });
 
 document.addEventListener('pointercancel', (event) => {
+  if (event.pointerType === 'mouse') document.body.classList.remove('is-left-button-held');
   if (drag?.pointerId === event.pointerId) endDrag();
 });
 
-window.addEventListener('blur', () => endDrag());
+window.addEventListener('blur', () => {
+  document.body.classList.remove('is-left-button-held');
+  endDrag();
+});
 window.addEventListener('resize', restoreLayout);
 
 document.addEventListener('click', (event) => {

@@ -35,8 +35,10 @@ updates its destination in browser storage. With reduced motion enabled,
 cards appear directly at their saved destinations.
 
 Right-click the project area or press Shift+F10 while it has focus to open
-the layout menu. **Spread cards** fits the cards on screen without overlap
-and saves their positions. **Stacked** shows a stack with one project open
+the layout menu. **Spread cards** restores saved positions and arranges any
+cards without a saved position. **Reset positions** gives every card a new
+position within its configured starting square and saves the result.
+**Stacked** shows a stack with one project open
 at a time. **Circle** arranges cards clockwise around the board, starting
 with featured projects at the upper left and retaining card sizes. Choose
 **Spread cards** or **Circle** to return to the board.
