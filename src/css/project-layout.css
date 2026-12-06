@@ -88,6 +88,8 @@
 .project-book-preview, .project-book-backdrop { transform-origin: top left; }
 .project-book-backdrop { position: absolute; inset: 0 auto auto 0; }
 .project-book-cover { transform-origin: left center; transform-style: preserve-3d; }
+.project-book-cover.opens-up { transform-origin: center top; }
+.project-book-cover.opens-down { transform-origin: center bottom; }
 .project-book .project-book-front, .project-book-back {
   position: absolute;
   top: 0;
@@ -103,3 +105,4 @@
   border-radius: .8125rem;
   background: linear-gradient(90deg, #1d273e, #131b2d 14%);
 }
+.project-book-cover:is(.opens-up, .opens-down) > .project-book-back { transform: rotateX(180deg); }

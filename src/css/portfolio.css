@@ -54,8 +54,8 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; letter-spacing: -.0
 .skip-link:focus { transform: none; }
 .header-nav { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(.85rem, 2.4vw, 2rem); color: var(--muted); font-size: .9375rem; font-weight: 650; }
 .header-nav > a:hover, .back-link:hover { color: var(--blue); }
-.language-switch { display: flex; margin-inline-start: .25rem; gap: .125rem; padding: .1875rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--panel); }
-.language-switch button { border: 0; padding: 0; color: inherit; background: transparent; cursor: pointer; display: grid; place-items: center; min-width: 2.125rem; min-height: 1.875rem; border-radius: .3125rem; font: 650 .875rem var(--display); }
+.language-switch { display: flex; margin-inline-start: .25rem; gap: .125rem; }
+.language-switch button { border: 0; padding: 0; color: inherit; background: transparent; cursor: pointer; display: grid; place-items: center; min-width: 1.75rem; min-height: 1.375rem; border-radius: .3125rem; font: 650 .8125rem var(--display); }
 .language-switch button:hover { color: var(--blue); }
 .language-switch [aria-pressed="true"] { background: var(--blue); color: var(--panel); }
 .language-switch [aria-pressed="true"]:hover { color: var(--panel); }

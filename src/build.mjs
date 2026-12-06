@@ -71,10 +71,10 @@ function header(language, base, path, project) {
 
   return `<header class="site-header">
     <div class="header-inner${path ? ' subpage-header' : ''}">
-${path ? `      ${projectsLink(language, base)}
-      <span class="header-title">${pageHeading}</span>` : avatar || copy ? `      <a class="header-identity" href="${contactHref}" aria-label="${identityLabel}">${avatar}${copy}</a>` : ''}
+${path ? `      ${projectsLink(language, base, isContact)}
+      <span class="header-title">${pageHeading}</span>` : avatar || copy ? `      <a class="header-identity" href="${contactHref}" data-contact-link aria-label="${identityLabel}">${avatar}${copy}</a>` : ''}
 ${filters ? `      ${filters}\n` : ''}      <nav class="header-nav" aria-label="${escape(words.navigation)}">
-${isContact ? '' : `        <a href="${contactHref}">${escape(words.contact)}</a>\n`}        <div class="language-switch" role="group" aria-label="${escape(words.language)}">${localizedLinks}</div>
+${isContact ? '' : `        <a href="${contactHref}"${path ? '' : ' data-contact-link'}>${escape(words.contact)}</a>\n`}        <div class="language-switch" role="group" aria-label="${escape(words.language)}">${localizedLinks}</div>
       </nav>
     </div>
   </header>`;
@@ -125,11 +125,13 @@ function homePage(language, base) {
       <button type="button" role="menuitem" data-project-layout="circle">${escape(words.circle)}</button>
       <button type="button" role="menuitem" data-project-layout="reset">${escape(words.resetPositions)}</button>
     </div>
+    ${pageTemplate('contact-page-content', pageCopy(language, '../', contactPath))}
   </main>`;
 }
 
-function projectsLink(language, base) {
-  return `<a class="back-link" href="${base}#projects"><span aria-hidden="true">←</span>${escape(languages[language].allProjects)}</a>`;
+function projectsLink(language, base, isContact) {
+  const href = isContact ? base : `${base}#projects`;
+  return `<a class="back-link" href="${href}"><span aria-hidden="true">←</span>${escape(languages[language].allProjects)}</a>`;
 }
 
 function contactPage(language, base) {
@@ -185,8 +187,11 @@ function pageCopy(language, base, path, project) {
 
 function projectBookTemplate(project, language) {
   const path = `projects/${project.slug}/`;
-  const page = pageCopy(language, '../../', path, project);
-  return `<template class="project-book-content" data-title="${escape(page.title)}" data-description="${escape(page.description)}">
+  return pageTemplate('project-book-content', pageCopy(language, '../../', path, project));
+}
+
+function pageTemplate(className, page) {
+  return `<template class="${className}" data-title="${escape(page.title)}" data-description="${escape(page.description)}">
     ${page.body}
     </template>`;
 }

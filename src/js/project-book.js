@@ -2,6 +2,7 @@ const projectBookHistoryReturn = performance.getEntriesByType('navigation')[0]?.
   ? history.state?.projectBookOrigin
   : null;
 const projectBookDashboardUrl = location.href;
+const contactRoute = 'contact/';
 const projectBookPages = new Map();
 let projectBookDashboard;
 let projectBookDashboardScroll;
@@ -41,6 +42,10 @@ function createProjectBook(card, detail, previousView) {
   const cover = document.createElement('div');
   cover.className = 'project-book-cover';
   cover.classList.toggle('is-accordion', card.parentElement.classList.contains('is-accordion'));
+  if (mobilePortfolio.matches) {
+    const aboveMidpoint = bounds.top + bounds.height / 2 < window.innerHeight / 2;
+    cover.classList.add(aboveMidpoint ? 'opens-down' : 'opens-up');
+  }
   const front = card.cloneNode(true);
   front.classList.remove('is-highlighted', 'is-placed', 'is-filter-match', 'is-filtered-out');
   front.classList.add('project-book-front');
@@ -74,9 +79,12 @@ async function animateProjectBook(book, cover, page, preview, previousView, reve
     fill: 'both',
     direction: reverse ? 'reverse' : 'normal',
   };
+  const vertical = cover.matches('.opens-up, .opens-down');
+  const axis = vertical ? 'X' : 'Y';
+  const angle = cover.classList.contains('opens-up') ? 180 : -180;
   const turn = cover.animate([
-    { transform: 'perspective(1100px) rotateY(0)' },
-    { transform: 'perspective(1100px) rotateY(-180deg)' },
+    { transform: `perspective(1100px) rotate${axis}(0)` },
+    { transform: `perspective(1100px) rotate${axis}(${angle}deg)` },
   ], { ...options, duration: 420 });
   if (reverse) turn.pause();
   else await turn.finished;
@@ -126,10 +134,11 @@ async function animateProjectBook(book, cover, page, preview, previousView, reve
 }
 
 function projectBookViewport() {
+  const headerBottom = document.querySelector('.site-header').getBoundingClientRect().bottom;
   return {
-    headerBottom: document.querySelector('.site-header').getBoundingClientRect().bottom,
+    headerBottom: Math.max(0, headerBottom),
     width: document.documentElement.clientWidth,
-    scroll: window.scrollY,
+    scroll: window.scrollY + Math.min(0, headerBottom),
   };
 }
 
@@ -138,8 +147,10 @@ function getProjectBookPage(slug, href) {
 
   const page = Object.fromEntries(Object.entries(translations).map(([locale, translation]) => {
     const dashboard = translation.nodes.find((node) => node.matches('.dashboard'));
-    const card = [...dashboard.querySelectorAll('.project-card')].find((item) => item.dataset.project === slug);
-    const template = card.querySelector('.project-book-content');
+    const template = slug === contactRoute
+      ? dashboard.querySelector('.contact-page-content')
+      : [...dashboard.querySelectorAll('.project-card')].find((item) => item.dataset.project === slug)
+        .querySelector('.project-book-content');
     const nodes = [...template.content.cloneNode(true).children];
     for (const node of nodes) {
       for (const element of [node, ...node.querySelectorAll('[href], [src], source[srcset]')]) {
@@ -166,12 +177,13 @@ async function openProjectBook(card, page, href) {
     page: window.scrollY,
     board: document.querySelector('.dashboard').scrollTop,
   };
-  projectBookDetail = card.dataset.project;
+  projectBookDetail = card?.dataset.project ?? contactRoute;
   const reveal = () => {
     if (href) history.pushState({ projectBookRoute: projectBookDetail }, '', href);
     showProjectBookDetail(page);
+    if (!card) detail.focus({ preventScroll: true });
   };
-  if (!canAnimateProjectBook()) {
+  if (!card?.offsetWidth || !canAnimateProjectBook()) {
     reveal();
     return;
   }
@@ -199,9 +211,13 @@ async function closeProjectBook() {
   showPortfolioPage(projectBookDashboard);
   window.scrollTo(0, projectBookDashboardScroll.page);
   document.querySelector('.dashboard').scrollTop = projectBookDashboardScroll.board;
+  if (slug === contactRoute) {
+    document.querySelector('.header-nav [data-contact-link]')?.focus({ preventScroll: true });
+    return;
+  }
   const card = [...document.querySelectorAll('.project-grid > .project-card')]
     .find((candidate) => candidate.dataset.project === slug);
-  if (!card || !canAnimateProjectBook()) return;
+  if (!card?.offsetWidth || !canAnimateProjectBook()) return;
 
   activeProjectBook = createProjectBook(card, detail, previousView);
   try {
@@ -218,15 +234,22 @@ document.addEventListener('click', async (event) => {
 
   if (event.target.closest('.subpage-header .back-link') && history.state?.projectBookRoute) {
     event.preventDefault();
-    if (!projectBookBusy) history.back();
+    if (!projectBookBusy) {
+      if (projectBookDetail === contactRoute) projectBookDashboardScroll = { page: 0, board: 0 };
+      history.back();
+    }
     return;
   }
 
-  const link = event.target.closest('.project-grid .project-detail-link');
-  if (!link || mobilePortfolio.matches) return;
-  const card = link.closest('.project-card');
+  const projectLink = event.target.closest('.project-grid .project-detail-link');
+  const contactLink = document.querySelector('.dashboard')
+    ? event.target.closest('[data-contact-link]')
+    : null;
+  const link = projectLink ?? contactLink;
+  if (!link) return;
+  const card = projectLink?.closest('.project-card');
   const selection = window.getSelection();
-  if (selection && !selection.isCollapsed && selection.containsNode(card, true)) {
+  if (card && selection && !selection.isCollapsed && selection.containsNode(card, true)) {
     event.preventDefault();
     return;
   }
@@ -238,7 +261,7 @@ document.addEventListener('click', async (event) => {
     projectBookDashboard = translations;
     history.scrollRestoration = 'manual';
     const href = link.href;
-    const page = getProjectBookPage(card.dataset.project, href);
+    const page = getProjectBookPage(card?.dataset.project ?? contactRoute, href);
     history.replaceState({
       ...history.state,
       projectBookOrigin: captureProjectBookLayout(),
@@ -265,7 +288,7 @@ async function syncProjectBookHistory() {
       const card = [...document.querySelectorAll('.project-grid > .project-card')]
         .find((candidate) => candidate.dataset.project === slug);
       const page = projectBookPages.get(slug);
-      if (card && page) await openProjectBook(card, page);
+      if (page && (card || slug === contactRoute)) await openProjectBook(card, page);
       else if (page) {
         projectBookDetail = slug;
         showProjectBookDetail(page);

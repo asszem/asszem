@@ -22,10 +22,10 @@
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="header-identity" href="./contact/" aria-label="Contact · András Oláh"><img class="header-avatar" src="./src/assets/andras-avatar-small.webp" width="36" height="36" alt=""><div class="header-copy"><span class="header-title">András Oláh</span><p class="header-subtitle">Web projects, games, and experiments</p></div></a>
+      <a class="header-identity" href="./contact/" data-contact-link aria-label="Contact · András Oláh"><img class="header-avatar" src="./src/assets/andras-avatar-small.webp" width="36" height="36" alt=""><div class="header-copy"><span class="header-title">András Oláh</span><p class="header-subtitle">Web projects, games, and experiments</p></div></a>
       <div class="header-filters"><div class="header-filter-row" role="group" aria-label="Category"><button type="button" data-project-filter="category" value="Productivity" aria-pressed="false">Productivity</button><button type="button" data-project-filter="category" value="Game" aria-pressed="false">Game</button><button type="button" data-project-filter="category" value="Learning" aria-pressed="false">Learning</button></div><div class="header-filter-row" role="group" aria-label="Status"><button type="button" data-project-filter="status" value="Complete" aria-pressed="false">Complete</button><button type="button" data-project-filter="status" value="In development, but playable" aria-pressed="false">In development, but playable</button><button type="button" data-project-filter="status" value="Abandoned, but playable" aria-pressed="false">Abandoned, but playable</button><button type="button" data-project-filter="status" value="Abandoned" aria-pressed="false">Abandoned</button></div></div>
       <nav class="header-nav" aria-label="Main navigation">
-        <a href="./contact/">Contact</a>
+        <a href="./contact/" data-contact-link>Contact</a>
         <div class="language-switch" role="group" aria-label="Site language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="hu" lang="hu" aria-label="Magyar" aria-pressed="false">HU</button></div>
       </nav>
     </div>
@@ -349,15 +349,45 @@
       <button type="button" role="menuitem" data-project-layout="circle">Circle</button>
       <button type="button" role="menuitem" data-project-layout="reset">Reset positions</button>
     </div>
+    <template class="contact-page-content" data-title="András Oláh · Contact" data-description="András Oláh’s portfolio of web projects, games, and experiments.">
+    <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner subpage-header">
+      <a class="back-link" href="../"><span aria-hidden="true">←</span>All projects</a>
+      <span class="header-title">Contact</span>
+      <nav class="header-nav" aria-label="Main navigation">
+        <div class="language-switch" role="group" aria-label="Site language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="hu" lang="hu" aria-label="Magyar" aria-pressed="false">HU</button></div>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="container contact-page" tabindex="-1">
+    <section class="profile-panel" aria-labelledby="intro-heading">
+      <img class="profile-avatar" src="../src/assets/andras-avatar-small.webp" width="144" height="144" alt="András Oláh">
+      <div class="profile-copy">
+        <h1 id="intro-heading">András Oláh</h1>
+        <p class="profile-role">Vibe Coding for Fun</p>
+        <p class="profile-intro">Software developer, former psychologist, polyamorous, casual gamer, liberal geek.</p>
+        <a class="profile-email" id="contact" href="mailto:asszem78@gmail.com">asszem78@gmail.com</a>
+      </div>
+      <ul class="social-links">
+        <li><a href="https://bsky.app/profile/asszem.bsky.social" aria-label="Bluesky" title="Bluesky"><img src="../src/assets/bluesky.svg" width="17" height="17" alt=""></a></li>
+        <li><a href="https://www.threads.com/@asszem" aria-label="Threads" title="Threads"><img src="../src/assets/threads.svg" width="17" height="17" alt=""></a></li>
+        <li><a href="https://www.facebook.com/olahandras78/" aria-label="Facebook" title="Facebook"><img src="../src/assets/facebook.svg" width="17" height="17" alt=""></a></li>
+        <li><a href="https://www.linkedin.com/in/olahandras78/" aria-label="LinkedIn" title="LinkedIn"><img src="../src/assets/linkedin.svg" width="17" height="17" alt=""></a></li>
+        <li><a href="https://github.com/asszem" aria-label="GitHub" title="GitHub"><img src="../src/assets/github.svg" width="17" height="17" alt=""></a></li>
+      </ul>
+    </section>
+  </main>
+    </template>
   </main>
   <template id="hungarian-page" data-title="Oláh András · Portfólió" data-description="Oláh András webes projektjei, játékai és kísérletei.">
     <a class="skip-link" href="#content">Ugrás a tartalomra</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="header-identity" href="./contact/" aria-label="Kapcsolat · Oláh András"><img class="header-avatar" src="./src/assets/andras-avatar-small.webp" width="36" height="36" alt=""><div class="header-copy"><span class="header-title">Asszem</span><p class="header-subtitle">Webes projektek, játékok és alkalmazások</p></div></a>
+      <a class="header-identity" href="./contact/" data-contact-link aria-label="Kapcsolat · Oláh András"><img class="header-avatar" src="./src/assets/andras-avatar-small.webp" width="36" height="36" alt=""><div class="header-copy"><span class="header-title">Asszem</span><p class="header-subtitle">Webes projektek, játékok és alkalmazások</p></div></a>
       <div class="header-filters"><div class="header-filter-row" role="group" aria-label="Kategória"><button type="button" data-project-filter="category" value="Produktivitás" aria-pressed="false">Produktivitás</button><button type="button" data-project-filter="category" value="Játék" aria-pressed="false">Játék</button><button type="button" data-project-filter="category" value="Tanulás" aria-pressed="false">Tanulás</button></div><div class="header-filter-row" role="group" aria-label="Státusz"><button type="button" data-project-filter="status" value="Kész" aria-pressed="false">Kész</button><button type="button" data-project-filter="status" value="Fejlesztés alatt, de játszható" aria-pressed="false">Fejlesztés alatt, de játszható</button><button type="button" data-project-filter="status" value="Félbehagyva, de nyomkodható" aria-pressed="false">Félbehagyva, de nyomkodható</button><button type="button" data-project-filter="status" value="Félbehagyva" aria-pressed="false">Félbehagyva</button></div></div>
       <nav class="header-nav" aria-label="Főmenü">
-        <a href="./contact/">Kapcsolat</a>
+        <a href="./contact/" data-contact-link>Kapcsolat</a>
         <div class="language-switch" role="group" aria-label="Az oldal nyelve"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" data-language="hu" lang="hu" aria-label="Magyar" aria-pressed="true">HU</button></div>
       </nav>
     </div>
@@ -681,6 +711,36 @@
       <button type="button" role="menuitem" data-project-layout="circle">Kör</button>
       <button type="button" role="menuitem" data-project-layout="reset">Pozíciók visszaállítása</button>
     </div>
+    <template class="contact-page-content" data-title="Oláh András · Kapcsolat" data-description="Oláh András webes projektjei, játékai és kísérletei.">
+    <a class="skip-link" href="#content">Ugrás a tartalomra</a>
+  <header class="site-header">
+    <div class="header-inner subpage-header">
+      <a class="back-link" href="../"><span aria-hidden="true">←</span>Összes projekt</a>
+      <span class="header-title">Kapcsolat</span>
+      <nav class="header-nav" aria-label="Főmenü">
+        <div class="language-switch" role="group" aria-label="Az oldal nyelve"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" data-language="hu" lang="hu" aria-label="Magyar" aria-pressed="true">HU</button></div>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="container contact-page" tabindex="-1">
+    <section class="profile-panel" aria-labelledby="intro-heading">
+      <img class="profile-avatar" src="../src/assets/andras-avatar-small.webp" width="144" height="144" alt="Oláh András">
+      <div class="profile-copy">
+        <h1 id="intro-heading">Oláh András</h1>
+        <p class="profile-role">Vibe Coding for Fun</p>
+        <p class="profile-intro">Szoftverfejlesztő, ex-pszichológus, poliamor, gamer, liberális kocka.</p>
+        <a class="profile-email" id="contact" href="mailto:asszem78@gmail.com">asszem78@gmail.com</a>
+      </div>
+      <ul class="social-links">
+        <li><a href="https://bsky.app/profile/asszem.bsky.social" aria-label="Bluesky" title="Bluesky"><img src="../src/assets/bluesky.svg" width="17" height="17" alt=""></a></li>
+        <li><a href="https://www.threads.com/@asszem" aria-label="Threads" title="Threads"><img src="../src/assets/threads.svg" width="17" height="17" alt=""></a></li>
+        <li><a href="https://www.facebook.com/olahandras78/" aria-label="Facebook" title="Facebook"><img src="../src/assets/facebook.svg" width="17" height="17" alt=""></a></li>
+        <li><a href="https://www.linkedin.com/in/olahandras78/" aria-label="LinkedIn" title="LinkedIn"><img src="../src/assets/linkedin.svg" width="17" height="17" alt=""></a></li>
+        <li><a href="https://github.com/asszem" aria-label="GitHub" title="GitHub"><img src="../src/assets/github.svg" width="17" height="17" alt=""></a></li>
+      </ul>
+    </section>
+  </main>
+    </template>
   </main>
   </template>
 </body>
