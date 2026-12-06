@@ -11,6 +11,10 @@
   },
   "meta": "András Oláh’s portfolio of web projects, games, and experiments.",
   "ui": {
+    "labels": {
+      "category": "Category",
+      "status": "Status"
+    },
     "featured": "Featured",
     "portfolio": "Portfolio",
     "projects": "Projects",
@@ -26,6 +30,8 @@
     "ma-megcsinalom": {
       "name": "Ma megcsinálom",
       "card": {
+        "category": null,
+        "status": null,
         "summary": null
       },
       "page": {
@@ -35,6 +41,8 @@
     "hexcell": {
       "name": "Hexcell",
       "card": {
+        "category": null,
+        "status": null,
         "summary": null
       },
       "page": {
@@ -44,6 +52,8 @@
     "bobblitz": {
       "name": "Böbblitz",
       "card": {
+        "category": null,
+        "status": null,
         "summary": null
       },
       "page": {
@@ -53,6 +63,8 @@
     "matrix-multiplication": {
       "name": "Matrix multiplication",
       "card": {
+        "category": null,
+        "status": null,
         "summary": null
       },
       "page": {
@@ -62,6 +74,8 @@
     "hexrex": {
       "name": "Hexrex",
       "card": {
+        "category": null,
+        "status": null,
         "summary": null
       },
       "page": {
@@ -71,6 +85,8 @@
     "vectorion": {
       "name": "Vectorion",
       "card": {
+        "category": null,
+        "status": null,
         "summary": null
       },
       "page": {
@@ -80,6 +96,8 @@
     "games-sandbox": {
       "name": "Games sandbox",
       "card": {
+        "category": null,
+        "status": null,
         "summary": null
       },
       "page": {

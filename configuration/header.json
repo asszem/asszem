@@ -2,5 +2,7 @@
   "showAvatar": true,
   "showTitle": true,
   "showSubtitle": true,
-  "showQuote": true
+  "showQuote": true,
+  "showCategoryFilter":true,
+  "showStatusFilter":true
 }

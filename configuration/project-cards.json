@@ -2,6 +2,8 @@
   {
     "slug": "ma-megcsinalom",
     "url": "https://mamegcsinalom.hu/",
+    "categoryDisplay": "on",
+    "statusDisplay": "on",
     "displayUrl": true,
     "screenshots": [],
     "artworkPosition": "left",
@@ -11,6 +13,8 @@
   {
     "slug": "hexcell",
     "url": "https://hexcell.hu/",
+    "categoryDisplay": "on",
+    "statusDisplay": "on",
     "displayUrl": true,
     "screenshots": [
       "src/assets/projects/hexcell/screenshots/HexCell-Full-Game-Screen.png"
@@ -22,6 +26,8 @@
   {
     "slug": "bobblitz",
     "url": "https://asszem.github.io/bobblitz/",
+    "categoryDisplay": "on",
+    "statusDisplay": "on",
     "displayUrl": true,
     "screenshots": [
       "src/assets/projects/bobblitz/screenshots/Game-Screen.png"
@@ -33,6 +39,8 @@
   {
     "slug": "matrix-multiplication",
     "url": "https://asszem.github.io/matrix-multiplication/",
+    "categoryDisplay": "on",
+    "statusDisplay": "on",
     "displayUrl": true,
     "screenshots": [],
     "artworkPosition": "bottom",
@@ -42,6 +50,8 @@
   {
     "slug": "hexrex",
     "url": "https://asszem.github.io/hexrex/",
+    "categoryDisplay": "on",
+    "statusDisplay": "on",
     "displayUrl": true,
     "screenshots": [],
     "artworkPosition": "right",
@@ -51,6 +61,8 @@
   {
     "slug": "vectorion",
     "url": "https://asszem.github.io/vectorion/",
+    "categoryDisplay": "on",
+    "statusDisplay": "on",
     "displayUrl": true,
     "screenshots": [],
     "artworkPosition": "top",
@@ -60,6 +72,8 @@
   {
     "slug": "games-sandbox",
     "url": "https://asszem.github.io/game-sandbox/",
+    "categoryDisplay": "on",
+    "statusDisplay": "on",
     "displayUrl": false,
     "screenshots": [],
     "artworkPosition": "right",

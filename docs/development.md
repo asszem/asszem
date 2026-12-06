@@ -26,6 +26,13 @@ half the standard grid span, `medium` for the standard span, `big` for
 one and a half times that span, or `auto` to fit the content within a
 standard grid slot.
 
+Set `card.category` and `card.status` in the language files to show those
+values on the homepage card. Both default to `null`, which hides the field
+in that language. The catalog switches `categoryDisplay` and `statusDisplay`
+default to `on`. Set either to `off` to hide the field in both languages.
+Edit `ui.labels.category` and `ui.labels.status` for the text shown before
+each value.
+
 Use `\n` inside a JSON string to start a new paragraph in an introduction or
 summary, for example `"intro": "First line.\nSecond line."`. Project descriptions
 can use an array of strings, with each item rendered as a separate paragraph.

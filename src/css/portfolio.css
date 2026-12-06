@@ -161,7 +161,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; letter-spacing: -.0
 .social-links { gap: .35rem; margin: 0; }
 .social-links a { justify-content: center; width: 2rem; min-height: 2rem; padding: 0; }
 .social-links a img { object-fit: contain; }
-.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
+.project-grid { display: grid; isolation: isolate; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
 .project-card {
   --card-inset: 1rem;
   --card-padding-block: .75rem;
@@ -183,6 +183,8 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; letter-spacing: -.0
 .project-card .project-art img { object-fit: contain; }
 .card-content { flex: 0 0 auto; justify-content: center; padding: var(--card-padding-block) var(--card-inset); }
 .card-content h3 { font-size: clamp(1.2rem, 1.8vw, 1.5rem); }
+.card-metadata { display: flex; flex-wrap: wrap; gap: .125rem .5rem; margin-top: .25rem; color: var(--muted); font-size: .75rem; overflow-wrap: anywhere; }
+.card-metadata span { min-width: 0; }
 .card-summary {
   max-block-size: 5.2em;
   margin: .25rem 0 .45rem;
@@ -379,4 +381,19 @@ body { isolation: isolate; display: flex; min-height: 100dvh; flex-direction: co
   transform-origin: left center;
   background: #131b2d;
   box-shadow: 4px 3px 12px #0008;
+}
+
+.project-card { touch-action: pan-y pinch-zoom; z-index: var(--placement-layer, 0); }
+.project-card.is-placed { background: #131b2d; }
+.project-card.is-dragging {
+  z-index: 100;
+  pointer-events: none;
+  background: #131b2d;
+  box-shadow: 0 .65rem 1.65rem #0008;
+  user-select: none;
+}
+.project-grid:has(> .is-dragging) > .project-card:not(.is-dragging):hover:not(:focus-within) {
+  border-color: var(--line);
+  background: #131b2def;
+  box-shadow: none;
 }

@@ -25,6 +25,7 @@ function applyLanguage(language) {
   document.documentElement.lang = language;
   document.title = translation.title;
   description.content = translation.description;
+  document.dispatchEvent(new Event('portfolio:languagechange'));
 }
 
 function restoreLanguage() {

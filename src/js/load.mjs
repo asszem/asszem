@@ -67,6 +67,9 @@ export const languages = Object.fromEntries(Object.entries(locales).map(([locale
   validateText(copy.profile?.role, `${file} → profile.role`);
   validateText(copy.meta, `${file} → meta`);
   for (const label of labels) validateText(copy.ui?.[label], `${file} → ui.${label}`);
+  for (const label of ['category', 'status']) {
+    validateText(copy.ui.labels?.[label], `${file} → ui.labels.${label}`);
+  }
   const header = Object.fromEntries(Object.entries(headerFields).map(([field, setting]) => {
     const value = copy.header?.[field];
     if (value !== null) validateText(value, `${file} → header.${field}`);
@@ -116,6 +119,9 @@ export const projects = await Promise.all(catalog.map(async (project, index) => 
   slugs.add(slug);
   validateUrl(project.url, `${path}.url`);
   requireValue(typeof project.displayUrl === 'boolean', `${path}.displayUrl`, 'true or false');
+  const { categoryDisplay = 'on', statusDisplay = 'on' } = project;
+  requireValue(['on', 'off'].includes(categoryDisplay), `${path}.categoryDisplay`, 'on or off');
+  requireValue(['on', 'off'].includes(statusDisplay), `${path}.statusDisplay`, 'on or off');
   requireValue(
     ['top', 'bottom', 'left', 'right', 'none'].includes(project.artworkPosition),
     `${path}.artworkPosition`, 'top, bottom, left, right, or none',
@@ -139,8 +145,12 @@ export const projects = await Promise.all(catalog.map(async (project, index) => 
 
   return {
     ...project,
+    categoryDisplay,
+    statusDisplay,
     artworkImage,
     name: { en: english.name, hu: hungarian.name },
+    category: localizedCopy(`projects.${slug}.card.category`, { en: english.card?.category ?? null, hu: hungarian.card?.category ?? null }, null, validateText),
+    status: localizedCopy(`projects.${slug}.card.status`, { en: english.card?.status ?? null, hu: hungarian.card?.status ?? null }, null, validateText),
     summary: localizedCopy(`projects.${slug}.card.summary`, { en: english.card?.summary, hu: hungarian.card?.summary }, placeholders.summary, validateText),
     description: localizedCopy(`projects.${slug}.page.description`, { en: english.page?.description, hu: hungarian.page?.description }, placeholders.description, validateParagraphs),
   };

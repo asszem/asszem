@@ -65,13 +65,20 @@ function projectCard(project, language, base) {
   const featured = project.featured ? ' project-card-featured' : '';
   const badge = project.featured ? `      <span class="featured-badge">${escape(languages[language].featured)}</span>\n` : '';
   const artwork = project.artworkPosition === 'none' ? '' : `      ${projectArt(project, base)}\n`;
+  const metadata = ['category', 'status']
+    .filter((field) => project[`${field}Display`] === 'on' && project[field][language] !== null)
+    .map((field) => {
+      const label = languages[language].labels[field];
+      return `<span><strong>${escape(label)}:</strong> ${escape(project[field][language])}</span>`;
+    }).join('');
+  const labels = metadata ? `        <div class="card-metadata">${metadata}</div>\n` : '';
   const url = project.displayUrl ? `
     <a class="project-url" href="${escape(project.url)}" target="_blank" rel="noopener">${escape(project.url.replace(/^https:\/\//i, ''))}</a>` : '';
-  return `<article class="project-card${featured} card-size-${project.cardSize} artwork-${project.artworkPosition}">
+  return `<article class="project-card${featured} card-size-${project.cardSize} artwork-${project.artworkPosition}" data-project="${project.slug}">
     <div class="card-main">
 ${artwork}      <div class="card-content">
-${badge}        <h3><a class="project-detail-link" href="projects/${project.slug}/">${name}</a></h3>
-        <div class="card-summary">${paragraph(project.summary, language)}</div>
+${badge}        <h3><a class="project-detail-link" href="projects/${project.slug}/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">${name}</a></h3>
+${labels}        <div class="card-summary">${paragraph(project.summary, language)}</div>
       </div>
     </div>${url}
   </article>`;
