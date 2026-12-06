@@ -90,10 +90,10 @@ function projectCard(project, language, base) {
   const labels = metadata ? `        <div class="card-metadata">${metadata}</div>\n` : '';
   const url = project.displayUrl ? `
     <a class="project-url" href="${escape(project.url)}" target="_blank" rel="noopener">${escape(project.url.replace(/^https:\/\//i, ''))}</a>` : '';
-  return `<article class="project-card${featured} card-size-${project.cardSize} artwork-${project.artworkPosition}" data-project="${project.slug}"${filterAttributes}>
+  return `<article class="project-card${featured} card-size-${project.cardSize} artwork-${project.artworkPosition}" data-project="${project.slug}" data-initial-position="${project.initialPosition}"${filterAttributes}>
     <div class="card-main">
 ${artwork}      <div class="card-content">
-${badge}        <h3><a class="project-detail-link" href="projects/${project.slug}/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">${name}</a></h3>
+${badge}        <h3><a class="project-detail-link" href="projects/${project.slug}/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight">${name}</a></h3>
 ${labels}        <div class="card-summary">${paragraph(project.summary, language)}</div>
       </div>
     </div>${url}

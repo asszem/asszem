@@ -97,6 +97,7 @@ async function validateImage(image, field, directory) {
 }
 
 const slugs = new Set();
+const initialPositions = new Set();
 const artworkExtension = /\.(?:png|jpe?g|webp|avif|svg|gif)$/i;
 
 async function findArtwork(directory) {
@@ -118,6 +119,12 @@ export const projects = await Promise.all(catalog.map(async (project, index) => 
   requireValue(typeof slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug), `${path}.slug`, 'a lowercase hyphen-separated slug');
   requireValue(!slugs.has(slug), `${path}.slug`, `a unique slug (duplicate: ${slug})`);
   slugs.add(slug);
+  requireValue(
+    Number.isInteger(project.initialPosition) && project.initialPosition >= 1 && project.initialPosition <= 9,
+    `${path}.initialPosition`, 'an integer from 1 to 9',
+  );
+  requireValue(!initialPositions.has(project.initialPosition), `${path}.initialPosition`, 'a unique starting square');
+  initialPositions.add(project.initialPosition);
   validateUrl(project.url, `${path}.url`);
   requireValue(typeof project.displayUrl === 'boolean', `${path}.displayUrl`, 'true or false');
   const { categoryDisplay = 'on', statusDisplay = 'on' } = project;

@@ -50,6 +50,7 @@ document.addEventListener('click', async (event) => {
   const cover = card.cloneNode(true);
   cover.classList.remove('is-highlighted', 'is-placed');
   cover.style.removeProperty('translate');
+  cover.style.removeProperty('scale');
   cover.style.removeProperty('--placement-layer');
   cover.classList.add('project-book-cover');
   book.append(page, cover);
@@ -68,56 +69,115 @@ document.addEventListener('click', async (event) => {
 });
 
 const cardSelector = '.project-grid > .project-card';
-const orderKey = 'portfolio-project-order';
-const placementKey = 'portfolio-project-positions';
 const placements = new Map();
+const startingOffsets = new Map();
+const introOffsets = new Map();
+const positionGridSize = 3;
+const introSquare = 5;
+let introPending = !reducedMotion.matches && typeof Element.prototype.animate === 'function';
+let introGrid;
+let introAnimations = [];
 let drag;
 let suppressClick = false;
 
-try {
-  const saved = JSON.parse(localStorage.getItem(placementKey));
-  if (Array.isArray(saved)) {
-    for (const [slug, position] of saved) {
-      if (typeof slug === 'string' && Number.isFinite(position?.x) && Number.isFinite(position?.y)) {
-        placements.set(slug, position);
-      }
+function availableArea() {
+  const top = document.querySelector('.site-header').getBoundingClientRect().bottom;
+  return {
+    top,
+    width: document.documentElement.clientWidth,
+    height: Math.max(1, document.documentElement.clientHeight - top),
+  };
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(value, max));
+}
+
+function positionInSquare(card, bounds, area, position, offsets) {
+  const square = position - 1;
+  const column = square % positionGridSize;
+  const row = Math.floor(square / positionGridSize);
+  const cellWidth = area.width / positionGridSize;
+  const cellHeight = area.height / positionGridSize;
+  // Leave room to vary the center even when a card nearly fills an outside cell.
+  const maxWidth = (column === 1 ? area.width : 2 * cellWidth) - area.width * .01;
+  const maxHeight = (row === 1 ? area.height : 2 * cellHeight) - area.height * .01;
+  const scale = Math.min(1, maxWidth / bounds.width, maxHeight / bounds.height);
+  const halfWidth = bounds.width * scale / 2;
+  const halfHeight = bounds.height * scale / 2;
+  const minX = Math.max(halfWidth, column * cellWidth);
+  const maxX = Math.min(area.width - halfWidth, (column + 1) * cellWidth);
+  const minY = Math.max(halfHeight, row * cellHeight);
+  const maxY = Math.min(area.height - halfHeight, (row + 1) * cellHeight);
+  const slug = card.dataset.project;
+  if (!offsets.has(slug)) offsets.set(slug, [Math.random(), Math.random()]);
+  const [offsetX, offsetY] = offsets.get(slug);
+  return {
+    x: minX + (maxX - minX) * offsetX - halfWidth,
+    y: minY + (maxY - minY) * offsetY - halfHeight,
+    scale,
+  };
+}
+
+function placementStyles(position, bounds, area) {
+  const { x, y, scale } = position;
+  const left = clamp(x, 0, area.width - bounds.width * scale);
+  const top = area.top + clamp(y, 0, area.height - bounds.height * scale);
+  return { scale: String(scale), translate: `${left - bounds.left}px ${top - bounds.top}px` };
+}
+
+function stopIntro() {
+  for (const animation of introAnimations) animation.cancel();
+  introAnimations = [];
+  if (introGrid) introGrid.inert = false;
+  introGrid = null;
+}
+
+function applyPlacements(grid, introPhase) {
+  grid.classList.add('is-positioned');
+  const area = availableArea();
+  const cards = [...grid.children];
+  grid.style.setProperty('--card-layer-count', cards.length + 1);
+  for (const card of cards) {
+    card.classList.remove('is-placed');
+    for (const property of ['translate', 'scale', '--placement-layer']) card.style.removeProperty(property);
+  }
+
+  const layers = new Map([...placements.keys()].map((slug, index) => [slug, index + 1]));
+  const startTime = document.timeline.currentTime;
+  const animations = [];
+  if (introPhase) {
+    introGrid = grid;
+    grid.inert = true;
+  }
+  for (const card of cards) {
+    const bounds = card.getBoundingClientRect();
+    const placement = placements.get(card.dataset.project);
+    const start = positionInSquare(card, bounds, area, Number(card.dataset.initialPosition), startingOffsets);
+    const scale = placement ? Math.min(placement.scale, area.width / bounds.width, area.height / bounds.height) : start.scale;
+    const { x, y } = placement ?? start;
+    const destination = placementStyles({ x, y, scale }, bounds, area);
+    const origin = introPhase && placementStyles(positionInSquare(card, bounds, area, introSquare, introOffsets), bounds, area);
+    Object.assign(card.style, introPhase === 'stage' ? origin : destination);
+    if (introPhase === 'animate') {
+      const animation = card.animate([origin, destination], {
+        duration: 720,
+        easing: 'cubic-bezier(.25,.65,.25,1)',
+        fill: 'both',
+      });
+      if (startTime !== null) animation.startTime = startTime;
+      animations.push(animation);
+    }
+    if (placement) {
+      card.style.setProperty('--placement-layer', layers.get(card.dataset.project));
+      card.classList.add('is-placed');
     }
   }
-} catch {
-  // Start with the grid layout if browser storage is unavailable or invalid.
-}
-
-function savePlacements() {
-  try {
-    localStorage.setItem(placementKey, JSON.stringify([...placements]));
-  } catch {
-    // Keep placements for this visit when browser storage is unavailable.
-  }
-}
-
-function clampHorizontal(left, width) {
-  return Math.max(0, Math.min(left, document.documentElement.clientWidth - width));
-}
-
-function applyPlacements(grid) {
-  const gridBounds = grid.getBoundingClientRect();
-  const cards = new Map([...grid.children].map((card) => [card.dataset.project, card]));
-  grid.style.setProperty('--card-layer-count', cards.size + 1);
-  for (const card of cards.values()) {
-    card.classList.remove('is-placed');
-    card.style.removeProperty('translate');
-    card.style.removeProperty('--placement-layer');
-  }
-
-  let layer = 0;
-  for (const [slug, { x, y }] of placements) {
-    const card = cards.get(slug);
-    if (!card) continue;
-    const bounds = card.getBoundingClientRect();
-    const left = clampHorizontal(gridBounds.left + x, bounds.width);
-    card.style.translate = `${left - bounds.left}px ${gridBounds.top + y - bounds.top}px`;
-    card.style.setProperty('--placement-layer', ++layer);
-    card.classList.add('is-placed');
+  if (introPhase === 'animate') {
+    introAnimations = animations;
+    Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
+      if (introAnimations === animations) stopIntro();
+    });
   }
 }
 
@@ -136,34 +196,16 @@ function endDrag(commit = false) {
   }
 
   const bounds = card.getBoundingClientRect();
-  const gridBounds = grid.getBoundingClientRect();
-  placements.delete(card.dataset.project);
-  placements.set(card.dataset.project, { x: bounds.left - gridBounds.left, y: bounds.top - gridBounds.top });
+  const slug = card.dataset.project;
+  placements.delete(slug);
+  placements.set(slug, { x: bounds.left, y: bounds.top - availableArea().top, scale: Number(card.style.scale) });
   applyPlacements(grid);
-  savePlacements();
 }
 
-function saveOrder(grid) {
-  try {
-    localStorage.setItem(orderKey, JSON.stringify([...grid.children].map((card) => card.dataset.project)));
-  } catch {
-    // Reordering still works when browser storage is unavailable.
-  }
-}
-
-function restoreOrder() {
+function restoreLayout() {
   endDrag();
-  const grid = document.querySelector('.project-grid');
-  try {
-    const order = JSON.parse(localStorage.getItem(orderKey));
-    if (Array.isArray(order)) {
-      const cards = new Map([...grid.children].map((card) => [card.dataset.project, card]));
-      grid.prepend(...order.map((slug) => cards.get(slug)).filter(Boolean));
-    }
-  } catch {
-    // Keep the catalog order if browser storage is unavailable or invalid.
-  }
-  applyPlacements(grid);
+  stopIntro();
+  applyPlacements(document.querySelector('.project-grid'), introPending ? 'stage' : undefined);
 }
 
 document.addEventListener('dragstart', (event) => {
@@ -204,9 +246,9 @@ document.addEventListener('pointermove', (event) => {
   }
 
   event.preventDefault();
-  const left = clampHorizontal(event.clientX - drag.offsetX, drag.width);
-  const maxTop = Math.max(0, document.documentElement.clientHeight - drag.height);
-  const top = Math.max(0, Math.min(event.clientY - drag.offsetY, maxTop));
+  const area = availableArea();
+  const left = clamp(event.clientX - drag.offsetX, 0, area.width - drag.width);
+  const top = area.top + clamp(event.clientY - drag.offsetY - area.top, 0, area.height - drag.height);
   card.style.translate = `${left - gridBounds.left - drag.originX}px ${top - gridBounds.top - drag.originY}px`;
 });
 
@@ -219,10 +261,7 @@ document.addEventListener('pointercancel', (event) => {
 });
 
 window.addEventListener('blur', () => endDrag());
-window.addEventListener('resize', () => {
-  endDrag();
-  applyPlacements(document.querySelector('.project-grid'));
-});
+window.addEventListener('resize', restoreLayout);
 
 document.addEventListener('click', (event) => {
   if (!suppressClick || !event.detail) return;
@@ -231,8 +270,10 @@ document.addEventListener('click', (event) => {
   event.stopImmediatePropagation();
 }, { capture: true });
 
-document.addEventListener('portfolio:languagechange', restoreOrder);
-window.addEventListener('pageshow', restoreOrder);
+document.addEventListener('portfolio:languagechange', restoreLayout);
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) restoreLayout();
+});
 
 document.addEventListener('keydown', (event) => {
   if (drag) {
@@ -242,23 +283,31 @@ document.addEventListener('keydown', (event) => {
 
   const link = event.target.closest('.project-detail-link');
   if (!link || !event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+  const directions = { ArrowUp: [0, -16], ArrowDown: [0, 16], ArrowLeft: [-16, 0], ArrowRight: [16, 0] };
+  const direction = directions[event.key];
+  if (!direction) return;
   event.preventDefault();
 
   const card = link.closest(cardSelector);
-  const movingUp = event.key === 'ArrowUp';
-  const neighbor = movingUp ? card.previousElementSibling : card.nextElementSibling;
-  if (!neighbor) return;
-  if (movingUp) neighbor.before(card);
-  else neighbor.after(card);
-  placements.delete(card.dataset.project);
+  const bounds = card.getBoundingClientRect();
+  const area = availableArea();
+  const slug = card.dataset.project;
+  placements.delete(slug);
+  placements.set(slug, {
+    x: clamp(bounds.left + direction[0], 0, area.width - bounds.width),
+    y: clamp(bounds.top - area.top + direction[1], 0, area.height - bounds.height),
+    scale: Number(card.style.scale),
+  });
   applyPlacements(card.parentElement);
-  savePlacements();
-  saveOrder(card.parentElement);
   link.focus({ preventScroll: true });
 });
 
-restoreOrder();
-document.fonts.ready.then(() => {
-  if (!drag) applyPlacements(document.querySelector('.project-grid'));
+restoreLayout();
+document.addEventListener('DOMContentLoaded', async () => {
+  await document.fonts.ready;
+  const motion = introPending && !reducedMotion.matches;
+  introPending = false;
+  if (drag) return;
+  stopIntro();
+  applyPlacements(document.querySelector('.project-grid'), motion ? 'animate' : undefined);
 });

@@ -26,6 +26,13 @@ half the standard grid span, `medium` for the standard span, `big` for
 one and a half times that span, or `auto` to fit the content within a
 standard grid slot.
 
+Set a unique `initialPosition` from 1 to 9 for each project. The homepage
+divides the space below the header into three rows and three columns, numbered
+left to right and top to bottom. On each load, the cards start in square 5 and
+move together to random centers within their assigned squares. With reduced
+motion enabled, the cards appear directly in their assigned squares. Manual
+placements last until the page is reloaded.
+
 Set `card.category` and `card.status` in the language files to show those
 values on the homepage card. Both default to `null`, which hides the field
 in that language. The catalog switches `categoryDisplay` and `statusDisplay`

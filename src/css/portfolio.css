@@ -162,6 +162,9 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; letter-spacing: -.0
 .social-links a { justify-content: center; width: 2rem; min-height: 2rem; padding: 0; }
 .social-links a img { object-fit: contain; }
 .project-grid { display: grid; isolation: isolate; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
+body:has(.project-grid.is-positioned) { height: 100dvh; overflow: clip; }
+.dashboard:has(> .is-positioned) { min-height: 0; }
+.is-positioned > .project-card { transform-origin: top left; }
 .project-card {
   --card-inset: 1rem;
   --card-padding-block: .75rem;
@@ -298,6 +301,9 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; letter-spacing: -.0
 @media (max-width: 39rem) {
   .dashboard { width: calc(100% - 1.5rem); }
   .project-grid { grid-template-columns: 1fr; gap: .375rem; }
+  .is-positioned > .project-card { max-width: 46vw; }
+  .is-positioned > .card-size-small { max-width: 38vw; }
+  .is-positioned > .card-size-big { max-width: 48vw; }
   .card-main { min-height: 0; }
   .project-card { --card-inset: .75rem; --card-padding-block: .375rem; }
   .card-content { flex: 1; }
