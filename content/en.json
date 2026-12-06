@@ -12,7 +12,7 @@
   "meta": "András Oláh’s portfolio of web projects, games, and experiments.",
   "ui": {
     "spreadCards": "Spread cards",
-    "accordion": "Accordion",
+    "stacked": "Stacked",
     "circle": "Circle",
     "labels": {
       "category": "Category",

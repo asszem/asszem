@@ -36,9 +36,9 @@ cards appear directly at their saved destinations.
 
 Right-click the project area or press Shift+F10 while it has focus to open
 the layout menu. **Spread cards** fits the cards on screen without overlap
-and saves their positions. **Accordion** shows a stack with one project open
+and saves their positions. **Stacked** shows a stack with one project open
 at a time. **Circle** arranges cards clockwise around the board, starting
-with featured projects at the upper left and limiting overlap. Choose
+with featured projects at the upper left and retaining card sizes. Choose
 **Spread cards** or **Circle** to return to the board.
 
 Set `card.category` and `card.status` in the language files to show those

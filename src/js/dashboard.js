@@ -275,13 +275,14 @@ function restoreLayout() {
 
 document.addEventListener('portfolio:layout', (event) => {
   const grid = document.querySelector('.project-grid');
+  const origins = new Map([...grid.children].map((card) => [card, card.getBoundingClientRect()]));
   introPending = false;
-  accordionMode = event.detail === 'accordion';
+  accordionMode = event.detail === 'stacked';
 
   if (accordionMode) {
     expandedProject = grid.firstElementChild?.dataset.project;
     restoreLayout();
-    grid.querySelector('.card-accordion-toggle')?.focus({ preventScroll: true });
+    animateLayout(grid, origins, grid.querySelector('.card-accordion-toggle'));
     return;
   }
 
@@ -290,6 +291,7 @@ document.addEventListener('portfolio:layout', (event) => {
     slug: card.dataset.project,
     width: card.offsetWidth,
     height: card.offsetHeight,
+    scale: Number(card.style.scale) || 1,
   }));
   if (!cards.length) return;
   const arrange = event.detail === 'circle' ? circleCardPositions : spreadCardPositions;
@@ -298,8 +300,24 @@ document.addEventListener('portfolio:layout', (event) => {
   }
   saveDestinations();
   applyPlacements(grid);
-  grid.closest('.dashboard').focus({ preventScroll: true });
+  animateLayout(grid, origins, grid.closest('.dashboard'));
 });
+
+function animateLayout(grid, origins, focusTarget) {
+  if (reducedMotion.matches || typeof Element.prototype.animate !== 'function') {
+    focusTarget?.focus({ preventScroll: true });
+    return;
+  }
+  introGrid = grid;
+  grid.inert = true;
+  const animations = animateCardLayout([...grid.children], origins);
+  introAnimations = animations;
+  Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
+    if (introAnimations !== animations) return;
+    stopIntro();
+    focusTarget?.focus({ preventScroll: true });
+  });
+}
 
 document.addEventListener('click', (event) => {
   const toggle = event.target.closest('.card-accordion-toggle');

@@ -2,58 +2,38 @@ function circleCardPositions(cards, area) {
   const centerX = area.width / 2;
   const centerY = area.height / 2;
   const margin = Math.min(16, area.width / 20, area.height / 20);
-  const directions = cards.map((_, index) => {
+  let radius = Infinity;
+  const positions = cards.map(({ slug, width, height, scale }, index) => {
     const angle = -3 * Math.PI / 4 + index * 2 * Math.PI / cards.length;
-    return { x: Math.cos(angle), y: Math.sin(angle) };
+    const dx = Math.cos(angle);
+    const dy = Math.sin(angle);
+    const halfWidth = width * scale / 2;
+    const halfHeight = height * scale / 2;
+    if (Math.abs(dx) > .0001) radius = Math.min(radius, (centerX - halfWidth - margin) / Math.abs(dx));
+    if (Math.abs(dy) > .0001) radius = Math.min(radius, (centerY - halfHeight - margin) / Math.abs(dy));
+    return { slug, dx, dy, halfWidth, halfHeight, scale };
   });
+  radius = Math.max(0, radius);
+  return new Map(positions.map(({ slug, dx, dy, halfWidth, halfHeight, scale }) => [
+    slug, { x: centerX + dx * radius - halfWidth, y: centerY + dy * radius - halfHeight, scale },
+  ]));
+}
 
-  function layoutAtScale(scale) {
-    let radius = Infinity;
-    const boxes = cards.map((card, index) => {
-      const { x, y } = directions[index];
-      const width = card.width * scale;
-      const height = card.height * scale;
-      const spaceX = centerX - margin - width / 2;
-      const spaceY = centerY - margin - height / 2;
-      if (spaceX < 0 || spaceY < 0) radius = -1;
-      if (Math.abs(x) > .0001) radius = Math.min(radius, spaceX / Math.abs(x));
-      if (Math.abs(y) > .0001) radius = Math.min(radius, spaceY / Math.abs(y));
-      return { slug: card.slug, width, height, direction: { x, y } };
-    });
-    if (radius < 0) return null;
-
-    const positions = boxes.map(({ slug, width, height, direction }) => ({
-      slug, width, height, scale,
-      x: centerX + direction.x * radius - width / 2,
-      y: centerY + direction.y * radius - height / 2,
-    }));
-    for (const [index, a] of positions.entries()) {
-      for (const b of positions.slice(index + 1)) {
-        const overlapX = Math.max(0, Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x));
-        const overlapY = Math.max(0, Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y));
-        if (overlapX * overlapY > .15 * Math.min(a.width * a.height, b.width * b.height)) return null;
-      }
-    }
-    return positions;
-  }
-
-  let best = layoutAtScale(1);
-  if (!best) {
-    let low = 0;
-    let high = 1;
-    best = layoutAtScale(low);
-    for (let step = 0; step < 16; step++) {
-      const scale = (low + high) / 2;
-      const positions = layoutAtScale(scale);
-      if (positions) {
-        low = scale;
-        best = positions;
-      } else {
-        high = scale;
-      }
-    }
-  }
-  return new Map(best.map(({ slug, x, y, scale }) => [slug, { x, y, scale }]));
+function animateCardLayout(cards, origins) {
+  const startTime = document.timeline.currentTime;
+  return cards.map((card) => {
+    const before = origins.get(card);
+    const after = card.getBoundingClientRect();
+    const scale = Number(card.style.scale) || 1;
+    const dx = (before.left - after.left) / scale;
+    const dy = (before.top - after.top) / scale;
+    const animation = card.animate([
+      { transform: `translate(${dx}px, ${dy}px) scale(${before.width / after.width}, ${before.height / after.height})` },
+      { transform: 'none' },
+    ], { duration: 600, easing: 'cubic-bezier(.25,.65,.25,1)', fill: 'both' });
+    if (startTime !== null) animation.startTime = startTime;
+    return animation;
+  });
 }
 
 function spreadCardPositions(cards, area) {

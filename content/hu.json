@@ -12,7 +12,7 @@
   "meta": "Oláh András webes projektjei, játékai és kísérletei.",
   "ui": {
     "spreadCards": "Kártyák szétterítése",
-    "accordion": "Harmonika",
+    "stacked": "Halmozott",
     "circle": "Kör",
     "labels": {
       "category": "Kategória",

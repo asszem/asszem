@@ -113,7 +113,7 @@ function homePage(language, base) {
     </section>
     <div class="project-layout-menu" role="menu" aria-label="${escape(words.projects)}" hidden>
       <button type="button" role="menuitem" data-project-layout="spread">${escape(words.spreadCards)}</button>
-      <button type="button" role="menuitem" data-project-layout="accordion">${escape(words.accordion)}</button>
+      <button type="button" role="menuitem" data-project-layout="stacked">${escape(words.stacked)}</button>
       <button type="button" role="menuitem" data-project-layout="circle">${escape(words.circle)}</button>
     </div>
   </main>`;
