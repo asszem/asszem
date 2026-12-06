@@ -17,8 +17,11 @@
     }
     for (const card of document.querySelectorAll('.project-grid > .project-card')) {
       const matches = activeFilters.every(([field, values]) => values.has(card.dataset[field]));
+      const emphasized = activeFilters.length > 0 && matches;
+      const newlyEmphasized = emphasized && !card.classList.contains('is-filter-match');
       card.classList.toggle('is-filtered-out', !matches);
-      card.classList.toggle('is-filter-match', activeFilters.length > 0 && matches);
+      card.classList.toggle('is-filter-match', emphasized);
+      if (newlyEmphasized) wiggleProjectCard(card);
     }
   }
 

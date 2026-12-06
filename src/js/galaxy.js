@@ -1,3 +1,14 @@
+function wiggleProjectCard(card) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  card.animate?.([
+    { rotate: '0deg' },
+    { rotate: '-1deg' },
+    { rotate: '.75deg' },
+    { rotate: '-.35deg' },
+    { rotate: '0deg' },
+  ], { duration: 420, easing: 'ease-out' });
+}
+
 const canvas = document.querySelector('.galaxy-map');
 const context = canvas.getContext('2d');
 const backdrop = document.createElement('canvas');
@@ -178,13 +189,7 @@ if (context && backdropContext) {
   function reachCard(card) {
     if (!card || trail.reached.has(card)) return;
     trail.reached.add(card);
-    card.animate?.([
-      { rotate: '0deg' },
-      { rotate: '-1deg' },
-      { rotate: '.75deg' },
-      { rotate: '-.35deg' },
-      { rotate: '0deg' },
-    ], { duration: 420, easing: 'ease-out' });
+    wiggleProjectCard(card);
   }
 
   function drawTrail(now) {
