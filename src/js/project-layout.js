@@ -57,7 +57,13 @@ function spreadCardPositions(cards, area) {
       (area.height - gap * (rows.length + 1)) / height,
       ...rows.map((row) => (area.width - gap * (row.cards.length + 1)) / row.width),
     );
-    if (!best || scale > best.scale) best = { rows, height, scale };
+    const spacing = Math.min(
+      (area.height - height * scale) / (rows.length + 1),
+      ...rows.map((row) => (area.width - row.width * scale) / (row.cards.length + 1)),
+    );
+    if (!best || scale > best.scale || (scale === best.scale && spacing > best.spacing)) {
+      best = { rows, height, scale, spacing };
+    }
   }
 
   const { rows, height, scale } = best;

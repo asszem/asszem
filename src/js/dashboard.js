@@ -286,7 +286,6 @@ document.addEventListener('portfolio:layout', (event) => {
     return;
   }
 
-  const saved = new Set(destinations.keys());
   if (event.detail === 'reset') {
     destinations.clear();
     startingOffsets.clear();
@@ -294,8 +293,7 @@ document.addEventListener('portfolio:layout', (event) => {
   }
   restoreLayout();
   const focusTarget = grid.closest('.dashboard');
-  if (event.detail === 'reset' ||
-      (event.detail === 'spread' && [...grid.children].every((card) => saved.has(card.dataset.project)))) {
+  if (event.detail === 'reset') {
     animateLayout(grid, origins, focusTarget);
     return;
   }
@@ -308,7 +306,7 @@ document.addEventListener('portfolio:layout', (event) => {
   if (!cards.length) return;
   const arrange = event.detail === 'circle' ? circleCardPositions : spreadCardPositions;
   for (const [slug, position] of arrange(cards, availableArea())) {
-    if (event.detail === 'circle' || !saved.has(slug)) destinations.set(slug, position);
+    destinations.set(slug, position);
   }
   saveDestinations();
   applyPlacements(grid);
