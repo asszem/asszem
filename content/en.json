@@ -6,8 +6,8 @@
   },
   "profile": {
     "name": "András Oláh",
-    "role": "Software developer",
-    "intro": "Software developer, former psychologist, polyamorous, casual gamer, liberal nerd."
+    "role": "Vibe Coding for Fun",
+    "intro": "Software developer, former psychologist, polyamorous, casual gamer, liberal geek."
   },
   "meta": "András Oláh’s portfolio of web projects, games, and experiments.",
   "ui": {
@@ -32,11 +32,11 @@
   },
   "projects": {
     "ma-megcsinalom": {
-      "name": "Ma megcsinálom",
+      "name": "I'll Do It Today!",
       "card": {
         "category": "Productivity",
         "status": "Complete",
-        "summary": "Ma Megcsinálom! is a simple app for staying focused each day. Unlike traditional to-do apps, it deliberately limits you to five tasks a day.\nOnce you decide which tasks to commit to for the day, you lock the list and can no longer edit it until the next day.\nThis keeps your most important tasks in focus. The next day, you can reopen the list, add new tasks, or carry over tasks from earlier days.\nMa Megcsinálom! is a simple, effective tool for improving your daily focus and productivity."
+        "summary": "I'll Do It Today! is a simple app for staying focused each day. Unlike traditional to-do apps, it deliberately limits you to five tasks a day.\nOnce you decide which tasks to commit to for the day, you lock the list and can no longer edit it until the next day.\nThis keeps your most important tasks in focus. The next day, you can reopen the list, add new tasks, or carry over tasks from earlier days.\nI'll Do It Today! is a simple, effective tool for improving your daily focus and productivity."
       },
       "page": {
         "description": [

@@ -41,7 +41,7 @@ function projectFilters(language) {
   return rows ? `<div class="header-filters">${rows}</div>` : '';
 }
 
-function header(language, base, path) {
+function header(language, base, path, project) {
   const words = languages[language];
   const { title, subtitle, quote } = words.header;
   const heading = [
@@ -64,8 +64,9 @@ function header(language, base, path) {
   }).join('');
 
   return `<header class="site-header">
-    <div class="header-inner">
-${avatar || copy ? `      <a class="header-identity" href="${contactHref}" aria-label="${identityLabel}"${currentContact}>${avatar}${copy}</a>` : ''}
+    <div class="header-inner${project ? ' project-header' : ''}">
+${project ? `      ${projectsLink(language, base, '←')}
+      <span class="header-title">${projectName(project, language)}</span>` : avatar || copy ? `      <a class="header-identity" href="${contactHref}" aria-label="${identityLabel}"${currentContact}>${avatar}${copy}</a>` : ''}
 ${filters ? `      ${filters}\n` : ''}      <nav class="header-nav" aria-label="${escape(words.navigation)}">
         <a href="${contactHref}"${currentContact}>${escape(words.contact)}</a>
         <div class="language-switch" role="group" aria-label="${escape(words.language)}">${localizedLinks}</div>
@@ -101,6 +102,7 @@ ${badge}        <h3><a class="project-detail-link" href="projects/${project.slug
 ${labels}        <div class="card-summary">${paragraph(project.summary, language)}</div>
       </div>
     </div>${url}
+    ${projectBookTemplate(project, language)}
   </article>`;
 }
 
@@ -120,8 +122,8 @@ function homePage(language, base) {
   </main>`;
 }
 
-function projectsLink(language, base) {
-  return `<a class="back-link" href="${base}#projects"><span class="icon-grid" aria-hidden="true"></span>${escape(languages[language].allProjects)}</a>`;
+function projectsLink(language, base, arrow = '') {
+  return `<a class="back-link" href="${base}#projects"><span${arrow ? '' : ' class="icon-grid"'} aria-hidden="true">${arrow}</span>${escape(languages[language].allProjects)}</a>`;
 }
 
 function contactPage(language, base) {
@@ -143,10 +145,9 @@ function contactPage(language, base) {
   </main>`;
 }
 
-function detailPage(language, base, project) {
+function detailContent(language, base, project) {
   const words = languages[language];
-  return `<main id="content" class="container detail-page" tabindex="-1">
-    ${projectsLink(language, base)}
+  return `
     <div class="detail-hero">
       <div class="detail-intro">
         <h1>${projectName(project, language)}</h1>
@@ -158,7 +159,11 @@ function detailPage(language, base, project) {
     <section class="project-description" aria-labelledby="about-heading">
       <h2 id="about-heading">${escape(words.about)}</h2>
       ${paragraph(project.description, language)}
-    </section>
+    </section>`;
+}
+
+function detailPage(language, base, project) {
+  return `<main id="content" class="container detail-page" tabindex="-1">${detailContent(language, base, project)}
   </main>`;
 }
 
@@ -168,9 +173,17 @@ function pageCopy(language, base, path, project) {
   const description = (project ? [].concat(copyText(project.summary, language)).join(' ') : words.meta)
     .replace(/\s+/g, ' ').trim();
   const body = `<a class="skip-link" href="#content">${escape(words.skip)}</a>
-  ${header(language, base, path)}
+  ${header(language, base, path, project)}
   ${project ? detailPage(language, base, project) : path === contactPath ? contactPage(language, base) : homePage(language, base)}`;
   return { title, description, body };
+}
+
+function projectBookTemplate(project, language) {
+  const path = `projects/${project.slug}/`;
+  const page = pageCopy(language, '../../', path, project);
+  return `<template class="project-book-content" data-title="${escape(page.title)}" data-description="${escape(page.description)}">
+    ${page.body}
+    </template>`;
 }
 
 async function writePage(path = '', project) {
@@ -191,7 +204,8 @@ async function writePage(path = '', project) {
   <link rel="stylesheet" href="${base}src/css/portfolio.css">${path ? '' : `
   <link rel="stylesheet" href="${base}src/css/project-layout.css">`}
   <script src="${base}src/js/galaxy.js" defer></script>
-${path ? '' : `  <script src="${base}src/js/project-layout.js" defer></script>
+${path === contactPath ? '' : `  <script src="${base}src/js/project-book.js" defer></script>
+`}${path ? '' : `  <script src="${base}src/js/project-layout.js" defer></script>
   <script src="${base}src/js/dashboard.js" defer></script>
   <script src="${base}src/js/project-filters.js" defer></script>`}
   <script src="${base}src/js/language.js" defer></script>

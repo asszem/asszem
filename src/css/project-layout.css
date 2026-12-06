@@ -75,3 +75,31 @@
 .is-accordion .card-accordion-detail { display: inline; }
 .is-accordion .project-detail-link { font-size: .95rem; }
 .is-accordion .project-detail-link::after { content: none; }
+.project-card.is-opening { visibility: hidden; }
+.project-book { position: fixed; z-index: 4; pointer-events: none; }
+.detail-page.is-book-revealing { visibility: hidden; }
+.project-book-page, .project-book-cover, .project-book-back { position: absolute; inset: 0; }
+.project-book-page {
+  overflow: clip;
+  border-radius: .8125rem;
+  background-color: #171f33;
+  box-shadow: inset 0 0 0 1px #52648b, inset 12px 0 18px -8px #11192f, 0 8px 26px #0008;
+}
+.project-book-preview, .project-book-backdrop { transform-origin: top left; }
+.project-book-backdrop { position: absolute; inset: 0 auto auto 0; }
+.project-book-cover { transform-origin: left center; transform-style: preserve-3d; }
+.project-book .project-book-front, .project-book-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  backface-visibility: hidden;
+  background: #131b2d;
+  box-shadow: 4px 3px 12px #0008;
+}
+.project-book .project-book-front { transform-origin: top left; }
+.project-book-back {
+  transform: rotateY(180deg);
+  border: 1px solid var(--line);
+  border-radius: .8125rem;
+  background: linear-gradient(90deg, #1d273e, #131b2d 14%);
+}

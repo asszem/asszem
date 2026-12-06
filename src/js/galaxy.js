@@ -19,11 +19,11 @@ const backdrop = document.createElement('canvas');
 const backdropContext = backdrop.getContext('2d');
 const completedTrail = document.createElement('canvas');
 const completedContext = completedTrail.getContext('2d');
+const starfieldBackground = 'html, body, .dashboard, .project-grid, .contact-page, .detail-page, .detail-hero, .detail-intro, .project-description';
 
 if (context && backdropContext && completedContext) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const { colors, galaxies, starSpacing, connectionColor, connectionOpacity, trailColors = [] } = JSON.parse(canvas.dataset.starfield);
-  const pageSeed = Math.floor(Math.random() * 4294967296);
+  const { colors, galaxies: galaxySettings, starSpacing, connectionColor, connectionOpacity, trailColors = [] } = JSON.parse(canvas.dataset.starfield);
   let width, height, stars, starGrid, frame;
   let pointer = null;
   let hoverFocus = null;
@@ -31,12 +31,24 @@ if (context && backdropContext && completedContext) {
   let leftMouseHeld = false;
   let trail = null;
   let fadingTrails = [];
-  let seed;
+  let seed = Math.floor(Math.random() * 4294967296);
 
   function random() {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     return seed / 4294967296;
   }
+
+  const { number, minSize, maxSize, minArms, maxArms } = galaxySettings;
+  const galaxyTints = ['105, 127, 219', '158, 109, 188', '87, 154, 179'];
+  const galaxies = Array.from({ length: number }, () => ({
+    x: random(),
+    y: random(),
+    size: minSize + random() * (maxSize - minSize),
+    tilt: (random() - .5) * Math.PI,
+    tint: galaxyTints[Math.floor(random() * galaxyTints.length)],
+    arms: minArms + Math.floor(random() * (maxArms - minArms + 1)),
+  }));
+  const starSeed = seed;
 
   function addStar(x, y, clustered = false) {
     if (x < 0 || x > width || y < 0 || y > height) return;
@@ -236,7 +248,7 @@ if (context && backdropContext && completedContext) {
     if (trail.resumePoint && now >= trail.resumeAt) {
       const { x, y } = trail.resumePoint;
       trail.resumePoint = null;
-      if (document.elementFromPoint(x, y)?.matches('html, body, .dashboard, .project-grid') &&
+      if (document.elementFromPoint(x, y)?.matches(starfieldBackground) &&
           !trail.fronts.some(({ origin }) => origin.x === x && origin.y === y)) {
         startTrailAt({ x, y });
       }
@@ -323,7 +335,7 @@ if (context && backdropContext && completedContext) {
     context.setTransform(scale, 0, 0, scale, 0, 0);
     backdropContext.setTransform(scale, 0, 0, scale, 0, 0);
     completedContext.setTransform(scale, 0, 0, scale, 0, 0);
-    seed = pageSeed;
+    seed = starSeed;
     stars = [];
     starGrid = Array.from({ length: Math.floor(height / starSpacing) + 1 }, () => []);
 
@@ -392,10 +404,10 @@ if (context && backdropContext && completedContext) {
     if (reducedMotion.matches || event.pointerType !== 'mouse' || event.button !== 0 || !event.isPrimary) return;
     leftMouseHeld = true;
     schedule();
-    if (!event.target.matches('html, body, .dashboard, .project-grid')) return;
-    const board = document.querySelector('.project-grid');
-    if (!board || board.inert) return;
+    if (!event.target.matches(starfieldBackground) || document.querySelector('.project-grid')?.inert) return;
 
+    event.preventDefault();
+    window.getSelection()?.removeAllRanges();
     const origin = { x: event.clientX, y: event.clientY };
     if (hoverFocus) hoverFade = { focus: hoverFocus, startedAt: performance.now() };
     pointer = origin;
@@ -406,6 +418,10 @@ if (context && backdropContext && completedContext) {
     };
     startTrailAt(origin);
     schedule();
+  });
+
+  document.addEventListener('selectstart', (event) => {
+    if (trail) event.preventDefault();
   });
 
   function releaseTrail(event) {

@@ -1,7 +1,7 @@
 const hungarian = document.querySelector('#hungarian-page');
 const description = document.querySelector('meta[name="description"]');
 const languageKey = 'portfolio-language';
-const translations = {
+let translations = {
   en: {
     title: document.title,
     description: description.content,
@@ -13,6 +13,18 @@ const translations = {
     nodes: [...hungarian.content.cloneNode(true).children],
   },
 };
+
+function showPortfolioPage(page) {
+  const language = document.documentElement.lang;
+  const next = page[language];
+  translations[language].nodes.forEach((node, index) => {
+    node.replaceWith(next.nodes[index]);
+  });
+  translations = page;
+  document.title = next.title;
+  description.content = next.description;
+  document.dispatchEvent(new Event('portfolio:languagechange'));
+}
 
 function applyLanguage(language) {
   const current = document.documentElement.lang;

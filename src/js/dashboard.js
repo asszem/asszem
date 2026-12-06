@@ -15,59 +15,6 @@ if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: 
 }
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let opening = false;
-
-document.addEventListener('click', async (event) => {
-  const link = event.target.closest('.project-grid .project-detail-link');
-  if (!link || event.defaultPrevented || event.button !== 0 ||
-      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-  const card = link.closest('.project-card');
-  const selection = window.getSelection();
-  if (selection && !selection.isCollapsed && selection.containsNode(card, true)) {
-    event.preventDefault();
-    return;
-  }
-  if (card.parentElement.classList.contains('is-accordion') || reducedMotion.matches || typeof card.animate !== 'function') return;
-
-  event.preventDefault();
-  if (opening) return;
-  opening = true;
-
-  const bounds = card.getBoundingClientRect();
-  const book = document.createElement('div');
-  book.className = 'project-book';
-  book.inert = true;
-  book.setAttribute('aria-hidden', 'true');
-  Object.assign(book.style, {
-    left: `${bounds.left}px`, top: `${bounds.top}px`,
-    width: `${bounds.width}px`, height: `${bounds.height}px`,
-  });
-
-  const page = document.createElement('div');
-  page.className = 'project-book-page';
-  page.textContent = card.querySelector('.card-project-title').textContent;
-  const cover = card.cloneNode(true);
-  cover.classList.remove('is-highlighted', 'is-placed');
-  cover.style.removeProperty('translate');
-  cover.style.removeProperty('scale');
-  cover.style.removeProperty('--placement-layer');
-  for (const element of cover.querySelectorAll('[id]')) element.removeAttribute('id');
-  cover.classList.add('project-book-cover');
-  book.append(page, cover);
-  document.body.append(book);
-
-  try {
-    await cover.animate([
-      { transform: 'rotateY(0)' },
-      { transform: 'rotateY(-155deg)' },
-    ], { duration: 360, easing: 'cubic-bezier(.25,.65,.25,1)', fill: 'forwards' }).finished;
-  } finally {
-    book.remove();
-    opening = false;
-    location.assign(link.href);
-  }
-});
 
 const cardSelector = '.project-grid > .project-card';
 const destinationKey = 'portfolio-card-destinations';
@@ -76,17 +23,17 @@ const startingOffsets = new Map();
 const introOffsets = new Map();
 const positionGridSize = 3;
 const introSquare = 5;
-let introPending = !reducedMotion.matches && typeof Element.prototype.animate === 'function';
+let introPending = !projectBookHistoryReturn && !reducedMotion.matches && typeof Element.prototype.animate === 'function';
 let introGrid;
 let introAnimations = [];
 let destinationsReady = false;
-let accordionMode = false;
-let expandedProject;
+let accordionMode = projectBookHistoryReturn?.accordionMode ?? false;
+let expandedProject = projectBookHistoryReturn?.expandedProject;
 let drag;
 let suppressClick = false;
 
 try {
-  const saved = JSON.parse(localStorage.getItem(destinationKey));
+  const saved = projectBookHistoryReturn?.destinations ?? JSON.parse(localStorage.getItem(destinationKey));
   if (Array.isArray(saved)) {
     for (const entry of saved) {
       if (!Array.isArray(entry)) continue;
@@ -100,6 +47,15 @@ try {
   }
 } catch {
   // Use the configured squares when storage is unavailable or invalid.
+}
+
+function captureProjectBookLayout() {
+  return {
+    accordionMode,
+    expandedProject,
+    scrollTop: document.querySelector('.dashboard').scrollTop,
+    destinations: [...destinations],
+  };
 }
 
 function saveDestinations() {
@@ -276,6 +232,7 @@ function restoreLayout(arrangement) {
   endDrag();
   stopIntro();
   const grid = document.querySelector('.project-grid');
+  if (!grid) return;
   grid.classList.toggle('is-accordion', accordionMode);
   if (accordionMode) {
     grid.classList.add('is-positioned');
@@ -346,7 +303,7 @@ document.addEventListener('pointerdown', (event) => {
   if (event.pointerType === 'mouse') document.body.classList.add('is-left-button-held');
   suppressClick = false;
   const card = event.target.closest(cardSelector);
-  if (!card || accordionMode || opening || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (!card || accordionMode || activeProjectBook || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
 
   drag = { card, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY };
 });
@@ -441,10 +398,15 @@ document.addEventListener('keydown', (event) => {
 restoreLayout();
 document.addEventListener('DOMContentLoaded', async () => {
   await document.fonts.ready;
+  const grid = document.querySelector('.project-grid');
   const motion = introPending && !reducedMotion.matches;
   introPending = false;
   destinationsReady = true;
-  if (drag || accordionMode) return;
+  if (accordionMode) {
+    if (projectBookHistoryReturn) document.querySelector('.dashboard').scrollTop = projectBookHistoryReturn.scrollTop;
+    return;
+  }
+  if (drag || !grid) return;
   stopIntro();
-  applyPlacements(document.querySelector('.project-grid'), motion ? 'animate' : undefined);
+  applyPlacements(grid, motion ? 'animate' : undefined);
 });

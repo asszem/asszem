@@ -6,32 +6,13 @@
     "205, 194, 255",
     "177, 218, 228"
   ],
-  "galaxies": [
-    {
-      "x": 0.57,
-      "y": 0.44,
-      "size": 0.48,
-      "tilt": -0.52,
-      "tint": "105, 127, 219",
-      "arms": 3
-    },
-    {
-      "x": 0.15,
-      "y": 0.22,
-      "size": 0.14,
-      "tilt": 0.42,
-      "tint": "158, 109, 188",
-      "arms": 2
-    },
-    {
-      "x": 0.84,
-      "y": 0.78,
-      "size": 0.18,
-      "tilt": 0.64,
-      "tint": "87, 154, 179",
-      "arms": 2
-    }
-  ],
+  "galaxies": {
+    "number": 7,
+    "minSize": 0.14,
+    "maxSize": 0.8,
+    "minArms": 1,
+    "maxArms": 3
+  },
   "starSpacing": 10,
   "connectionColor": "133, 155, 193",
   "connectionOpacity": 0.18,
