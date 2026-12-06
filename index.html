@@ -21,6 +21,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="header-identity" href="./contact/" aria-label="Contact · András Oláh"><img class="header-avatar" src="./src/assets/andras-avatar.webp" width="36" height="36" alt=""><div class="header-copy"><span class="header-title">András Oláh</span><p class="header-subtitle">Web projects, games, and experiments</p></div></a>
+      <div class="header-filters"><div class="header-filter-row" role="group" aria-label="Category"><button type="button" data-project-filter="category" value="Productivity" aria-pressed="false">Productivity</button><button type="button" data-project-filter="category" value="Game" aria-pressed="false">Game</button><button type="button" data-project-filter="category" value="Learning" aria-pressed="false">Learning</button></div><div class="header-filter-row" role="group" aria-label="Status"><button type="button" data-project-filter="status" value="Complete" aria-pressed="false">Complete</button><button type="button" data-project-filter="status" value="In development, but playable" aria-pressed="false">In development, but playable</button><button type="button" data-project-filter="status" value="Abandoned, but playable" aria-pressed="false">Abandoned, but playable</button><button type="button" data-project-filter="status" value="Abandoned" aria-pressed="false">Abandoned</button></div></div>
       <nav class="header-nav" aria-label="Main navigation">
         <a href="./contact/">Contact</a>
         <div class="language-switch" role="group" aria-label="Site language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="hu" lang="hu" aria-label="Magyar" aria-pressed="false">HU</button></div>
@@ -29,80 +30,102 @@
   </header>
   <main id="content" class="container dashboard" tabindex="-1">
     <section class="project-grid" id="projects" aria-label="Projects">
-      <article class="project-card project-card-featured card-size-big artwork-left" data-project="ma-megcsinalom" data-initial-position="4">
+      <article class="project-card project-card-featured card-size-big artwork-left" data-project="ma-megcsinalom" data-initial-position="4" data-category="Productivity" data-status="Complete">
     <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-ma-megcsinalom card-url-ma-megcsinalom">Ma megcsinálom<span aria-hidden="true"></span></button></h3>
     <div class="card-main" id="card-content-ma-megcsinalom">
       <div class="project-art project-art-ma-megcsinalom"><img src="./src/assets/projects/ma-megcsinalom/artwork/Mobile-Open-Day.png" alt=""></div>
       <div class="card-content">
       <span class="featured-badge">Featured</span>
         <h3><a class="project-detail-link" href="projects/ma-megcsinalom/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Ma megcsinálom</span><span class="card-accordion-detail">About the project</span></a></h3>
-        <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+        <div class="card-metadata"><span><strong>Category:</strong> <span class="card-category">Productivity</span></span><span><strong>Status:</strong> <span class="card-status">Complete</span></span></div>
+        <div class="card-summary"><p>Ma Megcsinálom! is a simple app for staying focused each day. Unlike traditional to-do apps, it deliberately limits you to five tasks a day.</p>
+<p>Once you decide which tasks to commit to for the day, you lock the list and can no longer edit it until the next day.</p>
+<p>This keeps your most important tasks in focus. The next day, you can reopen the list, add new tasks, or carry over tasks from earlier days.</p>
+<p>Ma Megcsinálom! is a simple, effective tool for improving your daily focus and productivity.</p></div>
       </div>
     </div>
     <a class="project-url" id="card-url-ma-megcsinalom" href="https://mamegcsinalom.hu/" target="_blank" rel="noopener">mamegcsinalom.hu/</a>
   </article>
-      <article class="project-card card-size-medium artwork-top" data-project="hexcell" data-initial-position="5">
+      <article class="project-card card-size-medium artwork-top" data-project="hexcell" data-initial-position="5" data-category="Game" data-status="In development, but playable">
     <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-hexcell card-url-hexcell">Hexcell<span aria-hidden="true"></span></button></h3>
     <div class="card-main" id="card-content-hexcell">
       <div class="project-art project-art-hexcell"><img src="./src/assets/projects/hexcell/artwork/illustration.png" alt=""></div>
       <div class="card-content">
         <h3><a class="project-detail-link" href="projects/hexcell/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Hexcell</span><span class="card-accordion-detail">About the project</span></a></h3>
-        <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+        <div class="card-metadata"><span><strong>Category:</strong> <span class="card-category">Game</span></span><span><strong>Status:</strong> <span class="card-status">In development, but playable</span></span></div>
+        <div class="card-summary"><p>Hexcell is a turn-based strategy game in which you control different cells on a hexagonal board.</p>
+<p>You can fully customize the objective by choosing from a range of victory conditions. The game supports one to six human or AI players.</p>
+<p>Cells have different abilities, and players must develop a strategy to win.</p></div>
       </div>
     </div>
     <a class="project-url" id="card-url-hexcell" href="https://hexcell.hu/" target="_blank" rel="noopener">hexcell.hu/</a>
   </article>
-      <article class="project-card card-size-auto artwork-left" data-project="bobblitz" data-initial-position="1">
+      <article class="project-card card-size-auto artwork-left" data-project="bobblitz" data-initial-position="1" data-category="Game" data-status="Complete">
     <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-bobblitz card-url-bobblitz">Böbblitz<span aria-hidden="true"></span></button></h3>
     <div class="card-main" id="card-content-bobblitz">
       <div class="project-art project-art-bobblitz"><img src="./src/assets/projects/bobblitz/artwork/game-board.png" alt=""></div>
       <div class="card-content">
         <h3><a class="project-detail-link" href="projects/bobblitz/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Böbblitz</span><span class="card-accordion-detail">About the project</span></a></h3>
-        <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+        <div class="card-metadata"><span><strong>Category:</strong> <span class="card-category">Game</span></span><span><strong>Status:</strong> <span class="card-status">Complete</span></span></div>
+        <div class="card-summary"><p>Böbblitz is a WordBlitz clone where the goal is to find every hidden word on the board, with no emphasis on speed.</p>
+<p>You can also create your own puzzles and send them to friends to solve.</p>
+<p>Hiding and finding words can both be challenging, since words can follow different directions and shapes across the board.</p></div>
       </div>
     </div>
     <a class="project-url" id="card-url-bobblitz" href="https://asszem.github.io/bobblitz/" target="_blank" rel="noopener">asszem.github.io/bobblitz/</a>
   </article>
-      <article class="project-card card-size-auto artwork-bottom" data-project="matrix-multiplication" data-initial-position="2">
+      <article class="project-card card-size-auto artwork-bottom" data-project="matrix-multiplication" data-initial-position="2" data-category="Learning" data-status="Complete">
     <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-matrix-multiplication card-url-matrix-multiplication">Matrix multiplication<span aria-hidden="true"></span></button></h3>
     <div class="card-main" id="card-content-matrix-multiplication">
       <div class="project-art project-art-matrix-multiplication"><img src="./src/assets/projects/matrix-multiplication/artwork/Matrix-Artwork.png" alt=""></div>
       <div class="card-content">
         <h3><a class="project-detail-link" href="projects/matrix-multiplication/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Matrix multiplication</span><span class="card-accordion-detail">About the project</span></a></h3>
-        <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+        <div class="card-metadata"><span><strong>Category:</strong> <span class="card-category">Learning</span></span><span><strong>Status:</strong> <span class="card-status">Complete</span></span></div>
+        <div class="card-summary"><p>Matrix Multiplication is a simple, effective tool for visualizing how matrices are multiplied.</p>
+<p>Enter two matrices and the program calculates their product while showing how it gets the result.</p>
+<p>The tool can be especially helpful for learning and understanding linear algebra.</p></div>
       </div>
     </div>
     <a class="project-url" id="card-url-matrix-multiplication" href="https://asszem.github.io/matrix-multiplication/" target="_blank" rel="noopener">asszem.github.io/matrix-multiplication/</a>
   </article>
-      <article class="project-card card-size-auto artwork-right" data-project="hexrex" data-initial-position="6">
+      <article class="project-card card-size-auto artwork-right" data-project="hexrex" data-initial-position="6" data-category="Game" data-status="Complete">
     <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-hexrex card-url-hexrex">Hexrex<span aria-hidden="true"></span></button></h3>
     <div class="card-main" id="card-content-hexrex">
       <div class="project-art project-art-hexrex"><img src="./src/assets/projects/hexrex/artwork/Hexrex-Artwork.png" alt=""></div>
       <div class="card-content">
         <h3><a class="project-detail-link" href="projects/hexrex/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Hexrex</span><span class="card-accordion-detail">About the project</span></a></h3>
-        <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+        <div class="card-metadata"><span><strong>Category:</strong> <span class="card-category">Game</span></span><span><strong>Status:</strong> <span class="card-status">Complete</span></span></div>
+        <div class="card-summary"><p>Hexrex is a simple puzzle game in which you place pieces of different colors and shapes on a hexagonal grid according to a set of rules.</p>
+<p>The goal is to cover as much of the grid as possible while following those rules.</p>
+<p>The game offers several difficulty levels, so everyone can find a suitable challenge.</p></div>
       </div>
     </div>
     <a class="project-url" id="card-url-hexrex" href="https://asszem.github.io/hexrex/" target="_blank" rel="noopener">asszem.github.io/hexrex/</a>
   </article>
-      <article class="project-card card-size-medium artwork-top" data-project="vectorion" data-initial-position="7">
+      <article class="project-card card-size-medium artwork-top" data-project="vectorion" data-initial-position="7" data-category="Game" data-status="Abandoned, but playable">
     <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-vectorion card-url-vectorion">Vectorion<span aria-hidden="true"></span></button></h3>
     <div class="card-main" id="card-content-vectorion">
       <div class="project-art project-art-vectorion"><img src="./src/assets/projects/vectorion/artwork/illustration.png" alt=""></div>
       <div class="card-content">
         <h3><a class="project-detail-link" href="projects/vectorion/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Vectorion</span><span class="card-accordion-detail">About the project</span></a></h3>
-        <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+        <div class="card-metadata"><span><strong>Category:</strong> <span class="card-category">Game</span></span><span><strong>Status:</strong> <span class="card-status">Abandoned, but playable</span></span></div>
+        <div class="card-summary"><p>Vectorion is an early prototype of a simple simulation game. Different shapes move around the board and connect to each other according to a set of rules.</p>
+<p>You can change how each entity behaves and group entities so they act together.</p>
+<p>You can pause the simulation at any time</p></div>
       </div>
     </div>
     <a class="project-url" id="card-url-vectorion" href="https://asszem.github.io/vectorion/" target="_blank" rel="noopener">asszem.github.io/vectorion/</a>
   </article>
-      <article class="project-card card-size-medium artwork-right" data-project="games-sandbox" data-initial-position="8">
+      <article class="project-card card-size-medium artwork-right" data-project="games-sandbox" data-initial-position="8" data-category="Game" data-status="Abandoned">
     <h3 class="card-accordion-heading"><button type="button" class="card-accordion-toggle" aria-expanded="false" aria-controls="card-content-games-sandbox">Games sandbox<span aria-hidden="true"></span></button></h3>
     <div class="card-main" id="card-content-games-sandbox">
       <div class="project-art project-art-games-sandbox"><img src="./src/assets/projects/games-sandbox/artwork/illustration.png" alt=""></div>
       <div class="card-content">
         <h3><a class="project-detail-link" href="projects/games-sandbox/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"><span class="card-project-title">Games sandbox</span><span class="card-accordion-detail">About the project</span></a></h3>
-        <div class="card-summary"><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+        <div class="card-metadata"><span><strong>Category:</strong> <span class="card-category">Game</span></span><span><strong>Status:</strong> <span class="card-status">Abandoned</span></span></div>
+        <div class="card-summary"><p>This is where I collect game ideas you can already try. Right now, there’s a petri dish simulator where you can feed a bacterial culture cotton candy. The bacteria multiply when they have enough nutrients.</p>
+<p>The goal is to keep the bacterial culture alive for as long as possible while accounting for its environment.</p>
+<p>The game includes different types of bacteria and nutrients, each affecting the culture in different ways.</p></div>
       </div>
     </div>
   </article>
