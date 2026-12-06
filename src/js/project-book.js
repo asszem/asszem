@@ -29,6 +29,8 @@ function createProjectBook(card, detail, previousView) {
 
   const page = document.createElement('div');
   page.className = 'project-book-page';
+  const pageClip = document.createElement('div');
+  pageClip.className = 'project-book-page-clip';
   const preview = document.createElement('div');
   preview.className = 'project-book-preview';
   preview.style.width = `${viewportWidth}px`;
@@ -37,7 +39,8 @@ function createProjectBook(card, detail, previousView) {
   content.removeAttribute('id');
   for (const element of content.querySelectorAll('[id]')) element.removeAttribute('id');
   preview.append(content);
-  page.append(preview);
+  pageClip.append(preview);
+  page.append(pageClip);
 
   const cover = document.createElement('div');
   cover.className = 'project-book-cover';
@@ -105,8 +108,8 @@ async function animateProjectBook(book, cover, page, preview, previousView, reve
       { transform: `translateY(${-scroll}px)` },
     ], expansion).finished,
     page.animate([
-      { borderRadius: '.8125rem' },
-      { borderRadius: '0px', boxShadow: 'none', backgroundColor: reverse ? 'var(--paper)' : 'transparent' },
+      { borderWidth: '1px', borderRadius: '.8125rem' },
+      { borderWidth: '0px', borderRadius: '0px', boxShadow: 'none', backgroundColor: reverse ? 'var(--paper)' : 'transparent' },
     ], expansion).finished,
   ];
   if (reverse) {
@@ -119,7 +122,7 @@ async function animateProjectBook(book, cover, page, preview, previousView, reve
     snapshot.style.height = `${starfield.clientHeight}px`;
     snapshot.style.backgroundImage = getComputedStyle(starfield).backgroundImage;
     snapshot.getContext('2d')?.drawImage(starfield, 0, 0);
-    page.prepend(snapshot);
+    preview.before(snapshot);
     animations.push(snapshot.animate([
       { transform: `scale(${scale}) translateY(${-headerBottom}px)`, opacity: 0 },
       { transform: `translateY(${-headerBottom}px)`, opacity: 1 },

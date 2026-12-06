@@ -56,7 +56,7 @@ function header(language, base, path, project) {
   }).join('');
 
   return `<header class="site-header">
-    <div class="header-inner${path ? ' subpage-header' : ''}${project ? ' project-header' : ''}">
+    <div class="header-inner${path ? ' subpage-header' : ''}">
 ${path ? `      ${projectsLink(language, base, isContact)}
       <span class="header-title">${pageHeading}</span>` : avatar || copy ? `      <a class="header-identity" href="${contactHref}" data-contact-link aria-label="${identityLabel}">${avatar}${copy}</a>` : ''}
 ${filters ? `      ${filters}\n` : ''}      <nav class="header-nav" aria-label="${escape(words.navigation)}">

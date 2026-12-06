@@ -18,10 +18,7 @@
 .header-filter-row button { min-height: 1.75rem; }
 
 .dashboard { width: calc(100% - 1.5rem); align-content: start; }
-.project-grid { grid-template-columns: minmax(0, 1fr); gap: .375rem; }
-@media (max-width: 24rem) {
-  .project-grid { gap: .25rem; }
-}
+.project-grid { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
 .project-grid > .project-card {
   grid-column: 1;
   width: 100%;
@@ -46,6 +43,21 @@
   align-items: flex-start;
   padding: .375rem .75rem;
 }
+:is(.project-grid, .project-book) .project-card-featured .card-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  column-gap: .5rem;
+}
+:is(.project-grid, .project-book) .project-card-featured .featured-badge {
+  grid-area: 1 / 2;
+  align-self: first baseline;
+  margin-bottom: 0;
+}
+:is(.project-grid, .project-book) .project-card-featured .card-content h3 {
+  grid-area: 1 / 1;
+  align-self: first baseline;
+}
+:is(.project-grid, .project-book) .project-card-featured :is(.card-metadata, .card-summary) { grid-column: 1 / -1; }
 :is(.project-grid, .project-book) .project-card .card-content h3 {
   font-size: 1.0625rem;
   line-height: 1.25;
