@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { languages, profile, projects, showHeaderAvatar } from './js/load.mjs';
+import { headerFilters, languages, profile, projects, showHeaderAvatar } from './js/load.mjs';
 
 const starfield = JSON.parse(await readFile(new URL('../configuration/starfield.json', import.meta.url), 'utf8'));
 
@@ -29,6 +29,18 @@ function projectArt(project, base) {
 
 const contactPath = 'contact/';
 
+function projectFilters(language) {
+  const rows = Object.entries(headerFilters).filter(([, enabled]) => enabled).map(([field]) => {
+    const values = new Set(projects.map((project) => project[field][language]).filter((value) => value !== null));
+    if (!values.size) return '';
+    const buttons = [...values].map((value) => (
+      `<button type="button" data-project-filter="${field}" value="${escape(value)}" aria-pressed="false">${escape(value)}</button>`
+    )).join('');
+    return `<div class="header-filter-row" role="group" aria-label="${escape(languages[language].labels[field])}">${buttons}</div>`;
+  }).join('');
+  return rows ? `<div class="header-filters">${rows}</div>` : '';
+}
+
 function header(language, base, path) {
   const words = languages[language];
   const { title, subtitle, quote } = words.header;
@@ -42,6 +54,7 @@ function header(language, base, path) {
     : '';
   const copy = heading ? `<div class="header-copy">${heading}</div>` : '';
   const currentContact = path === contactPath ? ' aria-current="page"' : '';
+  const filters = path ? '' : projectFilters(language);
   const localizedLinks = Object.keys(languages).map((locale) => {
     const label = locale === 'en' ? 'English' : 'Magyar';
     const current = locale === language ? ' aria-pressed="true"' : ' aria-pressed="false"';
@@ -51,7 +64,7 @@ function header(language, base, path) {
   return `<header class="site-header">
     <div class="header-inner">
 ${avatar || copy ? `      <div class="header-identity">${avatar}${copy}</div>` : ''}
-      <nav class="header-nav" aria-label="${escape(words.navigation)}">
+${filters ? `      ${filters}\n` : ''}      <nav class="header-nav" aria-label="${escape(words.navigation)}">
         <a href="${base}#projects">${escape(words.projects)}</a>
         <a href="${base}${contactPath}"${currentContact}>${escape(words.contact)}</a>
         <div class="language-switch" role="group" aria-label="${escape(words.language)}">${localizedLinks}</div>
@@ -65,6 +78,9 @@ function projectCard(project, language, base) {
   const featured = project.featured ? ' project-card-featured' : '';
   const badge = project.featured ? `      <span class="featured-badge">${escape(languages[language].featured)}</span>\n` : '';
   const artwork = project.artworkPosition === 'none' ? '' : `      ${projectArt(project, base)}\n`;
+  const filterAttributes = Object.keys(headerFilters)
+    .filter((field) => headerFilters[field] && project[field][language] !== null)
+    .map((field) => ` data-${field}="${escape(project[field][language])}"`).join('');
   const metadata = ['category', 'status']
     .filter((field) => project[`${field}Display`] === 'on' && project[field][language] !== null)
     .map((field) => {
@@ -74,7 +90,7 @@ function projectCard(project, language, base) {
   const labels = metadata ? `        <div class="card-metadata">${metadata}</div>\n` : '';
   const url = project.displayUrl ? `
     <a class="project-url" href="${escape(project.url)}" target="_blank" rel="noopener">${escape(project.url.replace(/^https:\/\//i, ''))}</a>` : '';
-  return `<article class="project-card${featured} card-size-${project.cardSize} artwork-${project.artworkPosition}" data-project="${project.slug}">
+  return `<article class="project-card${featured} card-size-${project.cardSize} artwork-${project.artworkPosition}" data-project="${project.slug}"${filterAttributes}>
     <div class="card-main">
 ${artwork}      <div class="card-content">
 ${badge}        <h3><a class="project-detail-link" href="projects/${project.slug}/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">${name}</a></h3>
@@ -159,7 +175,8 @@ async function writePage(path = '', project) {
   <link rel="icon" href="${base}${escape(profile.avatar)}" type="image/webp">
   <link rel="stylesheet" href="${base}src/css/portfolio.css">
   <script src="${base}src/js/galaxy.js" defer></script>
-${path ? '' : `  <script src="${base}src/js/dashboard.js" defer></script>`}
+${path ? '' : `  <script src="${base}src/js/dashboard.js" defer></script>
+  <script src="${base}src/js/project-filters.js" defer></script>`}
   <script src="${base}src/js/language.js" defer></script>
 </head>
 <body>

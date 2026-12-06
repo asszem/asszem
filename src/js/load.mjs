@@ -56,10 +56,11 @@ validateText(placeholders.summary, 'configuration/placeholders.json → summary'
 validateParagraphs(placeholders.description, 'configuration/placeholders.json → description');
 
 const headerFields = { title: 'showTitle', subtitle: 'showSubtitle', quote: 'showQuote' };
-for (const setting of ['showAvatar', ...Object.values(headerFields)]) {
+for (const setting of ['showAvatar', 'showCategoryFilter', 'showStatusFilter', ...Object.values(headerFields)]) {
   requireValue(typeof headerSettings?.[setting] === 'boolean', `configuration/header.json → ${setting}`, 'true or false');
 }
 export const showHeaderAvatar = headerSettings.showAvatar;
+export const headerFilters = { category: headerSettings.showCategoryFilter, status: headerSettings.showStatusFilter };
 
 export const languages = Object.fromEntries(Object.entries(locales).map(([locale, copy]) => {
   const file = `content/${locale}.json`;

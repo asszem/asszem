@@ -102,6 +102,7 @@ function clampHorizontal(left, width) {
 function applyPlacements(grid) {
   const gridBounds = grid.getBoundingClientRect();
   const cards = new Map([...grid.children].map((card) => [card.dataset.project, card]));
+  grid.style.setProperty('--card-layer-count', cards.size + 1);
   for (const card of cards.values()) {
     card.classList.remove('is-placed');
     card.style.removeProperty('translate');

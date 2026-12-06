@@ -33,6 +33,11 @@ default to `on`. Set either to `off` to hide the field in both languages.
 Edit `ui.labels.category` and `ui.labels.status` for the text shown before
 each value.
 
+Enable `showCategoryFilter` or `showStatusFilter` in `configuration/header.json`
+to show the available values for the active language in the homepage header.
+Selections within a row match any of its selected values. When both rows have
+selections, a card must match each row to stay bright.
+
 Use `\n` inside a JSON string to start a new paragraph in an introduction or
 summary, for example `"intro": "First line.\nSecond line."`. Project descriptions
 can use an array of strings, with each item rendered as a separate paragraph.

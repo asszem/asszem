@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./src/css/portfolio.css">
   <script src="./src/js/galaxy.js" defer></script>
   <script src="./src/js/dashboard.js" defer></script>
+  <script src="./src/js/project-filters.js" defer></script>
   <script src="./src/js/language.js" defer></script>
 </head>
 <body>
@@ -103,7 +104,8 @@
     <a class="skip-link" href="#content">Ugrás a tartalomra</a>
   <header class="site-header">
     <div class="header-inner">
-      <div class="header-identity"><img class="header-avatar" src="./src/assets/andras-avatar.webp" width="36" height="36" alt=""><div class="header-copy"><a class="header-title" href="./">Oláh András</a><p class="header-subtitle">Webes projektek, játékok és kísérletek</p></div></div>
+      <div class="header-identity"><img class="header-avatar" src="./src/assets/andras-avatar.webp" width="36" height="36" alt=""><div class="header-copy"><a class="header-title" href="./">Asszem</a><p class="header-subtitle">Webes projektek, játékok és alkalmazások</p></div></div>
+      <div class="header-filters"><div class="header-filter-row" role="group" aria-label="Kategória"><button type="button" data-project-filter="category" value="Produktivitás" aria-pressed="false">Produktivitás</button><button type="button" data-project-filter="category" value="Játék" aria-pressed="false">Játék</button><button type="button" data-project-filter="category" value="Tanulás" aria-pressed="false">Tanulás</button></div><div class="header-filter-row" role="group" aria-label="Státusz"><button type="button" data-project-filter="status" value="Kész" aria-pressed="false">Kész</button><button type="button" data-project-filter="status" value="Fejlesztés alatt, de játszható" aria-pressed="false">Fejlesztés alatt, de játszható</button><button type="button" data-project-filter="status" value="Félbehagyva, de nyomkodható" aria-pressed="false">Félbehagyva, de nyomkodható</button><button type="button" data-project-filter="status" value="Félbehagyva" aria-pressed="false">Félbehagyva</button></div></div>
       <nav class="header-nav" aria-label="Főmenü">
         <a href="./#projects">Projektek</a>
         <a href="./contact/">Kapcsolat</a>
@@ -113,7 +115,7 @@
   </header>
   <main id="content" class="container dashboard" tabindex="-1">
     <section class="project-grid" id="projects" aria-label="Projektek">
-      <article class="project-card project-card-featured card-size-big artwork-left" data-project="ma-megcsinalom">
+      <article class="project-card project-card-featured card-size-big artwork-left" data-project="ma-megcsinalom" data-category="Produktivitás" data-status="Kész">
     <div class="card-main">
       <div class="project-art project-art-ma-megcsinalom"><img src="./src/assets/projects/ma-megcsinalom/artwork/Mobile-Open-Day.png" alt=""></div>
       <div class="card-content">
@@ -128,7 +130,7 @@
     </div>
     <a class="project-url" href="https://mamegcsinalom.hu/" target="_blank" rel="noopener">mamegcsinalom.hu/</a>
   </article>
-      <article class="project-card card-size-medium artwork-top" data-project="hexcell">
+      <article class="project-card card-size-medium artwork-top" data-project="hexcell" data-category="Játék" data-status="Fejlesztés alatt, de játszható">
     <div class="card-main">
       <div class="project-art project-art-hexcell"><img src="./src/assets/projects/hexcell/artwork/illustration.png" alt=""></div>
       <div class="card-content">
@@ -141,7 +143,7 @@
     </div>
     <a class="project-url" href="https://hexcell.hu/" target="_blank" rel="noopener">hexcell.hu/</a>
   </article>
-      <article class="project-card card-size-auto artwork-left" data-project="bobblitz">
+      <article class="project-card card-size-auto artwork-left" data-project="bobblitz" data-category="Játék" data-status="Kész">
     <div class="card-main">
       <div class="project-art project-art-bobblitz"><img src="./src/assets/projects/bobblitz/artwork/game-board.png" alt=""></div>
       <div class="card-content">
@@ -154,12 +156,12 @@
     </div>
     <a class="project-url" href="https://asszem.github.io/bobblitz/" target="_blank" rel="noopener">asszem.github.io/bobblitz/</a>
   </article>
-      <article class="project-card card-size-medium artwork-bottom" data-project="matrix-multiplication">
+      <article class="project-card card-size-medium artwork-bottom" data-project="matrix-multiplication" data-category="Tanulás" data-status="Kész">
     <div class="card-main">
       <div class="project-art project-art-matrix-multiplication"><img src="./src/assets/projects/matrix-multiplication/artwork/Matrix-Artwork.png" alt=""></div>
       <div class="card-content">
         <h3><a class="project-detail-link" href="projects/matrix-multiplication/" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">Mátrixszorzás</a></h3>
-        <div class="card-metadata"><span><strong>Kategória:</strong> Oktató</span><span><strong>Státusz:</strong> Kész</span></div>
+        <div class="card-metadata"><span><strong>Kategória:</strong> Tanulás</span><span><strong>Státusz:</strong> Kész</span></div>
         <div class="card-summary"><p>A Mátrixszorzás egy egyszerű, de hatékony eszköz a mátrixok szorzásának vizualizálására.</p>
 <p>A felhasználó két mátrixot adhat meg, és a program kiszámítja a szorzatukat, miközben vizuálisan is bemutatja a folyamatot.</p>
 <p>Ez az eszköz különösen hasznos lehet a lineáris algebra tanulásában és megértésében.</p></div>
@@ -167,7 +169,7 @@
     </div>
     <a class="project-url" href="https://asszem.github.io/matrix-multiplication/" target="_blank" rel="noopener">asszem.github.io/matrix-multiplication/</a>
   </article>
-      <article class="project-card card-size-auto artwork-right" data-project="hexrex">
+      <article class="project-card card-size-auto artwork-right" data-project="hexrex" data-category="Játék" data-status="Kész">
     <div class="card-main">
       <div class="project-art project-art-hexrex"><img src="./src/assets/projects/hexrex/artwork/Hexrex-Artwork.png" alt=""></div>
       <div class="card-content">
@@ -180,7 +182,7 @@
     </div>
     <a class="project-url" href="https://asszem.github.io/hexrex/" target="_blank" rel="noopener">asszem.github.io/hexrex/</a>
   </article>
-      <article class="project-card card-size-medium artwork-top" data-project="vectorion">
+      <article class="project-card card-size-medium artwork-top" data-project="vectorion" data-category="Játék" data-status="Félbehagyva, de nyomkodható">
     <div class="card-main">
       <div class="project-art project-art-vectorion"><img src="./src/assets/projects/vectorion/artwork/illustration.png" alt=""></div>
       <div class="card-content">
@@ -193,7 +195,7 @@
     </div>
     <a class="project-url" href="https://asszem.github.io/vectorion/" target="_blank" rel="noopener">asszem.github.io/vectorion/</a>
   </article>
-      <article class="project-card card-size-medium artwork-right" data-project="games-sandbox">
+      <article class="project-card card-size-medium artwork-right" data-project="games-sandbox" data-category="Játék" data-status="Félbehagyva">
     <div class="card-main">
       <div class="project-art project-art-games-sandbox"><img src="./src/assets/projects/games-sandbox/artwork/illustration.png" alt=""></div>
       <div class="card-content">
